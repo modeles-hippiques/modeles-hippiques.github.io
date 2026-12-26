@@ -51,9 +51,9 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 <p class="d" id="etat" aria-live="polite">Chargement des courses…</p>
 <nav id="nav" aria-label="Choisir une course"></nav><div id="course"></div></div></section>
 <section class="b qu"><div class="in"><h2>Peut-on se fier à ces chances ?</h2>
-<p>« 55 chances sur 100 » veut dire : sur 100 chevaux notés ainsi, environ 55 finissent dans les 5 premiers, et 45 n'y sont pas. Nous l'avons vérifié sur 1 075 courses d'au moins 11 partants, du 31 octobre au 25 décembre 2026.</p>
+<p>« 55 chances sur 100 » veut dire : sur 100 chevaux notés ainsi, environ 55 finissent dans les 5 premiers, et 45 n'y sont pas. Nous l'avons vérifié sur 1 416 courses, du 31 octobre au 25 décembre 2026.</p>
 <table><thead><tr><th>Quand nous annonçons</th><th>C'est arrivé</th></tr></thead><tbody id="fi"></tbody></table>
-<p>Même « le plus sûr » de la course échoue : il finit dans les 5 premiers environ 2 fois sur 3. Une chance élevée n'est jamais une certitude, et trouver les bons chevaux ne garantit pas de gagner de l'argent.</p></div></section>
+<p>Même « le plus sûr » de la course échoue : il finit dans les 5 premiers environ 2 fois sur 3 dans les courses d'au moins 11 partants, et 8 fois sur 10 dans les plus petites. Une chance élevée n'est jamais une certitude, et trouver les bons chevaux ne garantit pas de gagner de l'argent.</p></div></section>
 <section class="b"><div class="in"><h2>Comment lire un conseil</h2><div class="g">
 <div><h3>Le plus sûr</h3><p>Le cheval qui a, selon nous, la meilleure chance de finir parmi les premiers. Pas forcément celui qui va gagner.</p></div>
 <div><h3>Retenu</h3><p>Il est dans notre liste publiée. « Complémentaire » : il vient juste après, sans être une priorité.</p></div>
@@ -77,8 +77,8 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'
 const H1=d=>new Date(new Date(d)-36e5).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':',' h ');
 const auj=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
 const DL=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
-// Chances annoncées et constatées (étage 2, 31/10 au 25/12/2026, 11 partants et plus) : à refaire avec l'historique Excel
-$('fi').innerHTML=[['10 à 20 chances sur 100',17],['30 à 40 chances sur 100',34],['50 à 60 chances sur 100',57],['70 à 80 chances sur 100',75]].map(([a,b])=>`<tr><td>${a}</td><td><b>${b} fois sur 100</b></td></tr>`).join('');
+// Chances annoncées et constatées (étage 2, 31/10 au 25/12/2026, toutes tailles de course) : à refaire avec l'historique Excel
+$('fi').innerHTML=[['10 à 20 chances sur 100',17],['30 à 40 chances sur 100',34],['50 à 60 chances sur 100',56],['70 à 80 chances sur 100',77]].map(([a,b])=>`<tr><td>${a}</td><td><b>${b} fois sur 100</b></td></tr>`).join('');
 let jours=[],D=null,sel='',choisi=false,vu='';const cache={};
 const adresse=()=>{const m=location.hash.match(/^#(?:(\d{4}-\d\d-\d\d)\/)?(R\d+C\d+)$/i);return m?{j:m[1]||auj(),id:m[2].toUpperCase()}:null};
 const lire=async u=>{const r=await fetch(RAW+u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
@@ -96,7 +96,7 @@ ${x.der.length?`<div><h4>${x.der.length>1?`Ses ${x.der.length} dernières course
 ${M.length?`<p class="d">${nm} de nos ${M.length} autres modèles le retien${nm>1?'nent':'t'} aussi.</p>`.replace(/^<p class="d">0 de nos (\d+) autres modèles le retient aussi/,'<p class="d">Aucun de nos $1 autres modèles ne le retient'):''}</div></details>`}
 function bref(A,c){
  const B=A.chevaux[0],m=B.p,out=[],np=c.np||[];
- const ou=`dans les ${A.top} premiers`,cinq=A.top===5;
+ const ou=`dans les ${A.top} premiers`,cinq=A.top===5&&A.chevaux.length>10;
  out.push(cinq&&m>=75?`<strong>Course plutôt lisible.</strong> ${E(B.nom)} se détache, avec ${m} chances sur 100 de finir ${ou}. Dans les courses de ce genre, le plus sûr y finit environ 8 fois sur 10.`
   :cinq&&m<60?`<strong>Course ouverte.</strong> Aucun cheval ne se détache : même le plus sûr, ${E(B.nom)}, n'a que ${m} chances sur 100 de finir ${ou}. Nous y trouvons moins souvent les bons chevaux.`
   :`Le plus sûr est ${E(B.nom)}, avec ${m} chances sur 100 de finir ${ou}.`);
@@ -113,7 +113,7 @@ async function course(c,j){
  if(sel!==c.id||D.date!==j)return;
  const ouverts=vu===k?new Set([...document.querySelectorAll('.h[open]')].map(x=>+x.dataset.n)):new Set([A.chevaux[0].n]);vu=k;
  const R=A.chevaux.filter(x=>x.avis!=='non'),N=A.chevaux.filter(x=>x.avis==='non'),f=l=>l.map(x=>cheval(x,c,A.top,ouverts.has(x.n))).join('');
- $('course').innerHTML=t+arr+bref(A,c)+`<h3>Les chevaux que nous retenons</h3><p class="d" style="margin-top:4px">Le grand chiffre : la chance de finir dans les ${A.top} premiers. Touchez un cheval pour voir pourquoi.</p>${f(R)}${N.length?`<h3 class="gt">Ceux que nous ne retenons pas</h3>${f(N)}`:''}
+ $('course').innerHTML=t+arr+bref(A,c)+`<h3>Les chevaux que nous retenons</h3><p class="d" style="margin-top:4px">Le grand chiffre : la chance de finir dans les ${A.top} premiers. Touchez un cheval pour voir pourquoi.${A.top===3?' Notre liste, elle, est choisie sur la chance de finir dans les 5 premiers : un cheval non retenu peut donc avoir ici un chiffre plus haut.':''}</p>${f(R)}${N.length?`<h3 class="gt">Ceux que nous ne retenons pas</h3>${f(N)}`:''}
 <p class="d">Publié à ${H(c.prono.publie)}, ${E(c.prono.avant)} minutes avant le départ prévu, jamais modifié ensuite. <a href="${PREUVE}${E(u)}">Vérifier sur GitHub</a>. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de tous nos modèles</a></p>`}
 function bouton(c,j){const parti=new Date(c.depart)<Date.now(),ok=c.prono?.conseil;
  const e=c.annulee?'annulée':ok?(c.arrivee?.length?'arrivée connue':parti?'partie':'conseils prêts'):c.prono?'liste seule':parti?'non publiée':`vers ${H1(c.depart)}`;
