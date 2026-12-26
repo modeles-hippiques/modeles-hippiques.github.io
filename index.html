@@ -58,7 +58,7 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 <main>
 <section class="b" id="courses"><div class="in"><h2>Toutes les courses, jour par jour</h2>
 <div class="ch"><label for="jour">Jour<select id="jour"></select></label><label for="mod">Modèle suivi<select id="mod"></select></label></div>
-<p class="d">Par défaut, chaque course montre le modèle qui a fait le mieux sur elle. Il est désigné après l'arrivée : cela dit qui a vu juste, pas qui verra juste la prochaine fois. Le meilleur est celui qui a trouvé le plus de chevaux de l'arrivée, puis celui à qui il en fallait le moins : avoir les 5 premiers avec 7 chevaux vaut mieux qu'avec 8. À égalité, on regarde qui avait le tiercé dans ses 5 premiers chevaux.</p>
+<p class="d">Par défaut, chaque course montre le modèle qui a fait le mieux sur elle. Il est désigné après l'arrivée : cela dit qui a vu juste, pas qui verra juste la prochaine fois. Le meilleur d'une course est celui qui a trouvé le plus de chevaux de l'arrivée, puis celui à qui il en fallait le moins : avoir les 5 premiers avec 7 chevaux vaut mieux qu'avec 8. À égalité, on regarde qui avait le tiercé dans ses 5 premiers chevaux.</p>
 <div class="ch" style="margin-top:0"><button id="av" style="flex:1;width:auto">Jour précédent</button><button id="ap" style="flex:1;width:auto">Jour suivant</button></div>
 <div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de notre liste</span><span><span class="n e">(7)</span>9e cheval, complémentaire</span></div>
 <p class="d" id="rj" aria-live="polite"></p><div id="lc"><p>Chargement des courses…</p></div></div></section>
@@ -77,8 +77,8 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 </div></div></section>
 <section class="b qu" id="modeles"><div class="in"><h2>Les modèles en une phrase</h2><div id="lm" style="margin-top:18px"></div></div></section>
 <section class="b" id="force"><div class="in"><h2>Statistiques : la force de chaque modèle</h2>
-<h3 style="margin-top:18px">Avec combien de chevaux trouve-t-on les 5 premiers ?</h3>
-<p>Moins il en faut, plus le modèle est fort. Le tableau dit dans combien de courses les 5 premiers de l'arrivée étaient tous dans les 6, 7 ou 8 premiers chevaux de chaque liste. La dernière colonne compte les tiercés complets dans les 5 premiers chevaux.</p>
+<h3 style="margin-top:18px">Bilan général : avec combien de chevaux trouve-t-on les 5 premiers ?</h3>
+<p>Ce tableau porte sur toutes les courses, pas sur une seule. Moins il en faut, plus le modèle est fort. Le tableau dit dans combien de courses les 5 premiers de l'arrivée étaient tous dans les 6, 7 ou 8 premiers chevaux de chaque liste. La dernière colonne compte les tiercés complets dans les 5 premiers chevaux.</p>
 <label for="pp">Période<select id="pp"><option value="r">Depuis le 08/12, règle actuelle</option><option value="t">Depuis le début, 19/09</option></select></label>
 <div style="overflow-x:auto"><table class="pf" id="pf"></table></div><p class="d" id="pn"></p>
 <h3 style="margin-top:34px">Chevaux trouvés en moyenne</h3>
@@ -151,7 +151,7 @@ function rendre(C){
  $('lc').innerHTML=C.map(c=>{const n8=c.l[0][1],a=c.a,g=m<0?meilleur(c):null,l=m<0?(g?g.l:c.l[0]):c.l.find(x=>x[0]===m);
   return `<details class="c"><summary><span class="ti"><b>${E(c.h)} · ${E(c.v)} ${E(c.c)}</b><span class="d">${E(c.d)}, ${E(c.m)} m, ${E(c.n)} partants${c.q?', Quinté+ du jour':''}</span><span class="f"></span></span>
 <span class="d">Arrivée : ${a.length?`<b style="color:var(--ink)">${a.join(' - ')}</b>`:c.x?'course annulée':'non retrouvée'}</span>
-${l?`<span class="r" style="border:0;padding:0"><span class="s">${g?'Meilleur après l\'arrivée : <b>'+E(N(B.modeles[l[0]][0]))+'</b>':E(N(B.modeles[l[0]][0]))}${l[2]?' °':''}${g?`<br><span class="d">${g.dit[0].toUpperCase()+g.dit.slice(1)}. ${g.eg?`À égalité avec ${g.eg} autre${g.eg>1?'s':''} sur ${g.tot-1}`:'Seul en tête'}</span>`:''}</span>${puces(l[1],a,l[0]?n8:null)}<span class="s">${note(l[1],a,c.n,c.q)}</span></span>`:`<span class="r" style="border:0;padding:0"><span class="s">Notre liste${c.l[0][2]?' °':''} <span class="d">(le modèle choisi n’a rien prédit ici)</span></span>${puces(n8,a,null)}<span class="s">${note(n8,a,c.n,c.q)}</span></span>`}</summary>
+${l?`<span class="r" style="border:0;padding:0"><span class="s">${g?'Meilleur sur cette course : <b>'+E(N(B.modeles[l[0]][0]))+'</b>':E(N(B.modeles[l[0]][0]))}${l[2]?' °':''}${g?`<br><span class="d">${g.dit[0].toUpperCase()+g.dit.slice(1)}. ${g.eg?`À égalité avec ${g.eg} autre${g.eg>1?'s':''} sur ${g.tot-1}`:'Seul en tête'}</span>`:''}</span>${puces(l[1],a,l[0]?n8:null)}<span class="s">${note(l[1],a,c.n,c.q)}</span></span>`:`<span class="r" style="border:0;padding:0"><span class="s">Notre liste${c.l[0][2]?' °':''} <span class="d">(le modèle choisi n’a rien prédit ici)</span></span>${puces(n8,a,null)}<span class="s">${note(n8,a,c.n,c.q)}</span></span>`}</summary>
 ${a.length?`<p class="d">${a.map((n,i)=>`${i+1}. ${E(c.noms[i]||'')} (${n})`).join(' · ')}</p>`:''}
 ${c.l.filter(x=>x[0]!==(l?l[0]:0)).map(x=>`<div class="r"><span class="s">${E(N(B.modeles[x[0]][0]))}${x[2]?' °':''}</span>${puces(x[1],a,x[0]?n8:null)}<span class="s">${note(x[1],a,c.n,c.q)}</span></div>`).join('')}</details>`}).join('')}
 async function jour(){
@@ -165,7 +165,7 @@ const pas=k=>{const s=$('jour');s.selectedIndex-=k;jour()};
  $('cf').innerHTML=[[F(h[0].q)+'<small> sur 5</small>','premiers trouvés par notre liste'],[F(h[ip].q)+'<small> sur 5</small>','avec la cote du public, même taille'],[Math.round(h[0].t3)+' %','de tiercés complets dans notre liste']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
  $('intro').insertAdjacentHTML('afterend',`<p style="font-size:14px">Chiffres du ${D(B.regle)} au ${D(B.fin)}, sur ${h[0].n} courses de 11 à 15 partants, hors Quinté+. À partir de 16 partants (${g[0].n} courses), nos 8 et le 9e en trouvent ${F(g[0].q)}, contre ${F(g[ip].q)} pour la cote : cet écart n'est pas encore prouvé.</p>`);
  $('jour').innerHTML=B.jours.slice().reverse().map(([j,n])=>`<option value="${j}">${DL(j)} (${n} courses)</option>`).join('');
- $('mod').innerHTML='<option value="-1">Le meilleur, après l\'arrivée</option>'+B.modeles.map((m,i)=>`<option value="${i}">${E(N(m[0]))}</option>`).join('');
+ $('mod').innerHTML='<option value="-1">Le meilleur de chaque course</option>'+B.modeles.map((m,i)=>`<option value="${i}">${E(N(m[0]))}</option>`).join('');
  PUB=B.modeles.findIndex(m=>m[0]==='Le public (cote)');
  $('lm').innerHTML=B.modeles.map(m=>`<div class="mo"><b>${E(N(m[0]))}</b> <span class="d">${E({'coulisse':"à l'essai",'production':'en service','ancien':'ancien','repère':'repère'}[m[1]]||m[1])}</span><br>${E(m[2])}</div>`).join('');
  const nf=n=>n.toLocaleString('fr-FR');
