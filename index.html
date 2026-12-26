@@ -51,6 +51,7 @@ details>summary{cursor:pointer;min-height:44px}
 <main>
 <section class="b" id="courses"><div class="in"><h2>Toutes les courses, jour par jour</h2>
 <div class="ch"><label for="jour">Jour<select id="jour"></select></label><label for="mod">Modèle suivi<select id="mod"></select></label></div>
+<p class="d" id="def"></p>
 <div class="ch" style="margin-top:0"><button id="av" style="flex:1;width:auto">Jour précédent</button><button id="ap" style="flex:1;width:auto">Jour suivant</button></div>
 <div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de notre liste</span><span><span class="n e">7</span>le 9e cheval</span></div>
 <p class="d" id="rj" aria-live="polite"></p><div id="lc"><p>Chargement des courses…</p></div></div></section>
@@ -85,6 +86,8 @@ details>summary{cursor:pointer;min-height:44px}
 // Réglages de publication : renseigner puis republier.
 const PUBLIC=true;            // true : retire le bandeau « Brouillon »
 const AVIS=[["Commenter sur notre page Facebook","https://www.facebook.com/profile.php?id=61598299041376"]];                // ex. [["Commenter sur Facebook","https://…"],["Écrire sans compte","https://…"]]
+// Modèle affiché par défaut : règle dans pronostics-publics/REGLE_MEILLEUR_MODELE.md, revue le 1er de chaque mois, même modèle que la page pronostics.
+const DEFAUT='Modèle D';
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const F=(x,n=2)=>x.toFixed(n).replace('.',','),S=x=>(Math.abs(x)<.005?'':x>0?'+':'−')+F(Math.abs(x)),D=j=>j.split('-').reverse().join('/');
 const JS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -117,13 +120,13 @@ function rendre(C){
  C.forEach(c=>{const l=c.l.find(x=>x[0]===m);if(!l||l[2])return;
   if(c.n>=B.minp){if(c.a.length===5){nb++;t9+=nb5(l[1],c.a);t8+=nb5(l[1].slice(0,8),c.a);tc+=nb5(l[1],c.a.slice(0,3))===3}}else if(c.a.length>=3){np++;tp+=nb5(l[1],c.a.slice(0,3))}});
  const mx=m?Math.max(0,...C.filter(c=>c.n>=B.minp).map(c=>(c.l.find(x=>x[0]===m)||[0,[]])[1].length)):9;
- $('rj').textContent=`${C.length} courses. `+(nb||np?`${N(B.modeles[m][0])}, courses prédites avant le départ. `:'')+(nb?`${B.minp} partants et plus (${nb}) : ${F(t9/nb)} des 5 premiers avec ${mx} chevaux${mx===9?`, ${F(t8/nb)} avec 8`:''}, tiercé complet ${tc} fois. `:'')+(np?`Petites courses (${np}) : ${F(tp/np)} des 3 premiers avec la moitié des partants.`:'');
+ $('rj').textContent=`${C.length} courses. `+(nb||np||!m?'':`${N(B.modeles[m][0])} n'en a prédit aucune avant le départ : c'est notre liste qui s'affiche. `)+(nb||np?`${N(B.modeles[m][0])}, courses prédites avant le départ. `:'')+(nb?`${B.minp} partants et plus (${nb}) : ${F(t9/nb)} des 5 premiers avec ${mx} chevaux${mx===9?`, ${F(t8/nb)} avec 8`:''}, tiercé complet ${tc} fois. `:'')+(np?`Petites courses (${np}) : ${F(tp/np)} des 3 premiers avec la moitié des partants.`:'');
  $('lc').innerHTML=C.map(c=>{const n8=c.l[0][1],l=c.l.find(x=>x[0]===m),a=c.a;
   return `<details class="c"><summary><span class="ti"><b>${E(c.h)} · ${E(c.v)} ${E(c.c)}</b><span class="d">${E(c.d)}, ${E(c.m)} m, ${E(c.n)} partants${c.q?', Quinté+ du jour':''}</span><span class="f"></span></span>
 <span class="d">Arrivée : ${a.length?`<b style="color:var(--ink)">${a.join(' - ')}</b>`:c.x?'course annulée':'non retrouvée'}</span>
-${l?`<span class="r" style="border:0;padding:0"><span class="s">${E(N(B.modeles[m][0]))}${l[2]?' °':''}</span>${puces(l[1],a,m?n8:null)}<span class="s">${note(l[1],a,c.n)}</span></span>`:'<span class="d">Ce modèle n\'a pas prédit cette course.</span>'}</summary>
+${l?`<span class="r" style="border:0;padding:0"><span class="s">${E(N(B.modeles[m][0]))}${l[2]?' °':''}</span>${puces(l[1],a,m?n8:null)}<span class="s">${note(l[1],a,c.n)}</span></span>`:`<span class="r" style="border:0;padding:0"><span class="s">Notre liste${c.l[0][2]?' °':''} <span class="d">(pas de prédiction du modèle choisi)</span></span>${puces(n8,a,null)}<span class="s">${note(n8,a,c.n)}</span></span>`}</summary>
 ${a.length?`<p class="d">${a.map((n,i)=>`${i+1}. ${E(c.noms[i]||'')} (${n})`).join(' · ')}</p>`:''}
-${c.l.filter(x=>x[0]!==m).map(x=>`<div class="r"><span class="s">${E(N(B.modeles[x[0]][0]))}${x[2]?' °':''}</span>${puces(x[1],a,x[0]?n8:null)}<span class="s">${note(x[1],a,c.n)}</span></div>`).join('')}</details>`}).join('')}
+${c.l.filter(x=>x[0]!==(l?m:0)).map(x=>`<div class="r"><span class="s">${E(N(B.modeles[x[0]][0]))}${x[2]?' °':''}</span>${puces(x[1],a,x[0]?n8:null)}<span class="s">${note(x[1],a,c.n)}</span></div>`).join('')}</details>`}).join('')}
 async function jour(){
  const j=$('jour').value,L=B.jours.map(x=>x[0]),i=L.indexOf(j);$('av').disabled=i<=0;$('ap').disabled=i>=L.length-1;
  try{if(!mem[j])Object.assign(mem,await lire(`data/${B.jours[i][2]}.json`));if($('jour').value===j)rendre(mem[j])}catch(e){$('lc').innerHTML='<p>Les courses de ce jour n\'ont pas pu être chargées. Vérifiez la connexion, puis choisissez à nouveau le jour.</p>'}
@@ -135,7 +138,9 @@ const pas=k=>{const s=$('jour');s.selectedIndex-=k;jour()};
  $('cf').innerHTML=[[F(R.q)+'<small> sur 5</small>','premiers trouvés par nos 9'],[F(p.q)+'<small> sur 5</small>','avec 9 chevaux choisis par la cote'],[Math.round(R.t3)+' %','de tiercés complets dans nos 9']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
  $('intro').insertAdjacentHTML('afterend',`<p style="font-size:14px">Chiffres du ${D(B.regle)} au ${D(B.fin)}, sur ${R.n} courses de ${B.minp} partants et plus.</p>`);
  $('jour').innerHTML=B.jours.slice().reverse().map(([j,n])=>`<option value="${j}">${DL(j)} (${n} courses)</option>`).join('');
- $('mod').innerHTML=B.modeles.map((m,i)=>`<option value="${i}">${E(N(m[0]))}</option>`).join('');
+ const best=B.modeles.findIndex(m=>m[0]===DEFAUT),bd=t[best];
+ $('mod').innerHTML=[best,0,...B.modeles.keys()].filter((x,i,l)=>x>=0&&l.indexOf(x)===i).map(i=>`<option value="${i}">${E(N(B.modeles[i][0]))}${i===best?' (le meilleur à ce jour)':''}</option>`).join('');
+ if(best>=0&&bd)$('def').textContent=`Au départ, la page montre ${DEFAUT}, le mieux placé depuis le ${D(B.regle)} : ${S(bd.e)} cheval par course par rapport à notre liste, sur ${bd.nc} courses${bd.b>0?'':', pas encore prouvé'}. Il ne prédit que le plat ; ailleurs, notre liste s'affiche. Choix revu le 1er de chaque mois.`;
  $('lm').innerHTML=B.modeles.map(m=>`<div class="mo"><b>${E(N(m[0]))}</b> <span class="d">${E({'coulisse':"à l'essai",'production':'en service','ancien':'ancien','repère':'repère'}[m[1]]||m[1])}</span><br>${E(m[2])}</div>`).join('');
  const nf=n=>n.toLocaleString('fr-FR');
  $('manque').textContent=`Sur ${nf(B.courses)} courses prédites, ${nf(B.avec)} ont une arrivée connue. Les ${nf(B.courses-B.avec)} autres ne comptent pas : ${B.annul} ont été annulées${B.courses-B.avec>B.annul?`, ${B.courses-B.avec-B.annul} sans trois chevaux classés ou sans arrivée retrouvée`:''}.`;
