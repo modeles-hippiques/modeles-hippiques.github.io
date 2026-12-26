@@ -102,11 +102,15 @@ const par=(x,A)=>x.voix===0?'Retenu par aucun modèle':A.nb===1?'<b>Retenu</b>':
 // Bases : figées par le PC (A.bases) ; pour les conseils publiés avant le 26/12 à 17 h 30, déduites des chances publiées (trot attelé seulement)
 function lesBases(A,c){const l=A.bases!==undefined?A.bases:A.top===5&&c.disc==='trot attelé'?(()=>{const s=[...A.chevaux].filter(x=>c.prono.nos.includes(x.n)).sort((x,y)=>y.p-x.p),f=s.filter(x=>x.p>=70).slice(0,2);return f.length?f.map(x=>({n:x.n,solide:true})):s[0]?.p>=60?[{n:s[0].n,solide:false}]:[]})():null;
  return l&&l.map(b=>({...b,x:A.chevaux.find(x=>x.n===b.n)})).filter(b=>b.x&&!(c.np||[]).includes(b.n))}
+// Deux courses du 26/12/2026 : signes tirés de la même prédiction figée, ajoutés avant le départ, dans un fichier à part
+let SA;
+async function signes(A,k){try{SA??=fetch('signes-ajoutes.json').then(r=>r.ok?r.json():null);const s=await SA,l=s?.courses[`${k.slice(0,10)}/${k.slice(10)}`];A.ajout=l?s.ajoute:'';if(!l)return;
+ A.chevaux.forEach(x=>{x.prep=l[x.n]||[];const d=x.prep.map(z=>z[1]).join(' ');x.savoir=x.savoir.filter(f=>!d.includes(f)&&!(/^N'a pas couru/.test(f)&&/rentrée/.test(d))&&!(/^Change de driver/.test(f)&&/driver du jour/.test(d)))})}catch(e){A.ajout='';SA=undefined}}
 const comb=(n,k)=>{if(k<0||n<k)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
 function base(A,c){const B=A.b;if(!B)return '';
  if(!B.length)return `<div class="base fr"><h3>Pas de base sûre</h3><p>Aucun cheval n'est assez sûr pour être gardé dans toutes les combinaisons. Bloquer un cheval ici serait risqué.</p></div>`;
  const S=B[0].solide,deux=B.length>1,k=c.prono.nos.length,[nom,q]=c.quinte?['Quinté+',5]:['Trio',3],v=[0,1,2].map(i=>comb(k-i,q-i)),fini=(c.arrivee||[]).length>=5;
- return `<div class="base${S?'':' fr'}"><h3>${deux?'Deux bases solides':S?'Base solide':'Base possible, plus fragile'}</h3>${B.map(b=>`<p><span class="n${cl(b.n,c)}">${E(b.n)}</span><b>${E(b.x.nom)}</b> : ${E(b.x.p)} chances sur 100 de finir dans les ${A.top} premiers.${fini?` <b>${place(b.n,c)?`Arrivé ${rang(place(b.n,c))}.`:'Pas dans les premiers.'}</b>`:''}</p>`).join('')}
+ return `<div class="base${S?'':' fr'}"><h3>${deux?'Deux bases solides':S?'Base solide':'Base possible, plus fragile'}</h3>${B.map(b=>`<p><span class="n${cl(b.n,c)}">${E(b.n)}</span><b>${E(b.x.nom)}</b> : ${E(b.x.p)} chances sur 100 de finir dans les ${A.top} premiers.${fini?` <b>${place(b.n,c)?`Arrivé ${rang(place(b.n,c))}.`:'Pas dans les premiers.'}</b>`:''}</p>${b.x.prep?`<p><b>Ses signes de préparation :</b> ${b.x.prep.length?'':'aucun signe particulier relevé.'}</p>${b.x.prep.length?`<div class="fa sa pr" style="padding:0;margin:0 0 10px"><ul>${b.x.prep.map(([s,f])=>`<li class="${s==='+'?'m':s==='-'?'p':''}">${E(f)}</li>`).join('')}</ul></div>`:''}`:''}`).join('')}
 <p>Une base est un cheval gardé dans toutes les combinaisons. ${S?'Nos bases solides finissent dans les 5 premiers 3 fois sur 4, et dans les 3 premiers 6 fois sur 10.':'Ce genre de base finit dans les 5 premiers 6 fois sur 10, et dans les 3 premiers 1 fois sur 2.'}${deux?' Les deux ensemble y sont 6 fois sur 10 : la seconde ajoute du risque.':''}</p>
 ${v[1]&&v[0]>v[1]?`<p><b>Moins de combinaisons :</b> avec nos ${k} chevaux, un ${nom} dans le désordre demande ${v[0]} combinaisons. Avec une base, il en reste ${v[1]}${deux?`, et ${v[2]} avec les deux`:''}. En contrepartie, si une base échoue, tout est perdu.</p>`:''}</div>`}
 // sans « contre » publié : un constat tiré des dernières courses ou des chances publiées, jamais inventé
@@ -136,12 +140,12 @@ async function course(c,j){
  if(!c.prono?.conseil){const av=new Date(c.depart)>Date.now();
   $('course').innerHTML=t+arr+`<p>${c.annulee?'':!c.prono&&av?`Nos conseils sont attendus vers ${H1(c.depart)}, une heure avant le départ.`:c.prono?`Pas de conseil détaillé pour cette course. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de nos modèles</a>`:'Rien n\'a été publié à temps pour cette course. Nous ne complétons jamais après coup.'}</p>`;return}
  const u=`${j}/conseil/${c.id}.json`,k=j+c.id;let A=cache[u];
- if(!A){A=await lire(u);if(!A)throw Error('absent');cache[u]=A}voter(A,c);A.b=lesBases(A,c);
+ if(!A){A=await lire(u);if(!A)throw Error('absent');cache[u]=A}voter(A,c);A.b=lesBases(A,c);if(A.bases===undefined&&A.ajout===undefined)await signes(A,k);
  if(sel!==c.id||D.date!==j)return;
  const ouverts=vu===k?new Set([...document.querySelectorAll('.h[open]')].map(x=>+x.dataset.n)):new Set([A.chevaux[0].n]);vu=k;
  const G=g=>A.chevaux.filter(x=>x.g===g).map(x=>cheval(x,c,A,ouverts.has(x.n))).join('');
  $('course').innerHTML=t+arr+bref(A,c)+base(A,c)+`<h3>Retenus par au moins la moitié de nos modèles</h3><p class="d" style="margin-top:4px">Le grand chiffre : la chance de finir dans les ${A.top} premiers. Touchez un cheval pour voir pourquoi.</p>${G(0)}${G(1)?`<h3 class="gt">Retenus par quelques modèles seulement</h3><p class="d" style="margin-top:4px">Touchez un cheval pour voir quels modèles le retiennent, et pourquoi les autres non.</p>${G(1)}`:''}${G(2)?`<h3 class="gt">Non retenus : aucun modèle ne les a dans sa liste</h3>${G(2)}`:''}
-<p class="d">Publié à ${H(c.prono.publie)}, ${E(c.prono.avant)} minutes avant le départ prévu, jamais modifié ensuite. <a href="${PREUVE}${E(u)}">Vérifier sur GitHub</a>. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de tous nos modèles</a></p>`}
+<p class="d">Publié à ${H(c.prono.publie)}, ${E(c.prono.avant)} minutes avant le départ prévu, jamais modifié ensuite.${A.ajout?` Les signes de préparation ont été ajoutés à ${H(A.ajout)}, avant le départ ; les chances et les listes n'ont pas changé.`:''} <a href="${PREUVE}${E(u)}">Vérifier sur GitHub</a>. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de tous nos modèles</a></p>`}
 function bouton(c,j){const parti=new Date(c.depart)<Date.now(),ok=c.prono?.conseil;
  const e=c.annulee?'annulée':ok?(c.arrivee?.length?'arrivée connue':parti?'partie':'conseils prêts'):c.prono?'liste seule':parti?'non publiée':`vers ${H1(c.depart)}`;
  return `<a href="#${E(j)}/${E(c.id)}" class="${ok?'pu':''}${c.quinte?' qi':''}"${sel===c.id?' aria-current="true"':''}><b>${H(c.depart)}</b><span>${c.quinte?'<strong>Quinté+</strong> ':E(c.lieu)+' '}${E(c.id)}</span><em>${e}</em></a>`}
