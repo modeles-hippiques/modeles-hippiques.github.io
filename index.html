@@ -92,7 +92,7 @@ const N=m=>m==='NOS 8 (production)'?'Notre liste (référence)':m;
 $('brouillon').hidden=PUBLIC;
 $('avis').innerHTML=AVIS.length?AVIS.map(([t,u])=>`<a href="${E(u)}" class="bt">${E(t)}</a>`).join(''):"Donnez votre avis en commentaire sur notre page Facebook, « La force des modèles hippiques ».";
 let B,mem={};
-const lire=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+const lire=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
 function force(){
  const T=$('lis').value,t=B.bilan[$('per').value+'|'+$('fam').value+'|'+T],R=t[0],M=.4,P=T==='m',nos=P?'notre liste':'nos '+T,X=v=>50+50*Math.max(-1,Math.min(1,v/M));
  $('avert').hidden=$('per').value==='r';
