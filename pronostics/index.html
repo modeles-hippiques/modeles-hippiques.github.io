@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Pronostics avant la course · La force des modèles hippiques</title>
 <meta name="description" content="Les listes de tous nos modèles, publiées environ une heure avant chaque course française, jamais modifiées ensuite, puis comparées à l'arrivée.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://modeles-hippiques.github.io/pronostics/"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Les pronostics de tous nos modèles, avant la course"><meta property="og:description" content="Publiés environ une heure avant le départ, jamais modifiés ensuite. Gratuit, sans abonnement. Aucun gain promis."><meta property="og:image" content="https://modeles-hippiques.github.io/images/photo-profil.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
@@ -36,6 +37,7 @@ select{font:inherit;min-height:44px;border:1px solid var(--trait);border-radius:
 table{border-collapse:collapse;margin-top:14px;width:100%;max-width:560px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--doux);font-weight:500}
 footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 @media(max-width:440px){.tete{padding-block:14px}.tete p{margin:8px 0;line-height:1.4}.tete h1{font-size:26px}.tete+main>.b:first-child{padding-top:14px}.ch label{grid-template-columns:auto 1fr;align-items:center;gap:10px;flex:1}#etat{margin:8px 0;font-size:13px}#nav{grid-template-columns:repeat(3,1fr);gap:6px}#nav a{padding:5px 7px;min-height:58px;font-size:12px}#nav b{font-size:15px}.n{width:35px;height:36px;font-size:17px}.k,.s{gap:4px}.m{gap:4px 6px;font-size:12.5px}.m .k{gap:2px}.m .n{width:26px;height:31px;font-size:14px}.m .n sup{font-size:8px;right:1px;top:0}.m .n.cp{width:30px;font-size:12px;border-width:1px}.m small{font-size:12px}}
+@media(max-width:360px){table{font-size:14px}th,td{padding-right:6px;overflow-wrap:anywhere}}
 /* Barre de retour (demande du Dr, 26/12/2026) : toujours visible, pour ne pas rester coincé en venant de Facebook */
 html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:6px max(5vw,12px);background:#0b3627}.ret a{flex:0 1 auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:#fff;font-size:15px;line-height:1.15;font-weight:700;text-decoration:none}.ret a:first-child{background:#d96a00;color:#1d0f00}.ret a+a{border:1px solid #7fa896}@media(max-width:440px){.ret{gap:6px;padding-inline:8px}.ret a{padding:0 9px;font-size:13.5px}}
 /*gen*/.bg{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--lien);border-radius:6px;background:none;color:var(--lien);cursor:pointer;justify-self:start}.bg.p{background:var(--vert);border-color:var(--vert);color:#fff}
@@ -84,7 +86,7 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 <label>Vos numéros<input id="gen-n" inputmode="text" autocomplete="off" placeholder="ex. 7 3 12 5 9"></label><fieldset id="gen-wo"><legend>Classement de vos chevaux</legend><label class="ro"><input type="radio" name="gen-ord" value="auto" checked> <span><b>Par notre modèle le plus précis</b>, l'ordre où vous les mettez ne compte pas</span></label><label class="ro"><input type="radio" name="gen-ord" value="moi"> <span><b>Dans mon ordre</b>, du plus fort au moins fort</span></label></fieldset><p class="d" id="gen-wi" aria-live="polite"></p>
 <div class="ga"><button type="button" class="bg p" id="gen-wv">Voir les combinaisons</button><button type="button" class="bg" id="gen-we">Tout effacer</button></div></dialog><!--fin-gen-->
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
-<p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
+<p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p><p><a href="../confidentialite/">Confidentialité</a></p></div></footer>
 <script>
 {
 const DEPOT='modeles-hippiques/modeles-hippiques.github.io',LOCAL=new URLSearchParams(location.search).get('essai')&&/^(localhost|127\.)/.test(location.hostname);

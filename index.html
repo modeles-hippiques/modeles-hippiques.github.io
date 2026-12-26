@@ -92,7 +92,7 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 <p class="d" id="avert" hidden>Avant le 08/12, notre liste suivait une règle plus ancienne et plus faible. Une bonne partie de l'avance visible ici vient de là.</p>
 </div></section></main>
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Arrivées : PMU, ZEturf et Equidia.</p>
-<p>Les jeux d'argent sont interdits aux mineurs et comportent des risques : endettement, isolement, dépendance. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p><p id="maj"></p></div></footer>
+<p>Les jeux d'argent sont interdits aux mineurs et comportent des risques : endettement, isolement, dépendance. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p><p id="maj"></p><p><a href="confidentialite/">Confidentialité</a></p></div></footer>
 <script>
 {
 // Réglages de publication : renseigner puis republier.
@@ -143,6 +143,7 @@ function meilleur(c){
  return{l:L[0][1],eg:L.filter(x=>pareil(x[0],L[0][0])).length-1,tot:L.length,dit:dit(L[0][0],k)};
 }
 function rendre(C){
+ if(!C.length){$('rj').textContent='Aucune arrivée connue pour le moment. Revenez après la première course.';$('lc').innerHTML='';return}
  const m=+$('mod').value,z={g:[0,0,0],q:[0,0],h:[0,0],m:[0,0]};
  C.forEach(c=>{const l=c.l.find(x=>x[0]===m);if(!l||l[2])return;const t=c.n>=B.minp?'g':c.q?'q':c.n>=B.min5?'h':'m',k=t==='m'?3:5;if(c.a.length<k)return;
   const a=c.a.slice(0,k);z[t][0]++;z[t][1]+=nb5(P8(l[1]),a);if(t==='g')z.g[2]+=nb5(l[1],a)});
@@ -151,12 +152,16 @@ function rendre(C){
  $('lc').innerHTML=C.map(c=>{const n8=c.l[0][1],a=c.a,g=m<0?meilleur(c):null,l=m<0?(g?g.l:c.l[0]):c.l.find(x=>x[0]===m);
   return `<details class="c"><summary><span class="ti"><b>${E(c.h)} · ${E(c.v)} ${E(c.c)}</b><span class="d">${E(c.d)}, ${E(c.m)} m, ${E(c.n)} partants${c.q?', Quinté+ du jour':''}</span><span class="f"></span></span>
 <span class="d">Arrivée : ${a.length?`<b style="color:var(--ink)">${a.join(' - ')}</b>`:c.x?'course annulée':'non retrouvée'}</span>
-${l?`<span class="r" style="border:0;padding:0"><span class="s">${g?'Meilleur sur cette course : <b>'+E(N(B.modeles[l[0]][0]))+'</b>':E(N(B.modeles[l[0]][0]))}${l[2]?' °':''}${g?`<br><span class="d">${g.dit[0].toUpperCase()+g.dit.slice(1)}. ${g.eg?`À égalité avec ${g.eg} autre${g.eg>1?'s':''} sur ${g.tot-1}`:'Seul en tête'}</span>`:''}</span>${puces(l[1],a,l[0]?n8:null)}<span class="s">${note(l[1],a,c.n,c.q)}</span></span>`:`<span class="r" style="border:0;padding:0"><span class="s">Notre liste${c.l[0][2]?' °':''} <span class="d">(le modèle choisi n’a rien prédit ici)</span></span>${puces(n8,a,null)}<span class="s">${note(n8,a,c.n,c.q)}</span></span>`}</summary>
+${l?`<span class="r" style="border:0;padding:0"><span class="s">${g?'Meilleur sur cette course : <b>'+E(N(B.modeles[l[0]][0]))+'</b>':E(N(B.modeles[l[0]][0]))}${l[2]?' °':''}${g?`<br><span class="d">${g.dit[0].toUpperCase()+g.dit.slice(1)}. ${g.eg?`À égalité avec ${g.eg} autre${g.eg>1?'s':''} sur ${g.tot-1}`:g.tot>1?'Seul en tête':'Seule liste publiée pour cette course'}</span>`:''}</span>${puces(l[1],a,l[0]?n8:null)}<span class="s">${note(l[1],a,c.n,c.q)}</span></span>`:`<span class="r" style="border:0;padding:0"><span class="s">Notre liste${c.l[0][2]?' °':''} <span class="d">(le modèle choisi n’a rien prédit ici)</span></span>${puces(n8,a,null)}<span class="s">${note(n8,a,c.n,c.q)}</span></span>`}</summary>
 ${a.length?`<p class="d">${a.map((n,i)=>`${i+1}. ${E(c.noms[i]||'')} (${n})`).join(' · ')}</p>`:''}
 ${c.l.filter(x=>x[0]!==(l?l[0]:0)).map(x=>`<div class="r"><span class="s">${E(N(B.modeles[x[0]][0]))}${x[2]?' °':''}</span>${puces(x[1],a,x[0]?n8:null)}<span class="s">${note(x[1],a,c.n,c.q)}</span></div>`).join('')}</details>`}).join('')}
+// Courses publiées avant le départ depuis le 26/12/2026 : lues sur la branche « pronostics », sans attendre le classeur
+const RAW='https://raw.githubusercontent.com/modeles-hippiques/modeles-hippiques.github.io/pronostics/',DUP={'R : sans cote face aux adversaires':'R : sans cote face aux adversaires du jour','Étage 2 avec R (sans cote face aux adversaires)':'Étage 2 avec R'};
+const num=m=>{m=DUP[m]||m;let i=B.modeles.findIndex(x=>x[0]===m);if(i<0){i=B.modeles.push([m,'coulisse',''])-1;$('mod').add(new Option(m,i))}return i};
+const direct=J=>J.courses.filter(c=>c.prono&&(c.annulee||(c.arrivee||[]).length)).map(c=>{const p=c.prono,a=c.annulee?[]:c.arrivee;return{h:c.depart.slice(11,16),c:c.id,v:c.lieu,d:c.disc,m:c.dist,n:p.partants,q:c.quinte?1:0,a,x:c.annulee?1:0,noms:a.map(n=>p.noms[n]||''),l:[[0,[...p.nos,...(p.suite||[])],0],...(p.modeles||[]).map(m=>[num(m[0]),m[1],0])]}});
 async function jour(){
  const j=$('jour').value,L=B.jours.map(x=>x[0]),i=L.indexOf(j);$('av').disabled=i<=0;$('ap').disabled=i>=L.length-1;
- try{if(!mem[j])Object.assign(mem,await lire(`data/${B.jours[i][2]}.json`));if($('jour').value===j)rendre(mem[j])}catch(e){$('lc').innerHTML='<p>Les courses de ce jour n\'ont pas pu être chargées. Vérifiez la connexion, puis choisissez à nouveau le jour.</p>'}
+ try{if(B.jours[i][2]==='direct')mem[j]=direct(await lire(`${RAW}${j}/jour.json`));else if(!mem[j])Object.assign(mem,await lire(`data/${B.jours[i][2]}.json`));if($('jour').value===j)rendre(mem[j])}catch(e){$('lc').innerHTML='<p>Les courses de ce jour n\'ont pas pu être chargées. Vérifiez la connexion, puis choisissez à nouveau le jour.</p>'}
 }
 const pas=k=>{const s=$('jour');s.selectedIndex-=k;jour()};
 (async()=>{
@@ -164,13 +169,14 @@ const pas=k=>{const s=$('jour');s.selectedIndex-=k;jour()};
  const ip=B.modeles.findIndex(m=>m[0]==='Le public (cote)'),h=B.bilan['r|tout|h'],g=B.bilan['r|tout|9'];
  $('cf').innerHTML=[[F(h[0].q)+'<small> sur 5</small>','premiers trouvés par notre liste'],[F(h[ip].q)+'<small> sur 5</small>','avec la cote du public, même taille'],[Math.round(h[0].t3)+' %','de tiercés complets dans notre liste']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
  $('intro').insertAdjacentHTML('afterend',`<p style="font-size:14px">Chiffres du ${D(B.regle)} au ${D(B.fin)}, sur ${h[0].n} courses de 11 à 15 partants, hors Quinté+. À partir de 16 partants (${g[0].n} courses), nos 8 et le 9e en trouvent ${F(g[0].q)}, contre ${F(g[ip].q)} pour la cote : cet écart n'est pas encore prouvé.</p>`);
- $('jour').innerHTML=B.jours.slice().reverse().map(([j,n])=>`<option value="${j}">${DL(j)} (${n} courses)</option>`).join('');
+ try{const I=await lire(RAW+'index.json');I.jours.filter(x=>x.date>B.fin).sort((a,b)=>a.date<b.date?-1:1).forEach(x=>B.jours.push([x.date,0,'direct']))}catch(e){}
+ $('jour').innerHTML=B.jours.slice().reverse().map(([j,n])=>`<option value="${j}">${DL(j)}${n?` (${n} courses)`:''}</option>`).join('');
  $('mod').innerHTML='<option value="-1">Le meilleur de chaque course</option>'+B.modeles.map((m,i)=>`<option value="${i}">${E(N(m[0]))}</option>`).join('');
  PUB=B.modeles.findIndex(m=>m[0]==='Le public (cote)');
  $('lm').innerHTML=B.modeles.map(m=>`<div class="mo"><b>${E(N(m[0]))}</b> <span class="d">${E({'coulisse':"à l'essai",'production':'en service','ancien':'ancien','repère':'repère'}[m[1]]||m[1])}</span><br>${E(m[2])}</div>`).join('');
  const nf=n=>n.toLocaleString('fr-FR');
  $('manque').textContent=`Sur ${nf(B.courses)} courses prédites, ${nf(B.avec)} ont une arrivée connue. Les ${nf(B.courses-B.avec)} autres ne comptent pas : ${B.annul} ont été annulées${B.courses-B.avec>B.annul?`, ${B.courses-B.avec-B.annul} sans trois chevaux classés ou sans arrivée retrouvée`:''}.`;
- $('maj').textContent=`Données du ${D(B.debut)} au ${D(B.fin)}. Mise à jour le ${D(B.maj)}.`;
+ $('maj').textContent=`Scores calculés sur les courses du ${D(B.debut)} au ${D(B.fin)}. Les courses suivantes s'ajoutent d'elles-mêmes à l'historique, après chaque arrivée.`;
  $('per').onchange=$('fam').onchange=$('lis').onchange=force;$('jour').onchange=jour;$('mod').onchange=jour;$('av').onclick=()=>pas(-1);$('ap').onclick=()=>pas(1);
  force();prof();jour();$('pp').onchange=prof;
 })();
