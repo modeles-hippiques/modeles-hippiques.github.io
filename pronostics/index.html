@@ -36,6 +36,14 @@ select{font:inherit;min-height:44px;border:1px solid var(--trait);border-radius:
 table{border-collapse:collapse;margin-top:14px;width:100%;max-width:560px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--doux);font-weight:500}
 footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 @media(max-width:440px){.tete{padding-block:14px}.tete p{margin:8px 0;line-height:1.4}.tete h1{font-size:26px}.tete+main>.b:first-child{padding-top:14px}.ch label{grid-template-columns:auto 1fr;align-items:center;gap:10px;flex:1}#etat{margin:8px 0;font-size:13px}#nav{grid-template-columns:repeat(3,1fr);gap:6px}#nav a{padding:5px 7px;min-height:58px;font-size:12px}#nav b{font-size:15px}.n{width:35px;height:36px;font-size:17px}.k,.s{gap:4px}.m{gap:4px 6px;font-size:12.5px}.m .k{gap:2px}.m .n{width:26px;height:31px;font-size:14px}.m .n sup{font-size:8px;right:1px;top:0}.m .n.cp{width:30px;font-size:12px;border-width:1px}.m small{font-size:12px}}
+/*gen*/.bg{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--lien);border-radius:6px;background:none;color:var(--lien);cursor:pointer;justify-self:start}.bg.p{background:var(--vert);border-color:var(--vert);color:#fff}
+#gen{width:min(720px,100%);max-width:100%;max-height:min(92dvh,900px);border:0;border-radius:10px;padding:0;background:var(--bg);color:var(--ink)}#gen::backdrop{background:#0009}
+#gen .gt{position:sticky;top:0;z-index:2;background:var(--vert);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px}#gen .gt h2{font-size:21px}#gen .gt button{font:inherit;font-weight:600;min-height:44px;padding:0 12px;border:1px solid #fff8;border-radius:6px;background:none;color:#fff;cursor:pointer}
+#gen .gc{padding:14px 18px 22px;display:grid;gap:14px}#gen p{margin:0}#gen fieldset{border:0;margin:0;padding:0}#gen legend{font-size:14px;color:var(--doux);padding:0 0 5px}
+#gen .g2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#gen input{font:inherit;min-height:44px;width:100%;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px}
+#gen .gk{display:flex;flex-wrap:wrap;gap:7px}#gen .gk button{font:inherit;font-size:18px;font-weight:700;min-width:46px;height:46px;border-radius:6px;border:1px solid var(--trait);background:none;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}#gen .gk button.cp{border:2px dashed var(--doux)}#gen .gk button[aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:#fff}
+#gen .gr0{background:var(--pale);border-radius:8px;padding:12px 14px;display:grid;gap:6px}#gen ol{list-style:none;margin:0;padding:0}#gen li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}#gen li span{color:var(--doux);font-size:14px}#gen li b{font-size:17px;overflow-wrap:anywhere}#gen li.ok{background:var(--g5);color:var(--g5t)}#gen li.ok span{color:inherit}#gen .ga{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){#gen{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}/*fin-gen*/
 </style></head><body>
 <header class="b tete"><div class="in"><p style="margin:0 0 14px"><a href="../">Résultats de tous les modèles</a></p>
 <h1>Nos pronostics, publiés avant la course</h1>
@@ -45,6 +53,7 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 <section class="b"><div class="in">
 <div class="ch"><label for="jour">Jour<select id="jour"></select></label></div>
 <p class="d" id="etat" aria-live="polite">Chargement des courses…</p>
+<!--gen--><button type="button" class="bg p" id="gen-o" data-gen="" hidden>Générateur de combinaisons</button><!--fin-gen-->
 <nav id="nav" aria-label="Choisir une course"></nav>
 <div class="le" id="le" hidden><span><i style="background:var(--g3)"></i>dans les 3 premiers</span><span><i style="background:var(--g5)"></i>4e ou 5e</span><span>Petit chiffre : la place</span></div>
 <div id="lc" style="scroll-margin-top:12px"></div></div></section>
@@ -55,6 +64,14 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 <div><h3>Combien de chevaux</h3><p>Du plus fort au moins fort. Jusqu'à 15 partants, la moitié, arrondie au-dessus : 6 chevaux sur 11 ou 12, 7 sur 13 ou 14. À partir de 16 partants, 8 chevaux, plus un 9e entre parenthèses : il est complémentaire, pas prioritaire. Au Quinté+, toujours 8 chevaux au moins, et le 9e à partir de 16 partants.</p><p style="margin-top:8px">Règle appliquée depuis le 26 décembre 2026 à 13 h 35. Avant, nous donnions 9 chevaux dès 11 partants ; ces listes restent telles quelles. Exception : le Quinté+ du 26 décembre garde son 9e cheval, avec 14 partants.</p></div>
 </div></div></section>
 <section class="b qu"><div class="in"><h2>Le bilan des pronostics publiés</h2><div id="bilan"></div></div></section></main>
+<!--gen--><dialog id="gen" aria-labelledby="gen-t"><div class="gt"><h2 id="gen-t">Générateur de combinaisons</h2><button type="button" id="gen-x">Fermer</button></div><div class="gc">
+<p class="d">Choisissez une course, un modèle et un pari. La page range les combinaisons de la plus probable à la moins probable, d'après la place des chevaux dans la liste du modèle.</p>
+<div class="g2"><label>Course<select id="gen-c"></select></label><label>Modèle<select id="gen-m"></select></label><label>Pari<select id="gen-p"></select></label><label>Mise par combinaison, en € (facultatif)<input id="gen-e" inputmode="decimal" autocomplete="off" placeholder="ex. 2"></label></div>
+<fieldset id="gen-fk"><legend>Vos chevaux : touchez pour ajouter ou retirer</legend><div class="gk" id="gen-k"></div></fieldset>
+<fieldset id="gen-fb"><legend>Chevaux de base, présents dans toutes les combinaisons (facultatif)</legend><div class="gk" id="gen-b"></div></fieldset>
+<div class="gr0" id="gen-r" aria-live="polite"></div><ol id="gen-l"></ol><div class="ga"><button type="button" class="bg" id="gen-s">Voir toutes les combinaisons</button><button type="button" class="bg" id="gen-y">Copier la liste</button></div>
+<p class="d">Ces chances sont des moyennes : elles viennent de la place occupée par les chevaux dans les listes de tous nos modèles réunis, sur 1 523 courses passées, et non des qualités propres à la course. Contrôle sur les 383 courses suivantes : au trot, les combinaisons du haut sont bien sorties plus souvent que les autres. Au plat et en obstacle, ce n'est pas encore confirmé. Pour le Quarté+, le Multi et le Quinté+, ne retenez qu'un ordre de grandeur.</p>
+<p class="d">Plus probable ne veut pas dire rentable. Pas un conseil de jeu, aucun gain n'est promis. Interdit aux mineurs. Joueurs Info Service : 09 74 75 13 13 (appel non surtaxé).</p></div></dialog><!--fin-gen-->
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
 <p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
 <script>
@@ -88,13 +105,15 @@ function carte(c,j){
  return `<article class="c">${tete}${arr}<div class="d">${G[0].l.length<9&&c.quinte&&G[0].l.length*2>p.partants+1?`Quinté+ : ${G[0].l.length} chevaux. `:G[0].l.length<9?`La moitié des partants, soit ${G[0].l.length} chevaux. `:'8 chevaux, plus un 9e complémentaire entre parenthèses. '}${p.modeles?'':'Seule notre liste de référence était publiée pour cette course.'}</div>
 <div>${fini?`<div class="d">${nb>1?(eg>1?`Meilleur résultat sur cette course, à égalité avec ${eg-1} autre${eg>2?'s':''} :`:'Meilleur résultat sur cette course :'):''}</div>${ligne(G[0],c,1)}${G.length>1?`<details><summary>Voir les ${G.length-1} autres modèles</summary>${G.slice(1).map(g=>ligne(g,c)).join('')}</details>`:''}`:G.map(g=>ligne(g,c)).join('')}</div>
 <div class="d">${ch.map(n=>`${n} ${E(p.noms[n])}`).join(' · ')}</div>${(c.np||[]).length?`<div class="d">Non-partant depuis la publication : ${c.np.join(', ')}.</div>`:''}
+<!--gen-->${c.annulee?'':`<button type="button" class="bg" data-gen="${E(c.id)}">Combinaisons de cette course</button>`}<!--fin-gen-->
 <div class="d">Publié à ${H(p.publie)}, ${E(p.avant)} minutes avant le départ prévu. <a href="${PREUVE}${E(j)}/${E(c.id)}.json">Vérifier sur GitHub</a></div></article>`}
 function bouton(c,j){
  const parti=new Date(c.depart)<Date.now(),e=c.annulee?'annulée':c.arrivee?.length?'arrivée connue':c.prono?(parti?'partie':'publiée'):parti?'non publiée':`vers ${H1(c.depart)}`;
  return `<a href="#${E(j)}/${E(c.id)}" class="${c.prono?'pu':''}${c.quinte?' qi':''}"${sel===c.id?' aria-current="true"':''}><b>${H(c.depart)}</b><span>${c.quinte?'<strong>Quinté+</strong> ':E(c.lieu)+' '}${E(c.id)}</span><em>${e}</em></a>`}
 const groupe=(t,l,j)=>l.length?`<div class="gr"><h2>${t}</h2>${l.map(c=>carte(c,j)).join('')}</div>`:'';
 function rendre(J){
- D=J;const L=J.courses.filter(c=>c.suivie||c.prono),hors=J.courses.filter(c=>!c.suivie&&!c.prono),now=Date.now();
+ D=J;/*gen*/setTimeout(GEN.maj);/*fin-gen*/
+const L=J.courses.filter(c=>c.suivie||c.prono),hors=J.courses.filter(c=>!c.suivie&&!c.prono),now=Date.now();
  const fini=c=>c.arrivee||c.annulee||new Date(c.depart)<now,a=L.filter(c=>!fini(c)),pub=L.filter(c=>c.prono).length;
  $('etat').textContent=`${pl(pub,'course publiée','courses publiées')} sur ${pl(L.length,'course suivie','courses suivies')}. Dernière mise à jour à ${H(J.maj)}.`;
  const un=L.find(c=>c.id===sel),abs=sel&&!un;if(abs)sel='';
@@ -117,6 +136,61 @@ function bilan(){
  const pub=S('publiees'),man=S('manquees');
  $('bilan').innerHTML=(n?`<table><thead><tr><th></th><th>Référence, 9 chevaux</th><th>Ses 8 premiers</th></tr></thead><tbody><tr><td>Chevaux trouvés parmi les 5 premiers, en moyenne</td><td><b>${F(S('q9')/n)}</b></td><td>${F(S('q8')/n)}</td></tr><tr><td>Courses où les 3 premiers sont tous dans la liste</td><td><b>${S('t9')} sur ${n}</b></td><td>${S('t8')} sur ${n}</td></tr></tbody></table><p class="d">Sur ${pl(n,'course publiée','courses publiées')} avec 9 chevaux.${n<100?' Sous 100 courses, le hasard pèse trop pour conclure.':''}</p>`:'<p>Pas encore d\'arrivée connue pour une course publiée avec 9 chevaux.</p>')
  +tm+(np?`<h3 style="margin-top:28px">Courses à moins de 9 chevaux</h3><p>Notre liste de référence : ${F(S('p3')/np)} des 3 premiers trouvés en moyenne, sur ${pl(np,'course','courses')}.</p>`:'')+tp+`<p class="d">${pl(pub,'pronostic publié','pronostics publiés')} avant le départ${man?`, ${pl(man,'course suivie sans pronostic à temps','courses suivies sans pronostic à temps')}`:''}.</p>`}
+/*gen*/
+const GEN=(()=>{
+const CAL={plat:[.262,.144,1,.814,.749,.58,.528],trot:[0,.276,1,.732,.543,.424,.295],obstacle:[.566,.092,1,.839,.562,.315,.279]};
+const fam=d=>/^trot/.test(d)?'trot':d==='plat'?'plat':'obstacle';
+// force par place (Henery) : k chevaux classés, les autres partants se partagent les forces restantes
+const forces=(d,n,k)=>{const [a,b,...g]=CAL[fam(d)];return g.map(e=>{let w=[...Array(n)].map((_,i)=>Math.exp(-e*(a*Math.log(i+1)+b*i)));const s=w.reduce((x,y)=>x+y);w=w.map(x=>x/s);
+ if(n>k){const m=w.slice(k).reduce((x,y)=>x+y)/(n-k);w=w.map((x,i)=>i<k?x:m)}return w})};
+const proba=W=>{const M=new Map([['',1]]);const f=S=>{const c=S.join();if(M.has(c))return M.get(c);const r=W[S.length-1],t=S.reduce((x,i)=>x+r[i],0);let v=0;S.forEach((i,j)=>{v+=f(S.filter((_,x)=>x!==j))*r[i]/(1-t+r[i])});M.set(c,v);return v};return f};
+const combis=(A,k)=>{const R=[],c=[];(function r(i){if(c.length===k){R.push([...c]);return}for(let j=i;j<=A.length-k+c.length;j++){c.push(A[j]);r(j+1);c.pop()}})(0);return R};
+// L : numéros du plus fort au moins fort ; k : longueur de la liste du modèle ; n : partants ; joues, bases : numéros ; top : places à prendre
+function calcul({disc,L,k,n,joues,bases,q,top}){
+ n=Math.max(n,L.length);const f=proba(forces(disc,n,k)),ix=new Map(L.map((x,i)=>[x,i])),J=joues.map(x=>ix.get(x)).sort((a,b)=>a-b),B=bases.map(x=>ix.get(x)).sort((a,b)=>a-b),A=J.filter(i=>!B.includes(i));
+ if(B.length>q||A.length+B.length<q)return null;
+ const T=combis(A,q-B.length).map(c=>[...B,...c].sort((a,b)=>a-b));let P,tot=0;
+ if(top===q){P=T.map(f);tot=P.reduce((a,b)=>a+b,0)}
+ else{const m=new Map(T.map(c=>[c.join(),0]));for(const S of combis([...Array(n).keys()],top)){const v=f(S);let un=false;for(const c of combis(S,q)){const y=c.join();if(m.has(y)){m.set(y,m.get(y)+v);un=true}}if(un)tot+=v}P=T.map(c=>m.get(c.join()))}
+ return{tot,l:T.map((c,i)=>({n:c.map(j=>L[j]),p:P[i]})).sort((a,b)=>b.p-a.p)}}
+const PARIS={5:['Quinté+ (5 chevaux)',5,5],4:['Quarté+ (4 chevaux)',4,4],m:['Multi en 4 (4 chevaux)',4,4],3:['Tiercé, en désordre (3 chevaux)',3,3],t:['Trio (3 chevaux)',3,3],2:['Couplé gagnant (2 chevaux)',2,2],d:['2 sur 4 (2 chevaux)',2,4]};
+let c=null,joues=[],bases=[],tout=false,txt='';
+const g=i=>$('gen-'+i),pc=x=>{const v=100*x;return(v<.01?'moins de 0,01':v.toLocaleString('fr-FR',{minimumFractionDigits:v<10?2:1,maximumFractionDigits:v<10?2:1}))+' %'};
+const mods=()=>[[REF,[...c.prono.nos,...c.prono.suite]],...(c.prono.modeles||[])],np=()=>c.np||[];
+const liste=()=>g('m').value===''?null:mods()[+g('m').value][1].filter(n=>!np().includes(n));
+const ordre=()=>{const l=liste();return[...l,...[...new Set(mods().flatMap(m=>m[1]))].filter(n=>!l.includes(n)&&!np().includes(n))]};
+const btn=(n,on,cp)=>`<button type="button" data-n="${E(n)}" aria-pressed="${on}"${cp?' class="cp"':''} title="${E(c.prono.noms[n])}" aria-label="${E(n)} ${E(c.prono.noms[n])}${cp?', cheval complémentaire':''}">${E(n)}</button>`;
+function course(id,mod){c=D.courses.find(x=>x.id===id&&x.prono);if(!c)return;
+ g('m').innerHTML='<option value="">Choisissez un modèle</option>'+mods().map((m,i)=>`<option value="${i}">${E(m[0])}</option>`).join('');
+ const i=mods().findIndex(m=>m[0]===mod);if(i>=0)g('m').value=i;
+ const N=c.prono.partants-np().length,v=g('p').value,K=c.quinte?['5','4','3','2','d']:N>=10?['t','2','d','m']:['t','2'];
+ g('p').innerHTML=K.map(k=>`<option value="${k}">${PARIS[k][0]}</option>`).join('');if(K.includes(v))g('p').value=v;modele()}
+function modele(){bases=[];tout=false;const l=liste();joues=l?mods()[+g('m').value][1].slice(0,8).filter(n=>!np().includes(n)):[];maj()}
+function maj(){
+ const l=liste();g('fk').hidden=g('fb').hidden=g('l').hidden=!l;g('s').hidden=g('y').hidden=true;txt='';
+ if(!l){g('r').innerHTML='Choisissez un modèle : ses chevaux se placent tout seuls, puis vous les changez comme vous voulez.';return}
+ const O=ordre(),comp=mods()[+g('m').value][1][8];bases=bases.filter(n=>joues.includes(n));
+ g('k').innerHTML=O.map(n=>btn(n,joues.includes(n),n===comp)).join('');g('b').innerHTML=O.filter(n=>joues.includes(n)).map(n=>btn(n,bases.includes(n))).join('');g('fb').hidden=!joues.length;
+ const [,q,top]=PARIS[g('p').value],r=calcul({disc:c.disc,L:O,k:l.length,n:c.prono.partants-np().length,joues,bases,q,top});
+ if(!r){g('l').innerHTML='';g('r').textContent=bases.length>q?`Trop de chevaux de base : ce pari se joue à ${q} chevaux.`:`Il faut au moins ${q} chevaux pour ce pari ; vous en avez ${joues.length}.`;return}
+ const N=r.l.length,a=c.arrivee||[],fini=a.length>=top,A=a.slice(0,top),ok=x=>fini&&x.n.every(n=>A.includes(n)),w=r.l.map((x,i)=>ok(x)?i+1:0).filter(Boolean),m=parseFloat(g('e').value.replace(',','.'));
+ g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div><div>Chance que ${N>1?'l\'une d\'elles':'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`
+ +(fini?`<div>${w.length?(w.length>1?`Combinaisons gagnantes : n° ${w.join(', ')} de la liste.`:`Combinaison gagnante : n° ${w[0]} de la liste.`):'Aucune de ces combinaisons n\'est sortie.'} Arrivée : ${A.join(' - ')}</div>`:'')
+ +(new Date(c.depart)<Date.now()||fini?'<div class="d">Course déjà partie : à lire comme un exemple.</div>':'<div class="d">Le PMU ne propose pas tous les paris sur chaque course : vérifiez avant de jouer.</div>');
+ g('l').innerHTML=(tout?r.l:r.l.slice(0,20)).map((x,i)=>`<li${ok(x)?' class="ok"':''}><span>${i+1}</span><b>${x.n.map(E).join(' - ')}</b><span>${pc(x.p)}</span></li>`).join('');
+ g('s').hidden=tout||N<=20;g('s').textContent=`Voir les ${N} combinaisons`;g('y').hidden=false;txt=r.l.map(x=>x.n.join('-')).join('\n')}
+function ouvrir(id){const L=(D?D.courses:[]).filter(x=>x.prono&&!x.annulee).sort((x,y)=>new Date(x.depart)-new Date(y.depart)),now=Date.now(),mod=c&&g('m').value!==''?mods()[+g('m').value][0]:'';
+ const V=L.filter(x=>new Date(x.depart)>=now),P=L.filter(x=>new Date(x.depart)<now).reverse(),op=x=>`<option value="${E(x.id)}">${H(x.depart)} · ${E(x.lieu)} ${E(x.id)}${x.quinte?' · Quinté+':''}</option>`;
+ g('c').innerHTML=(V.length?`<optgroup label="À venir">${V.map(op).join('')}</optgroup>`:'')+(P.length?`<optgroup label="Déjà parties">${P.map(op).join('')}</optgroup>`:'');
+ if(!L.length)return;const x=L.find(y=>y.id===id)||V.find(y=>y.quinte)||V[0]||P[0];g('c').value=x.id;course(x.id,mod);if(!$('gen').open)$('gen').showModal();$('gen').scrollTop=0}
+g('c').onchange=()=>course(g('c').value,g('m').value!==''?mods()[+g('m').value][0]:'');g('m').onchange=modele;g('p').onchange=()=>{tout=false;maj()};g('e').oninput=maj;
+const bascule=(id,f)=>g(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;f(n);maj();g(id).querySelector(`[data-n="${n}"]`)?.focus()});
+bascule('k',n=>{joues=joues.includes(n)?joues.filter(x=>x!==n):[...joues,n]});bascule('b',n=>{bases=bases.includes(n)?bases.filter(x=>x!==n):[...bases,n]});
+g('s').onclick=()=>{tout=true;maj()};g('x').onclick=()=>$('gen').close();$('gen').addEventListener('click',e=>{if(e.target===$('gen'))$('gen').close()});
+g('y').onclick=async()=>{let t='Copié';try{await navigator.clipboard.writeText(txt)}catch(e){t='Copie refusée par le navigateur'}g('y').textContent=t;setTimeout(()=>g('y').textContent='Copier la liste',1800)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gen]');if(b)ouvrir(b.dataset.gen)});
+return{calcul,maj:()=>{$('gen-o').hidden=!(D&&D.courses.some(x=>x.prono&&!x.annulee))}}})();
+/*fin-gen*/
 async function jour(){const j=$('jour').value;
  try{const J=await lire(`${j}/jour.json`);if($('jour').value!==j)return;
   if(J)rendre(J);else{$('etat').textContent=j===auj()?'Le programme du jour n\'est pas encore publié. Il arrive en général dans la matinée.':'Aucune donnée pour ce jour.';$('lc').innerHTML=$('nav').innerHTML='';$('le').hidden=true}
