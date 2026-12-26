@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La force des modèles hippiques</title>
+<meta name="claude:search" content="Page publique en français sur des modèles qui prédisent l'arrivée des courses hippiques françaises. On compare la force de chaque modèle à une liste de référence de 8 chevaux et à la cote du public, puis on parcourt les courses jour par jour avec l'arrivée et les chevaux trouvés en couleur. Fond blanc et vert bouteille, pensée pour le téléphone.">
+<meta name="description" content="Des modèles prédisent les courses hippiques françaises avant le départ. Voici toutes leurs listes, toutes les arrivées, et la question que nous vous posons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1712);--ink:light-dark(#14211b,#e9f1ec);--doux:light-dark(#53645b,#a3b5ab);--trait:light-dark(#d5dfd9,#2a3b32);
+--vert:light-dark(#0f4a35,#0f4a35);--pale:light-dark(#eaf3ee,#13241c);--g3:light-dark(#2e9e5b,#2e9e5b);--g5:light-dark(#bfe6cc,#1f5a3a);--g5t:light-dark(#0d3a22,#d9f5e3);--or:light-dark(#d96a00,#ff9a3d);--lien:light-dark(#0f5f42,#7fdcae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.b{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:0 auto}
+h1,h2{line-height:1.08;margin:0;font-weight:800;font-stretch:88%;text-wrap:balance}h1{font-size:clamp(31px,4.9vw,48px)}h2{font-size:clamp(25px,3.6vw,36px)}
+h3{font-size:18px;margin:0 0 6px}p{margin:12px 0;max-width:66ch}a{color:var(--lien)}.d{color:var(--doux);font-size:14px}
+.tete{background:var(--vert);color:#fff}.tete p{color:#d8eade}.tete .in{display:grid;gap:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.cf{display:grid;gap:16px;margin:0}.cf div{border-top:2px solid #ffffff55;padding-top:8px}.cf small{font-size:.55em}.cf dt{font-size:14px;color:#d8eade}.cf dd{margin:0;font-size:34px;font-weight:800;line-height:1.1;font-stretch:88%}
+.ch{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}label{display:grid;gap:3px;font-size:14px;color:var(--doux);flex:1 1 210px}
+select,button{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.l{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 20px;padding:9px 0;border-top:1px solid var(--trait);align-items:center}
+.l b{display:block;line-height:1.25}.l small{color:var(--doux);font-size:13px}
+.p{position:relative;height:30px;background:var(--pale);border-radius:4px}.p i{position:absolute}
+.p .z{left:50%;top:-10px;bottom:-10px;width:2px;background:var(--ink)}.p .v{height:6px;top:12px;border-radius:3px;background:var(--doux);opacity:.5}.p .o{width:14px;height:14px;top:8px;margin-left:-7px;border-radius:50%;background:var(--doux)}
+.plus .v,.plus .o{background:var(--g3)}.moins .v,.moins .o{background:var(--or)}
+.ax{padding:0 0 8px;border:0;font-size:13px;color:var(--doux)}.ax div{display:flex;justify-content:space-between;gap:8px}
+details>summary{cursor:pointer;min-height:44px}
+.c{border-top:1px solid var(--trait)}.c summary{display:grid;gap:8px;padding:14px 0;list-style:none}.c summary::-webkit-details-marker{display:none}
+.ti{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.ti b{font-size:18px}.ti .f{margin-left:auto;color:var(--lien);font-size:14px;font-weight:600}
+.c .f::after{content:"Voir tous les modèles"}.c[open] .f::after{content:"Refermer"}
+.k{display:flex;gap:4px;flex-wrap:nowrap;align-items:center}
+.n{flex:0 0 35px;height:35px;border-radius:6px;display:grid;place-items:center;font-weight:700;background:var(--pale);border:2px solid transparent;position:relative;font-variant-numeric:tabular-nums}
+.n sup{position:absolute;right:2px;top:1px;font-size:10px;line-height:1}
+.n.t{background:var(--g3);color:#fff}.n.q{background:var(--g5);color:var(--g5t)}.n.h{border-color:var(--or)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 324px 130px;gap:4px 16px;align-items:center;padding:8px 0;border-top:1px dotted var(--trait)}.r .s{font-size:14px}.r .s b{font-variant-numeric:tabular-nums}
+.le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}.le span{display:flex;gap:7px;align-items:center}.le .n{flex-basis:30px;height:30px}
+.qu{background:var(--pale)}.g{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:22px}.g p{margin:0}
+.mo{padding:10px 0;border-top:1px solid var(--trait)}footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
+.br{background:var(--or);color:#1d0f00;font-weight:600;padding:8px max(5vw,16px);font-size:14px}
+@media(max-width:760px){.tete .in{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cf dd{font-size:27px;white-space:nowrap}.cf dt{font-size:13px;line-height:1.3}.l,.r{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,1fr) auto}.r .k{grid-column:1/-1;grid-row:2}.n{flex:0 1 38px}}
+</style></head><body>
+<div class="br" id="brouillon" hidden>Brouillon privé, pas encore public.</div>
+<header class="b tete"><div class="in"><div>
+<h1 id="titre">Nos 8 chevaux font mieux que la cote du public. Aucun modèle n'a encore prouvé qu'il fait mieux.</h1>
+<p id="intro">Chaque jour, des modèles classent les chevaux des courses françaises avant le départ. Nous montrons ici toutes leurs listes et toutes les arrivées, réussites et échecs compris.</p></div>
+<dl class="cf" id="cf"></dl></div></header>
+<main>
+<section class="b" id="force"><div class="in"><h2>La force de chaque modèle</h2>
+<p>Chaque modèle donne 8 chevaux. On compte combien des 5 premiers à l'arrivée s'y trouvent, puis on compare avec notre liste de référence, « nos 8 », sur les mêmes courses.</p>
+<div class="ch"><label for="per">Période<select id="per"><option value="r">Depuis le 08/12, règle actuelle</option><option value="t">Depuis le début, 19/09</option></select></label>
+<label for="fam">Discipline<select id="fam"><option value="tout">Toutes</option><option value="plat">Plat</option><option value="trot attelé">Trot attelé</option><option value="obstacle">Obstacle</option></select></label></div>
+<p class="d" id="ref"></p><div id="ch"></div>
+<p class="d">Le point est l'écart moyen, la barre son intervalle à 95 %. Une barre qui touche le trait central ne prouve aucune différence. Courses de 11 partants et plus. Comme on compare une vingtaine de modèles, un ou deux peuvent sortir du lot par simple hasard.</p>
+<p class="d" id="avert" hidden>Avant le 08/12, nos 8 suivaient une règle plus ancienne et plus faible. Une bonne partie de l'avance visible ici vient de là.</p>
+</div></section>
+<section class="b qu" id="question"><div class="in"><h2>Comment réunir ces modèles en une seule liste de 8 chevaux ?</h2>
+<p>Les modèles ne se trompent pas sur les mêmes chevaux : chacun en trouve que les autres manquent. Nous avons essayé de les réunir de plusieurs façons, sans gain prouvé jusqu'ici. Nous demandons donc votre avis.</p>
+<div class="g"><div><h3>La règle du jeu</h3><p>Toujours 8 chevaux, jamais plus. Allonger la liste trouve plus de chevaux sans mieux prédire.</p></div>
+<div><h3>Ce que nous cherchons</h3><p>Une façon de choisir entre deux modèles en désaccord, une information que nous n'utilisons pas, une erreur dans notre méthode.</p></div>
+<div><h3>Comment une idée est jugée</h3><p>Elle est écrite avant l'essai, puis comparée à nos 8 sur des courses qu'elle n'a jamais vues.</p></div></div>
+<p id="avis"></p></div></section>
+<section class="b" id="courses"><div class="in"><h2>Toutes les courses, jour par jour</h2>
+<div class="ch"><label for="jour">Jour<select id="jour"></select></label><label for="mod">Modèle suivi<select id="mod"></select></label></div>
+<div class="ch" style="margin-top:0"><button id="av" style="flex:1;width:auto">Jour précédent</button><button id="ap" style="flex:1;width:auto">Jour suivant</button></div>
+<div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de nos 8</span></div>
+<p class="d" id="rj" aria-live="polite"></p><div id="lc"><p>Chargement des courses…</p></div></div></section>
+<section class="b qu" id="modeles"><div class="in"><h2>Les modèles en une phrase</h2><div id="lm" style="margin-top:18px"></div></div></section>
+<section class="b" id="methode"><div class="in"><h2>Méthode et limites</h2><div class="g">
+<div><h3>Prédit avant le départ</h3><p>On garde la dernière prédiction enregistrée avant l'heure de départ. Une liste marquée ° a été recalculée après la course, car le modèle n'existait pas encore : elle est montrée mais ne compte pas dans les scores.</p></div>
+<div><h3>Toutes les courses sont montrées</h3><p id="manque"></p></div>
+<div><h3>Des périodes courtes</h3><p>Plusieurs modèles n'ont que quelques semaines, parfois quelques jours. Sous 100 courses communes, nous n'en tirons aucune conclusion.</p></div>
+<div><h3>Trouver n'est pas gagner</h3><p>Placer des chevaux dans une liste ne dit pas si un pari rapporte. Aucun gain n'est calculé ni promis ici, et ces listes ne sont pas des conseils de jeu.</p></div>
+</div></div></section></main>
+<footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Arrivées : PMU, ZEturf et Equidia.</p>
+<p>Les jeux d'argent sont interdits aux mineurs et comportent des risques : endettement, isolement, dépendance. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p><p id="maj"></p></div></footer>
+<script>
+{
+// Réglages de publication : renseigner puis republier.
+const PUBLIC=true;            // true : retire le bandeau « Brouillon »
+const AVIS=[];                // ex. [["Commenter sur Facebook","https://…"],["Écrire sans compte","https://…"]]
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=(x,n=2)=>x.toFixed(n).replace('.',','),S=x=>(Math.abs(x)<.005?'':x>0?'+':'−')+F(Math.abs(x)),D=j=>j.split('-').reverse().join('/');
+const JS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const DL=j=>{const[a,m,d]=j.split('-').map(Number);return JS[new Date(a,m-1,d).getDay()]+' '+d+' '+MS[m-1]};
+const N=m=>m==='NOS 8 (production)'?'Nos 8 (référence)':m;
+$('brouillon').hidden=PUBLIC;
+$('avis').innerHTML=AVIS.length?AVIS.map(([t,u])=>`<a href="${E(u)}" style="font-weight:700;margin-right:20px">${E(t)}</a>`).join(''):"Donnez votre avis en commentaire sur notre page Facebook, « La force des modèles hippiques ».";
+let B,mem={};
+const lire=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+function force(){
+ const t=B.bilan[$('per').value+'|'+$('fam').value],R=t[0],M=.4,X=v=>50+50*Math.max(-1,Math.min(1,v/M));
+ $('avert').hidden=$('per').value==='r';
+ $('ref').textContent=`Nos 8 : ${F(R.q)} des 5 premiers trouvés en moyenne et tiercé complet dans ${Math.round(R.t3)} % des ${R.n} courses. Les 8 chevaux ne disent rien de l'ordre.`;
+ const L=Object.entries(t).filter(([i,d])=>+i&&d.e!==undefined).sort((a,b)=>b[1].e-a[1].e);
+ const ligne=([i,d])=>{const c=d.nc<100?'':d.b>0?'plus':d.u<0?'moins':'';
+  const lu=d.nc<100?'trop peu de courses':d.b>0?'devant nos 8, à confirmer':d.u<0?'derrière nos 8':'pas de différence prouvée';
+  return `<div class="l ${c}"><div><b>${E(N(B.modeles[i][0]))}</b><small>${S(d.e)} cheval par course, ${lu} · ${d.nc} courses</small></div><div class="p" role="img" aria-label="Écart ${S(d.e)}, de ${S(d.b)} à ${S(d.u)}"><i class="z"></i><i class="v" style="left:${X(d.b)}%;width:${X(d.u)-X(d.b)}%"></i><i class="o" style="left:${X(d.e)}%"></i></div></div>`};
+ const a=L.filter(x=>x[1].nc>=100),b=L.filter(x=>x[1].nc<100);
+ $('ch').innerHTML=(a.length?`<div class="l ax"><span></span><div><span>moins que nos 8</span><span>nos 8</span><span>plus que nos 8</span></div></div>`+a.map(ligne).join(''):'<p>Aucun modèle n\'a encore 100 courses communes avec nos 8 dans ce choix.</p>')
+ +(b.length?`<details style="border-top:1px solid var(--trait)"><summary style="padding:12px 0;font-weight:600">${b.length} modèles avec moins de 100 courses : trop tôt pour juger</summary>${b.map(ligne).join('')}</details>`:'');
+}
+const puces=(q,a,n8)=>`<div class="k">${q.map(n=>{const p=a.indexOf(n);return`<span class="n${p<0?'':p<3?' t':' q'}${n8&&!n8.includes(n)?' h':''}">${E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`}).join('')}</div>`;
+const note=(q,a)=>a.length<3?'':`tiercé <b>${a.slice(0,3).filter(n=>q.includes(n)).length}/3</b>`+(a.length<5?'':` · <b>${a.filter(n=>q.includes(n)).length}/5</b>`);
+function rendre(C){
+ const m=+$('mod').value;let tot=0,nb=0,tc=0;
+ C.forEach(c=>{const l=c.l.find(x=>x[0]===m);if(l&&!l[2]&&c.a.length===5&&c.n>=B.minp){nb++;tot+=c.a.filter(n=>l[1].includes(n)).length;tc+=c.a.slice(0,3).every(n=>l[1].includes(n))}});
+ $('rj').textContent=`${C.length} courses. `+(nb?`${N(B.modeles[m][0])}, courses de ${B.minp} partants et plus prédites avant le départ : ${F(tot/nb)} des 5 premiers en moyenne, tiercé complet ${tc} fois sur ${nb}.`:'');
+ $('lc').innerHTML=C.map(c=>{const n8=c.l[0][1],l=c.l.find(x=>x[0]===m),a=c.a;
+  return `<details class="c"><summary><span class="ti"><b>${E(c.h)} · ${E(c.v)} ${E(c.c)}</b><span class="d">${E(c.d)}, ${E(c.m)} m, ${E(c.n)} partants${c.q?', Quinté+ du jour':''}</span><span class="f"></span></span>
+<span class="d">Arrivée : ${a.length?`<b style="color:var(--ink)">${a.join(' - ')}</b>`:c.x?'course annulée':'non retrouvée'}</span>
+${l?`<span class="r" style="border:0;padding:0"><span class="s">${E(N(B.modeles[m][0]))}${l[2]?' °':''}</span>${puces(l[1],a,m?n8:null)}<span class="s">${note(l[1],a)}</span></span>`:'<span class="d">Ce modèle n\'a pas prédit cette course.</span>'}</summary>
+${a.length?`<p class="d">${a.map((n,i)=>`${i+1}. ${E(c.noms[i]||'')} (${n})`).join(' · ')}</p>`:''}
+${c.l.filter(x=>x[0]!==m).map(x=>`<div class="r"><span class="s">${E(N(B.modeles[x[0]][0]))}${x[2]?' °':''}</span>${puces(x[1],a,x[0]?n8:null)}<span class="s">${note(x[1],a)}</span></div>`).join('')}</details>`}).join('')}
+async function jour(){
+ const j=$('jour').value,L=B.jours.map(x=>x[0]),i=L.indexOf(j);$('av').disabled=i<=0;$('ap').disabled=i>=L.length-1;
+ try{if(!mem[j])Object.assign(mem,await lire(`data/${B.jours[i][2]}.json`));if($('jour').value===j)rendre(mem[j])}catch(e){$('lc').innerHTML='<p>Les courses de ce jour n\'ont pas pu être chargées. Vérifiez la connexion, puis choisissez à nouveau le jour.</p>'}
+}
+const pas=k=>{const s=$('jour');s.selectedIndex-=k;jour()};
+(async()=>{
+ try{B=await lire('data/bilan.json')}catch(e){$('ch').innerHTML='<p>Les scores n\'ont pas pu être chargés. Rechargez la page.</p>';return}
+ const t=B.bilan['r|tout'],R=t[0],p=t[B.modeles.findIndex(m=>m[0]==='Le public (cote)')];
+ $('cf').innerHTML=[[F(R.q)+'<small> sur 5</small>','premiers trouvés par nos 8'],[F(p.q)+'<small> sur 5</small>','avec la seule cote du public'],[Math.round(R.t3)+' %','de tiercés complets dans nos 8']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
+ $('intro').insertAdjacentHTML('afterend',`<p style="font-size:14px">Chiffres du ${D(B.regle)} au ${D(B.fin)}, sur ${R.n} courses de ${B.minp} partants et plus.</p>`);
+ $('jour').innerHTML=B.jours.slice().reverse().map(([j,n])=>`<option value="${j}">${DL(j)} (${n} courses)</option>`).join('');
+ $('mod').innerHTML=B.modeles.map((m,i)=>`<option value="${i}">${E(N(m[0]))}</option>`).join('');
+ $('lm').innerHTML=B.modeles.map(m=>`<div class="mo"><b>${E(N(m[0]))}</b> <span class="d">${E({'coulisse':"à l'essai",'production':'en service','ancien':'ancien','repère':'repère'}[m[1]]||m[1])}</span><br>${E(m[2])}</div>`).join('');
+ const nf=n=>n.toLocaleString('fr-FR');
+ $('manque').textContent=`Sur ${nf(B.courses)} courses prédites, ${nf(B.avec)} ont une arrivée connue. Les ${nf(B.courses-B.avec)} autres ne comptent pas : ${B.annul} ont été annulées${B.courses-B.avec>B.annul?`, ${B.courses-B.avec-B.annul} sans trois chevaux classés ou sans arrivée retrouvée`:''}.`;
+ $('maj').textContent=`Données du ${D(B.debut)} au ${D(B.fin)}. Mise à jour le ${D(B.maj)}.`;
+ $('per').onchange=$('fam').onchange=force;$('jour').onchange=jour;$('mod').onchange=jour;$('av').onclick=()=>pas(-1);$('ap').onclick=()=>pas(1);
+ force();jour();
+})();
+}
+</script></body></html>
