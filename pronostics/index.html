@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Pronostics avant la course · La force des modèles hippiques</title>
-<meta name="description" content="Nos 8 chevaux et le 9e, publiés environ une heure avant chaque course française, jamais modifiés ensuite, puis comparés à l'arrivée.">
+<meta name="description" content="Nos 9 chevaux, publiés environ une heure avant chaque course française, jamais modifiés ensuite, puis comparés à l'arrivée.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
@@ -35,7 +35,7 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 </style></head><body>
 <header class="b tete"><div class="in"><p style="margin:0 0 14px"><a href="../">Résultats de tous les modèles</a></p>
 <h1>Nos pronostics, publiés avant la course</h1>
-<p>Environ une heure avant chaque départ, nous publions nos 8 chevaux, du plus fort au moins fort, et le 9e. La liste ne change plus ensuite. L'arrivée s'affiche à côté, que nous ayons eu raison ou tort.</p>
+<p>Environ une heure avant chaque départ, nous publions nos 9 chevaux, du plus fort au moins fort, ou la moitié des partants dans les petites courses. La liste ne change plus ensuite. L'arrivée s'affiche à côté, que nous ayons eu raison ou tort.</p>
 <p style="font-size:14px">Ce ne sont pas des conseils de jeu. Interdit aux mineurs. Jouer comporte des risques : endettement, isolement, dépendance.</p></div></header>
 <main>
 <section class="b"><div class="in">
@@ -47,8 +47,8 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 <section class="b"><div class="in"><h2>Comment vérifier</h2><div class="g">
 <div><h3>L'heure est celle de GitHub</h3><p>Chaque pronostic est un fichier déposé sur GitHub, un service indépendant de nous, qui date le dépôt. Le lien sous chaque course montre ce dépôt et toute modification éventuelle.</p></div>
 <div><h3>Rien après le départ</h3><p>Si notre ordinateur ou internet tombe en panne, la course porte la mention « pas de pronostic publié à temps ». Elle n'est jamais complétée après coup.</p></div>
-<div><h3>Le 9e compte à part</h3><p>Avec un cheval de plus, on en trouve forcément au moins autant. Le bilan sépare donc nos 8 et nos 9.</p></div>
-<div><h3>Les petites courses</h3><p>À 10 partants ou moins, seuls nos 5 premiers chevaux comptent comme pronostic. Les suivants sont montrés à titre indicatif et ces courses n'entrent pas dans le bilan.</p></div>
+<div><h3>Le 9e compte à part</h3><p>Avec un cheval de plus, on en trouve forcément au moins autant. Le bilan donne donc nos 9, puis nos 8 premiers seuls.</p></div>
+<div><h3>Les petites courses</h3><p>À 10 partants ou moins, nous donnons la moitié des partants, arrondie au-dessus : 4 chevaux sur 7 ou 8, 5 sur 9 ou 10. Ces courses sont comptées à part.</p></div>
 </div></div></section></main>
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
 <p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
@@ -71,12 +71,12 @@ function carte(c,j){
   const m=(new Date(c.depart)-Date.now())/6e4;
   const t=c.annulee?'':m>0?`<div class="att">Pronostic attendu vers ${new Date(new Date(c.depart)-36e5).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':',' h ')}.</div>`:'<div class="rate">Pas de pronostic publié à temps.</div>';
   return `<article class="c">${tete}${t}${arr}</article>`}
- const petite=p.nos.length<8,tr=(l,k)=>a.slice(0,k).filter(n=>l.includes(n)).length,tous=[...p.nos,...p.suite];
+ const petite=p.partants<11,tr=(l,k)=>a.slice(0,k).filter(n=>l.includes(n)).length,tous=[...p.nos,...p.suite];
  let bil='';
  if(a.length>=3){const s=(l)=>`${tr(l,3)} des 3 premiers${a.length===5?`, ${tr(l,5)} des 5 premiers`:''}`;
-  bil=`<div>${petite?'Nos 5':'Nos 8'} : <b>${s(p.nos)}</b>${!petite&&p.suite.length?(a.includes(p.suite[0])?`. Le 9e est arrivé ${a.indexOf(p.suite[0])+1}${a.indexOf(p.suite[0])?'e':'er'}.`:'. Le 9e n\'est pas dans les 5 premiers.'):'.'}</div>`}
+  bil=`<div>${petite?'Trouvés':`Nos ${tous.length}`} : <b>${s(tous)}</b>${!petite&&a.includes(p.suite[0])?', dont un grâce au 9e':''}.</div>`}
  return `<article class="c">${tete}<div class="k">${p.nos.map(n=>puce(n,c)).join('')}${petite?'':`<span class="s"><small>9e</small>${p.suite.map(n=>puce(n,c)).join('')}</span>`}</div>
-${petite&&p.suite.length?`<div class="s"><small style="margin-left:0">Petite course, les suivants :</small>${p.suite.map(n=>puce(n,c)).join('')}</div>`:''}
+${petite?`<div class="d">Petite course : la moitié des partants, soit ${p.nos.length} chevaux.</div>`:''}
 <div class="d">${tous.map(n=>`${n} ${E(p.noms[n])}`).join(' · ')}</div>${(c.np||[]).length?`<div class="d">Non-partant depuis la publication : ${c.np.join(', ')}.</div>`:''}${arr}${bil}
 <div class="d">Publié à ${H(p.publie)}, ${E(p.avant)} minutes avant le départ prévu. <a href="${PREUVE}${E(j)}/${E(c.id)}.json">Vérifier sur GitHub</a></div></article>`}
 const groupe=(t,l,j)=>l.length?`<div class="gr"><h2>${t}</h2>${l.map(c=>carte(c,j)).join('')}</div>`:'';
@@ -88,9 +88,9 @@ function rendre(J){
  $('lc').innerHTML=groupe('Pronostics publiés, course à venir',a.filter(c=>c.prono),J.date)+groupe('Bientôt publiés',a.filter(c=>!c.prono),J.date)+groupe('Courses parties',L.filter(fini).reverse(),J.date)
  +(hors.length?`<p class="d" style="margin-top:28px">Courses françaises sans pronostic de notre part ce jour : ${hors.map(c=>`${E(c.lieu)} ${E(c.id)}`).join(', ')}. Nos modèles ne couvrent pas toutes les courses.</p>`:'')}
 function bilan(){
- const S=k=>I.jours.reduce((s,j)=>s+j[k],0),n=S('n'),pub=S('publiees'),man=S('manquees');
- $('bilan').innerHTML=(n?`<table><thead><tr><th></th><th>Nos 8</th><th>Avec le 9e</th></tr></thead><tbody><tr><td>Chevaux trouvés parmi les 5 premiers, en moyenne</td><td><b>${F(S('q8')/n)}</b></td><td>${F(S('q9')/n)}</td></tr><tr><td>Courses où les 3 premiers sont tous dans la liste</td><td><b>${S('t8')} sur ${n}</b></td><td>${S('t9')} sur ${n}</td></tr></tbody></table><p class="d">Sur ${pl(n,'course','courses')} de 11 partants et plus.${n<100?' Sous 100 courses, le hasard pèse trop pour conclure.':''}</p>`:'<p>Le bilan commence avec la première course de 11 partants et plus dont l\'arrivée est connue.</p>')
- +`<p class="d">${pl(pub,'pronostic publié','pronostics publiés')} avant le départ${man?`, ${pl(man,'course suivie sans pronostic à temps','courses suivies sans pronostic à temps')}`:''}.</p>`}
+ const S=k=>I.jours.reduce((s,j)=>s+(j[k]||0),0),n=S('n'),np=S('np'),pub=S('publiees'),man=S('manquees');
+ $('bilan').innerHTML=(n?`<table><thead><tr><th></th><th>Nos 9</th><th>Nos 8 premiers</th></tr></thead><tbody><tr><td>Chevaux trouvés parmi les 5 premiers, en moyenne</td><td><b>${F(S('q9')/n)}</b></td><td>${F(S('q8')/n)}</td></tr><tr><td>Courses où les 3 premiers sont tous dans la liste</td><td><b>${S('t9')} sur ${n}</b></td><td>${S('t8')} sur ${n}</td></tr></tbody></table><p class="d">Sur ${pl(n,'course','courses')} de 11 partants et plus.${n<100?' Sous 100 courses, le hasard pèse trop pour conclure.':''}</p>`:'<p>Le bilan commence avec la première course de 11 partants et plus dont l\'arrivée est connue.</p>')
+ +(np?`<p>Petites courses : ${F(S('p3')/np)} des 3 premiers trouvés en moyenne avec la moitié des partants, sur ${pl(np,'course','courses')}.</p>`:'')+`<p class="d">${pl(pub,'pronostic publié','pronostics publiés')} avant le départ${man?`, ${pl(man,'course suivie sans pronostic à temps','courses suivies sans pronostic à temps')}`:''}.</p>`}
 async function jour(){const j=$('jour').value;
  try{const J=await lire(`${j}/jour.json`);if($('jour').value!==j)return;
   if(J)rendre(J);else{$('etat').textContent=j===auj()?'Le programme du jour n\'est pas encore publié. Il arrive en général dans la matinée.':'Aucune donnée pour ce jour.';$('lc').innerHTML='';$('le').hidden=true}
