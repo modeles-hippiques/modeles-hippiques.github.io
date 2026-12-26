@@ -160,16 +160,19 @@ const forces=(d,n,k)=>{const [a,b,...g]=CAL[fam(d)];return g.map(e=>{let w=[...A
  if(n>k){const m=w.slice(k).reduce((x,y)=>x+y)/(n-k);w=w.map((x,i)=>i<k?x:m)}return w})};
 const proba=W=>{const M=new Map([['',1]]);const f=S=>{const c=S.join();if(M.has(c))return M.get(c);const r=W[S.length-1],t=S.reduce((x,i)=>x+r[i],0);let v=0;S.forEach((i,j)=>{v+=f(S.filter((_,x)=>x!==j))*r[i]/(1-t+r[i])});M.set(c,v);return v};return f};
 const combis=(A,k)=>{const R=[],c=[];(function r(i){if(c.length===k){R.push([...c]);return}for(let j=i;j<=A.length-k+c.length;j++){c.push(A[j]);r(j+1);c.pop()}})(0);return R};
+const binom=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-k+i)/i;return Math.round(v)};
 // L : numéros du plus fort au moins fort ; k : longueur de la liste du modèle ; n : partants ; joues, bases : numéros ; top : places à prendre
 function calcul({disc,L,k,n,joues,bases,q,top}){
  n=Math.max(n,L.length);const f=proba(forces(disc,n,k)),ix=new Map(L.map((x,i)=>[x,i])),J=joues.map(x=>ix.get(x)).sort((a,b)=>a-b),B=bases.map(x=>ix.get(x)).sort((a,b)=>a-b),A=J.filter(i=>!B.includes(i));
  if(B.length>q||A.length+B.length<q)return null;
+ const nb=binom(A.length,q-B.length);if(nb>2e4)return{trop:nb};
  const T=combis(A,q-B.length).map(c=>[...B,...c].sort((a,b)=>a-b));let P,tot=0;
  if(top===q){P=T.map(f);tot=P.reduce((a,b)=>a+b,0)}
+ else if(q>top){P=T.map(c=>combis(c,top).reduce((v,S)=>v+f(S),0));for(const S of combis([...A,...B].sort((a,b)=>a-b),top))if(new Set([...S,...B]).size<=q)tot+=f(S)}
  else{const m=new Map(T.map(c=>[c.join(),0]));for(const S of combis([...Array(n).keys()],top)){const v=f(S);let un=false;for(const c of combis(S,q)){const y=c.join();if(m.has(y)){m.set(y,m.get(y)+v);un=true}}if(un)tot+=v}P=T.map(c=>m.get(c.join()))}
  return{tot,l:T.map((c,i)=>({n:c.map(j=>L[j]),p:P[i]})).sort((a,b)=>b.p-a.p)}}
-const PARIS={5:['Quinté+ (5 chevaux)',5,5],4:['Quarté+ (4 chevaux)',4,4],m:['Multi en 4 (4 chevaux)',4,4],3:['Tiercé, en désordre (3 chevaux)',3,3],t:['Trio (3 chevaux)',3,3],2:['Couplé gagnant (2 chevaux)',2,2],d:['2 sur 4 (2 chevaux)',2,4]};
-let c=null,joues=[],bases=[],tout=false,txt='';
+const PARIS={5:['Quinté+ (5 chevaux)',5,5],4:['Quarté+ (4 chevaux)',4,4],m4:['Multi en 4',4,4],m5:['Multi en 5',5,4],m6:['Multi en 6',6,4],m7:['Multi en 7',7,4],3:['Tiercé, en désordre (3 chevaux)',3,3],t:['Trio (3 chevaux)',3,3],2:['Couplé gagnant (2 chevaux)',2,2],d:['2 sur 4 (2 chevaux)',2,4]};
+let habituels=[],voulu=false,c=null,joues=[],bases=[],tout=false,txt='';
 const g=i=>$('gen-'+i),pc=x=>{const v=100*x;return(v<.01?'moins de 0,01':v.toLocaleString('fr-FR',{minimumFractionDigits:v<10?2:1,maximumFractionDigits:v<10?2:1}))+' %'};
 const mods=()=>[[REF,[...c.prono.nos,...c.prono.suite]],...(c.prono.modeles||[])],np=()=>c.np||[];
 const libre=()=>g('m').value==='x';
@@ -181,8 +184,9 @@ const btn=(n,on,cp)=>`<button type="button" data-n="${E(n)}" aria-pressed="${on}
 function course(id,mod){c=D.courses.find(x=>x.id===id&&x.prono);if(!c)return;
  g('m').innerHTML='<option value="">Choisissez un modèle ou « Aucun »</option><option value="x">Aucun : je mets mes chevaux</option>'+mods().map((m,i)=>`<option value="${i}">${E(m[0])}</option>`).join('');
  const i=mods().findIndex(m=>m[0]===mod);if(i>=0)g('m').value=i;else if(mod==='x')g('m').value='x';
- const N=c.prono.partants-np().length,v=g('p').value,K=c.quinte?['5','4','3','2','d']:N>=10?['t','2','d','m']:['t','2'];
- g('p').innerHTML=K.map(k=>`<option value="${k}">${PARIS[k][0]}</option>`).join('');if(K.includes(v))g('p').value=v;modele()}
+ const v=g('p').value,X=Math.max(c.partants||0,c.prono.partants),K=[...(c.quinte?['5','4','3']:['t']),'2',...(X>=10?['d','m4','m5','m6']:[]),...(X>=14?['m7']:[])],Z=['5','4','3','2','d','m4','m5','m6','m7'].filter(k=>!K.includes(k)),
+  O=k=>`<option value="${k}">${PARIS[k][0]}</option>`;
+ habituels=K;g('p').innerHTML=`<optgroup label="Paris de cette course">${K.map(O).join('')}</optgroup>${Z.length?`<optgroup label="En principe pas proposés ici">${Z.map(O).join('')}</optgroup>`:''}`;if([...K,...Z].includes(v)&&(K.includes(v)||voulu))g('p').value=v;modele()}
 // fenêtre « Aucun » : le visiteur met ses propres numéros
 const numMax=()=>Math.max(c.partants||0,...Object.keys(c.prono.noms).map(Number));
 function clavier(){const l=saisis(),q=PARIS[g('p').value][1],m=q-joues.length;
@@ -200,19 +204,20 @@ function maj(){
  const [,q,top]=PARIS[g('p').value],r=calcul({disc:c.disc,L:O,k:Math.max(l.length,1),n:c.prono.partants-np().length,joues,bases,q,top});
  const max=numMax(),hors=libre()?saisis().filter(n=>n>max):[],ret=libre()?saisis().filter(n=>np().includes(n)):[],
  avis=(ret.length?`<div class="rate">Non-partant, retiré : ${ret.join(', ')}.</div>`:'')+(hors.length?`<div class="rate">Vérifiez : le n° ${hors.join(', ')} semble ne pas exister dans cette course.</div>`:'');
- if(!r){g('l').innerHTML='';if(libre()&&joues.length<q){g('r').innerHTML=`<div>${joues.length?`Encore ${pl(q-joues.length,'cheval','chevaux')} à mettre pour ce pari.`:`Mettez vos chevaux avec le bouton « Changer mes chevaux ». Il en faut au moins ${q} pour ce pari.`}</div>`+avis;return}g('r').textContent=bases.length>q?`Trop de chevaux de base : ce pari se joue à ${q} chevaux.`:`Il faut au moins ${q} chevaux pour ce pari ; vous en avez ${joues.length}.`;return}
- const N=r.l.length,a=c.arrivee||[],fini=a.length>=top,A=a.slice(0,top),ok=x=>fini&&x.n.every(n=>A.includes(n)),w=r.l.map((x,i)=>ok(x)?i+1:0).filter(Boolean),m=parseFloat(g('e').value.replace(',','.'));
- g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div>${libre()?'<div>Rangées d\'après votre ordre. Pas de pourcentage ici : nos chances sont mesurées sur les listes de nos modèles, pas sur vos choix.</div>':`<div>Chance que ${N>1?'l\'une d\'elles':'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`}${avis}`
+ if(!r){g('l').innerHTML='';if(libre()&&joues.length<q){g('r').innerHTML=`<div>${joues.length?`Encore ${pl(q-joues.length,'cheval','chevaux')} à mettre pour ce pari.`:`Mettez vos chevaux avec le bouton « Changer mes chevaux ». Il en faut au moins ${q} pour ce pari.`}</div>`+avis;return}g('r').textContent=bases.length>q?`Trop de chevaux de base : ce pari se joue à ${q} chevaux.`:`Il faut au moins ${q} chevaux pour ce pari ; vous en avez ${joues.length}. Ajoutez-en, ou choisissez « Aucun » pour mettre vos propres numéros.`;return}
+ if(r.trop){g('l').innerHTML='';g('r').textContent=`${r.trop.toLocaleString('fr-FR')} combinaisons : c'est trop pour les afficher. Retirez des chevaux ou ajoutez une base.`;return}
+ const N=r.l.length,a=c.arrivee||[],fini=a.length>=top,A=a.slice(0,top),ok=x=>fini&&(q>top?A.every(n=>x.n.includes(n)):x.n.every(n=>A.includes(n))),w=r.l.map((x,i)=>ok(x)?i+1:0).filter(Boolean),m=parseFloat(g('e').value.replace(',','.'));
+ g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div>${libre()?'<div>Rangées d\'après votre ordre. Pas de pourcentage ici : nos chances sont mesurées sur les listes de nos modèles, pas sur vos choix.</div>':`<div>Chance ${N>1?'que l\'une d\'elles':'qu\'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`}${avis}`
  +(fini?`<div>${w.length?(w.length>1?`Combinaisons gagnantes : n° ${w.join(', ')} de la liste.`:`Combinaison gagnante : n° ${w[0]} de la liste.`):'Aucune de ces combinaisons n\'est sortie.'} Arrivée : ${A.join(' - ')}</div>`:'')
- +(new Date(c.depart)<Date.now()||fini?'<div class="d">Course déjà partie : à lire comme un exemple.</div>':'<div class="d">Le PMU ne propose pas tous les paris sur chaque course : vérifiez avant de jouer.</div>');
- g('l').innerHTML=(tout?r.l:r.l.slice(0,20)).map((x,i)=>`<li${ok(x)?' class="ok"':''}><span>${i+1}</span><b>${x.n.map(E).join(' - ')}</b><span>${libre()?'':pc(x.p)}</span></li>`).join('');
- g('s').hidden=tout||N<=20;g('s').textContent=`Voir les ${N} combinaisons`;g('y').hidden=false;txt=r.l.map(x=>x.n.join('-')).join('\n')}
+ +(new Date(c.depart)<Date.now()||fini?'<div class="d">Course déjà partie : à lire comme un exemple.</div>':habituels.includes(g('p').value)?'':`<div class="rate">Ce pari n'est en principe pas proposé sur cette course (${E(c.partants||c.prono.partants)} partants) : vérifiez avant de jouer.</div>`)+(/^m/.test(g('p').value)?`<div class="d">Au Multi, un ticket gagne si les 4 premiers sont tous parmi ses ${q} chevaux, dans n'importe quel ordre.</div>`:'');
+ g('l').innerHTML=r.l.slice(0,tout?2000:20).map((x,i)=>`<li${ok(x)?' class="ok"':''}><span>${i+1}</span><b>${x.n.map(E).join(' - ')}</b><span>${libre()?'':pc(x.p)}</span></li>`).join('');
+ g('s').hidden=tout||N<=20;g('s').textContent=N>2000?'Voir les 2 000 premières':`Voir les ${N} combinaisons`;g('y').hidden=false;txt=r.l.map(x=>x.n.join('-')).join('\n')}
 const actuel=()=>libre()?'x':g('m').value!==''?mods()[+g('m').value][0]:'';
 function ouvrir(id){const L=(D?D.courses:[]).filter(x=>x.prono&&!x.annulee).sort((x,y)=>new Date(x.depart)-new Date(y.depart)),now=Date.now(),mod=c?actuel():'';
  const V=L.filter(x=>new Date(x.depart)>=now),P=L.filter(x=>new Date(x.depart)<now).reverse(),op=x=>`<option value="${E(x.id)}">${H(x.depart)} · ${E(x.lieu)} ${E(x.id)}${x.quinte?' · Quinté+':''}</option>`;
  g('c').innerHTML=(V.length?`<optgroup label="À venir">${V.map(op).join('')}</optgroup>`:'')+(P.length?`<optgroup label="Déjà parties">${P.map(op).join('')}</optgroup>`:'');
  if(!L.length)return;const x=L.find(y=>y.id===id)||V.find(y=>y.quinte)||V[0]||P[0];g('c').value=x.id;course(x.id,mod);if(!$('gen').open)$('gen').showModal();$('gen').scrollTop=0}
-g('c').onchange=()=>course(g('c').value,actuel());g('m').onchange=modele;g('p').onchange=()=>{tout=false;maj()};g('e').oninput=maj;g('n').oninput=()=>{tout=false;maj()};
+g('c').onchange=()=>course(g('c').value,actuel());g('m').onchange=modele;g('p').onchange=()=>{voulu=true;tout=false;maj()};g('e').oninput=maj;g('n').oninput=()=>{tout=false;maj()};
 g('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,l=saisis();g('n').value=(l.includes(n)?l.filter(x=>x!==n):[...l,n]).map(x=>x+' ').join('');g('n').setSelectionRange(99,99);tout=false;maj();g('wk').querySelector(`[data-n="${n}"]`)?.focus()};
 g('we').onclick=()=>{g('n').value='';tout=false;maj()};g('wv').onclick=()=>g('w').close();g('o2').onclick=()=>fenetre();
 g('n').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();g('w').close()}};
