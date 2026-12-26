@@ -65,7 +65,7 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 <section class="b"><div class="in"><h2>Comment vérifier</h2><div class="g">
 <div><h3>L'heure est celle de GitHub</h3><p>Chaque pronostic est un fichier déposé sur GitHub, un service indépendant de nous, qui date le dépôt. Le lien sous chaque course montre ce dépôt et toute modification éventuelle.</p></div>
 <div><h3>Rien après le départ</h3><p>Si notre ordinateur ou internet tombe en panne, la course porte la mention « pas de pronostic publié à temps ». Elle n'est jamais complétée après coup.</p></div>
-<div><h3>Tous les modèles ensemble</h3><p>Aucun modèle n'a encore prouvé qu'il est le meilleur. Nous publions donc toutes les listes en même temps, avant le départ. Après l'arrivée, celui qui a trouvé le plus de chevaux sur la course passe en tête : cela ne veut pas dire qu'il gagnera la suivante.</p></div>
+<div><h3>Tous les modèles ensemble</h3><p>Aucun modèle n'a encore prouvé qu'il est le meilleur. Nous publions donc toutes les listes en même temps, avant le départ. Après l'arrivée, celui qui a trouvé le plus de chevaux passe en tête. À égalité, c'est celui à qui il en fallait le moins, puis celui qui avait le tiercé dans ses 5 premiers chevaux. Cela ne veut pas dire qu'il gagnera la suivante.</p></div>
 <div><h3>Combien de chevaux</h3><p>Du plus fort au moins fort. Jusqu'à 15 partants, la moitié, arrondie au-dessus : 6 chevaux sur 11 ou 12, 7 sur 13 ou 14. À partir de 16 partants, 8 chevaux, plus un 9e entre parenthèses : il est complémentaire, pas prioritaire. Au Quinté+, toujours 8 chevaux au moins, et le 9e à partir de 16 partants.</p><p style="margin-top:8px">Règle appliquée depuis le 26 décembre 2026 à 13 h 35. Avant, nous donnions 9 chevaux dès 11 partants ; ces listes restent telles quelles. Exception : le Quinté+ du 26 décembre garde son 9e cheval, avec 14 partants.</p></div>
 </div></div></section>
 <section class="b qu"><div class="in"><h2>Le bilan des pronostics publiés</h2><div id="bilan"></div></div></section></main>
@@ -97,10 +97,16 @@ const adresse=()=>{const m=location.hash.match(/^#(?:(\d{4}-\d\d-\d\d)\/)?(R\d+C
 const lire=async u=>{const r=await fetch(RAW+u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
 const puce=(n,c,comp)=>{const p=(c.arrivee||[]).indexOf(n),np=(c.np||[]).includes(n);
  return `<span class="n${np?' x':p<0?'':p<3?' t':' q'}${comp?' cp':''}" title="${E(c.prono.noms[n])}${comp?', cheval complémentaire':''}${np?', non-partant':''}">${comp?`(${E(n)})`:E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`};
+// Critère du Dr (26/12/2026) : d'abord le plus de chevaux de l'arrivée trouvés, puis le MOINS de chevaux à prendre dans l'ordre de la liste pour les avoir,
+// puis le plus de chevaux du tiercé parmi les 5 premiers de la liste. Au-delà : égalité (affichage par la plus petite somme des rangs).
+const cle=(l,a,k)=>{const p=a.slice(0,k).map(n=>l.indexOf(n)+1).filter(Boolean);return[-p.length,Math.max(0,...p),-a.slice(0,3).filter(n=>l.slice(0,5).includes(n)).length,p.reduce((x,y)=>x+y,0)]};
+const ordre4=(x,y)=>x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||x[3]-y[3],pareil=(x,y)=>x[0]===y[0]&&x[1]===y[1]&&x[2]===y[2];
+const dit=(z,k)=>z[0]?`${-z[0]===k?`les ${k} premiers`:`${-z[0]} des ${k} premiers`} avec ses ${z[1]} premiers chevaux, ${-z[2]===3?'le tiercé':-z[2]?`${-z[2]} cheva${z[2]<-1?'ux':'l'} du tiercé`:'aucun cheval du tiercé'} dans ses 5 premiers`:'aucun cheval trouvé';
 const REF='Notre liste de référence';
+const arr5=c=>(c.quinte||(c.prono.partants||c.partants)>=11)&&(c.arrivee||[]).length===5?5:3;
 function lignes(c){const p=c.prono,a=c.arrivee||[],G=[];
- [[REF,[...p.nos,...p.suite]],...(p.modeles||[])].forEach(([nom,l])=>{G.push({l,nom,t:a.slice(0,3).filter(n=>l.includes(n)).length,q:a.filter(n=>l.includes(n)).length})});
- return a.length>=3?G.sort((x,y)=>y.q-x.q||y.t-x.t):G}
+ [[REF,[...p.nos,...p.suite]],...(p.modeles||[])].forEach(([nom,l])=>{G.push({l,nom,t:a.slice(0,3).filter(n=>l.includes(n)).length,q:a.filter(n=>l.includes(n)).length,z:cle(l,a,arr5(c)),pu:/^Le public/.test(nom)})});
+ return a.length>=3?G.sort((x,y)=>ordre4(x.z,y.z)||x.pu-y.pu):G}
 const ligne=(g,c,pr)=>`<div class="m${pr?' pr':''}"><div>${E(g.nom)}${(c.arrivee||[]).length>=3?`<small>${g.t}/3${c.arrivee.length===5?` · ${g.q}/5`:''}</small>`:''}</div><div class="k">${g.l.map((n,i)=>puce(n,c,i===8)).join('')}</div></div>`;
 function carte(c,j){
  const p=c.prono,a=c.arrivee||[],tete=`<div class="ti"><b>${H(c.depart)} · ${E(c.lieu)} ${E(c.id)}</b><span class="d">${E(c.disc)}, ${E(c.dist)} m, ${E(p?p.partants:c.partants)} partants${c.quinte?', <strong>Quinté+ du jour</strong>':''}</span></div>`;
@@ -109,10 +115,10 @@ function carte(c,j){
   const m=(new Date(c.depart)-Date.now())/6e4;
   const t=c.annulee?'':m>0?`<div class="att">Pronostic attendu vers ${H1(c.depart)}.</div>`:'<div class="rate">Pas de pronostic publié à temps.</div>';
   return `<article class="c">${tete}${t}${arr}</article>`}
- const G=lignes(c),fini=a.length>=3,nb=G.length,eg=G.filter(g=>g.q===G[0].q&&g.t===G[0].t).length;
+ const G=lignes(c),fini=a.length>=3,nb=G.length,eg=G.filter(g=>pareil(g.z,G[0].z)).length;
  const ch=[...new Set([...p.nos,...p.suite,...(p.modeles||[]).flatMap(m=>m[1])])];
  return `<article class="c">${tete}${arr}<div class="d">${G[0].l.length<9&&c.quinte&&G[0].l.length*2>p.partants+1?`Quinté+ : ${G[0].l.length} chevaux. `:G[0].l.length<9?`La moitié des partants, soit ${G[0].l.length} chevaux. `:'8 chevaux, plus un 9e complémentaire entre parenthèses. '}${p.modeles?'':'Seule notre liste de référence était publiée pour cette course.'}</div>
-<div>${fini?`<div class="d">${nb>1?(eg>1?`Meilleur résultat sur cette course, à égalité avec ${eg-1} autre${eg>2?'s':''} :`:'Meilleur résultat sur cette course :'):''}</div>${ligne(G[0],c,1)}${G.length>1?`<details><summary>Voir les ${G.length-1} autres modèles</summary>${G.slice(1).map(g=>ligne(g,c)).join('')}</details>`:''}`:G.map(g=>ligne(g,c)).join('')}</div>
+<div>${fini?`<div class="d">${nb>1?(eg>1?`Meilleur résultat sur cette course, à égalité avec ${eg-1} autre${eg>2?'s':''} :`:'Meilleur résultat sur cette course :'):'Trouvé :'}${nb?` ${E(dit(G[0].z,arr5(c)))}.`:''}</div>${ligne(G[0],c,1)}${G.length>1?`<details><summary>Voir les ${G.length-1} autres modèles</summary>${G.slice(1).map(g=>ligne(g,c)).join('')}</details>`:''}`:G.map(g=>ligne(g,c)).join('')}</div>
 <div class="d">${ch.map(n=>`${n} ${E(p.noms[n])}`).join(' · ')}</div>${(c.np||[]).length?`<div class="d">Non-partant depuis la publication : ${c.np.join(', ')}.</div>`:''}
 <!--gen-->${c.annulee?'':`<button type="button" class="bg" data-gen="${E(c.id)}">Combinaisons de cette course</button>`}<!--fin-gen-->
 <div class="d">Publié à ${H(p.publie)}, ${E(p.avant)} minutes avant le départ prévu. <a href="${PREUVE}${E(j)}/${E(c.id)}.json">Vérifier sur GitHub</a></div></article>`}
