@@ -44,7 +44,9 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 #gen .gk{display:flex;flex-wrap:wrap;gap:7px}#gen .gk button{font:inherit;font-size:18px;font-weight:700;min-width:46px;height:46px;border-radius:6px;border:1px solid var(--trait);background:none;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}#gen .gk button.cp{border:2px dashed var(--doux)}#gen .gk button[aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:#fff}
 #gen .gr0{background:var(--pale);border-radius:8px;padding:12px 14px;display:grid;gap:6px}#gen ol{list-style:none;margin:0;padding:0}#gen li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}#gen li span{color:var(--doux);font-size:14px}#gen li b{font-size:17px;overflow-wrap:anywhere}#gen li.ok{background:var(--g5);color:var(--g5t)}#gen li.ok span{color:inherit}#gen .ga{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){#gen{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}/*fin-gen*/
-</style></head><body>
+/* Barre de retour (demande du Dr, 26/12/2026) : toujours visible, pour ne pas rester coincé en venant de Facebook */
+html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:6px max(5vw,12px);background:#0b3627}.ret a{flex:0 1 auto;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:#fff;font-size:15px;line-height:1.15;font-weight:700;text-decoration:none}.ret a:first-child{background:#d96a00;color:#1d0f00}.ret a+a{border:1px solid #7fa896}
+</style></head><body><nav class="ret" aria-label="Retour"><a href="https://www.facebook.com/profile.php?id=61598299041376">← Retour à Facebook</a><a href="../">Accueil du site</a></nav>
 <header class="b tete"><div class="in"><p style="margin:0 0 14px"><a href="../">Résultats de tous les modèles</a></p>
 <h1>Nos pronostics, publiés avant la course</h1>
 <p>Les listes de tous nos modèles, publiées environ une heure avant chaque départ et jamais modifiées ensuite.</p>
