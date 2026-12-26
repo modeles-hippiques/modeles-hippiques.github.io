@@ -35,7 +35,7 @@ details>summary{cursor:pointer;min-height:44px}
 .n sup{position:absolute;right:2px;top:1px;font-size:10px;line-height:1}
 .n.t{background:var(--g3);color:#fff}.n.q{background:var(--g5);color:var(--g5t)}.n.h{border-color:var(--or)}.n.e{margin-left:5px;outline:1px dashed var(--doux);outline-offset:1px}
 .r{display:grid;grid-template-columns:minmax(0,1fr) 364px 150px;gap:4px 16px;align-items:center;padding:8px 0;border-top:1px dotted var(--trait)}.r .s{font-size:14px}.r .s b{font-variant-numeric:tabular-nums}
-.le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}.le span{display:flex;gap:7px;align-items:center}.le .n{flex-basis:30px;height:30px}
+.le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}.le span{display:flex;gap:7px;align-items:center}.le .n{flex:0 0 30px;height:30px}
 .qu{background:var(--pale)}.g{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:22px}.g p{margin:0}
 .bt{display:inline-block;background:var(--or);color:#1d0f00;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;margin:0 12px 8px 0}
 .mo{padding:10px 0;border-top:1px solid var(--trait)}footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
@@ -44,12 +44,32 @@ details>summary{cursor:pointer;min-height:44px}
 </style></head><body>
 <div class="br" id="brouillon" hidden>Brouillon privé, pas encore public.</div>
 <header class="b tete"><div class="in"><div>
-<h1 id="titre">Nos 9 chevaux font mieux que la cote du public. Aucun modèle n'a encore prouvé qu'il fait mieux.</h1>
+<h1 id="titre">Nos 9 chevaux font mieux que la cote du public.</h1>
 <p id="intro">Chaque jour, des modèles classent les chevaux des courses françaises avant le départ. Nous montrons ici toutes leurs listes et toutes les arrivées, réussites et échecs compris.</p>
 <a class="bt" href="pronostics/" style="margin-top:8px">Voir les pronostics avant la course</a></div>
 <dl class="cf" id="cf"></dl></div></header>
 <main>
-<section class="b" id="force"><div class="in"><h2>La force de chaque modèle</h2>
+<section class="b" id="courses"><div class="in"><h2>Toutes les courses, jour par jour</h2>
+<div class="ch"><label for="jour">Jour<select id="jour"></select></label><label for="mod">Modèle suivi<select id="mod"></select></label></div>
+<div class="ch" style="margin-top:0"><button id="av" style="flex:1;width:auto">Jour précédent</button><button id="ap" style="flex:1;width:auto">Jour suivant</button></div>
+<div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de notre liste</span><span><span class="n e">7</span>le 9e cheval</span></div>
+<p class="d" id="rj" aria-live="polite"></p><div id="lc"><p>Chargement des courses…</p></div></div></section>
+<section class="b qu" id="question"><div class="in"><h2>Comment réunir ces modèles en une seule liste de 9 chevaux ?</h2>
+<p>Les modèles ne se trompent pas sur les mêmes chevaux : chacun en trouve que les autres manquent. Nous avons essayé de les réunir de plusieurs façons, sans gain prouvé jusqu'ici. Nous demandons donc votre avis. <a href="#force">Voir les statistiques de chaque modèle</a></p>
+<div class="g"><div><h3>La règle du jeu</h3><p>9 chevaux dès 11 partants, la moitié des partants dans les petites courses. Jamais plus : allonger la liste trouve plus de chevaux sans mieux prédire.</p></div>
+<div><h3>Ce que nous cherchons</h3><p>Une façon de choisir entre deux modèles en désaccord, une information que nous n'utilisons pas, une erreur dans notre méthode.</p></div>
+<div><h3>Comment une idée est jugée</h3><p>Elle est écrite avant l'essai, puis comparée à notre liste, à nombre de chevaux égal, sur des courses qu'elle n'a jamais vues.</p></div></div>
+<p id="avis"></p></div></section>
+<section class="b" id="methode"><div class="in"><h2>Méthode et limites</h2><div class="g">
+<div><h3>Prédit avant le départ</h3><p>On garde la dernière prédiction enregistrée avant l'heure de départ. Une liste marquée ° a été recalculée après la course, car le modèle n'existait pas encore : elle est montrée mais ne compte pas dans les scores.</p></div>
+<div><h3>Toutes les courses sont montrées</h3><p id="manque"></p></div>
+<div><h3>Des périodes courtes</h3><p>Plusieurs modèles n'ont que quelques semaines, parfois quelques jours. Sous 100 courses communes, nous n'en tirons aucune conclusion.</p></div>
+<div><h3>9 chevaux ou la moitié</h3><p>À partir de 11 partants, la liste a 9 chevaux. À 10 partants ou moins, elle s'arrête à la moitié, arrondie au-dessus : 4 chevaux sur 8, 5 sur 9 ou 10. Les scores à 9, à 8 et des petites courses restent séparés, car une liste plus longue trouve toujours plus de chevaux. Deux modèles conçus pour 8 ou 5 chevaux gardent leur taille.</p></div>
+<div><h3>Trouver n'est pas gagner</h3><p>Placer des chevaux dans une liste ne dit pas si un pari rapporte. Aucun gain n'est calculé ni promis ici, et ces listes ne sont pas des conseils de jeu.</p></div>
+</div></div></section>
+<section class="b qu" id="modeles"><div class="in"><h2>Les modèles en une phrase</h2><div id="lm" style="margin-top:18px"></div></div></section>
+<section class="b" id="force"><div class="in"><h2>Statistiques : la force de chaque modèle</h2>
+<p>Aucun modèle n'a encore prouvé qu'il fait mieux que notre liste.</p>
 <p id="regle"></p>
 <div class="ch"><label for="per">Période<select id="per"><option value="r">Depuis le 08/12, règle actuelle</option><option value="t">Depuis le début, 19/09</option></select></label>
 <label for="fam">Discipline<select id="fam"><option value="tout">Toutes</option><option value="plat">Plat</option><option value="trot attelé">Trot attelé</option><option value="obstacle">Obstacle</option></select></label>
@@ -57,26 +77,7 @@ details>summary{cursor:pointer;min-height:44px}
 <p class="d" id="ref"></p><div id="ch"></div>
 <p class="d">Le point est l'écart moyen, la barre son intervalle à 95 %. Une barre qui touche le trait central ne prouve aucune différence. Comme on compare une vingtaine de modèles, un ou deux peuvent sortir du lot par simple hasard.</p>
 <p class="d" id="avert" hidden>Avant le 08/12, notre liste suivait une règle plus ancienne et plus faible. Une bonne partie de l'avance visible ici vient de là.</p>
-</div></section>
-<section class="b qu" id="question"><div class="in"><h2>Comment réunir ces modèles en une seule liste de 9 chevaux ?</h2>
-<p>Les modèles ne se trompent pas sur les mêmes chevaux : chacun en trouve que les autres manquent. Nous avons essayé de les réunir de plusieurs façons, sans gain prouvé jusqu'ici. Nous demandons donc votre avis.</p>
-<div class="g"><div><h3>La règle du jeu</h3><p>9 chevaux dès 11 partants, la moitié des partants dans les petites courses. Jamais plus : allonger la liste trouve plus de chevaux sans mieux prédire.</p></div>
-<div><h3>Ce que nous cherchons</h3><p>Une façon de choisir entre deux modèles en désaccord, une information que nous n'utilisons pas, une erreur dans notre méthode.</p></div>
-<div><h3>Comment une idée est jugée</h3><p>Elle est écrite avant l'essai, puis comparée à notre liste, à nombre de chevaux égal, sur des courses qu'elle n'a jamais vues.</p></div></div>
-<p id="avis"></p></div></section>
-<section class="b" id="courses"><div class="in"><h2>Toutes les courses, jour par jour</h2>
-<div class="ch"><label for="jour">Jour<select id="jour"></select></label><label for="mod">Modèle suivi<select id="mod"></select></label></div>
-<div class="ch" style="margin-top:0"><button id="av" style="flex:1;width:auto">Jour précédent</button><button id="ap" style="flex:1;width:auto">Jour suivant</button></div>
-<div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de notre liste</span><span><span class="n e">7</span>le 9e cheval</span></div>
-<p class="d" id="rj" aria-live="polite"></p><div id="lc"><p>Chargement des courses…</p></div></div></section>
-<section class="b qu" id="modeles"><div class="in"><h2>Les modèles en une phrase</h2><div id="lm" style="margin-top:18px"></div></div></section>
-<section class="b" id="methode"><div class="in"><h2>Méthode et limites</h2><div class="g">
-<div><h3>Prédit avant le départ</h3><p>On garde la dernière prédiction enregistrée avant l'heure de départ. Une liste marquée ° a été recalculée après la course, car le modèle n'existait pas encore : elle est montrée mais ne compte pas dans les scores.</p></div>
-<div><h3>Toutes les courses sont montrées</h3><p id="manque"></p></div>
-<div><h3>Des périodes courtes</h3><p>Plusieurs modèles n'ont que quelques semaines, parfois quelques jours. Sous 100 courses communes, nous n'en tirons aucune conclusion.</p></div>
-<div><h3>9 chevaux ou la moitié</h3><p>À partir de 11 partants, la liste a 9 chevaux. À 10 partants ou moins, elle s'arrête à la moitié, arrondie au-dessus : 4 chevaux sur 8, 5 sur 9 ou 10. Les scores à 9, à 8 et des petites courses restent séparés, car une liste plus longue trouve toujours plus de chevaux. Deux modèles conçus pour 8 ou 5 chevaux gardent leur taille.</p></div>
-<div><h3>Trouver n'est pas gagner</h3><p>Placer des chevaux dans une liste ne dit pas si un pari rapporte. Aucun gain n'est calculé ni promis ici, et ces listes ne sont pas des conseils de jeu.</p></div>
-</div></div></section></main>
+</div></section></main>
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Arrivées : PMU, ZEturf et Equidia.</p>
 <p>Les jeux d'argent sont interdits aux mineurs et comportent des risques : endettement, isolement, dépendance. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p><p id="maj"></p></div></footer>
 <script>
