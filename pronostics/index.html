@@ -46,7 +46,8 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 #gen .gk{display:flex;flex-wrap:wrap;gap:7px}#gen .gk button{font:inherit;font-size:18px;font-weight:700;min-width:46px;height:46px;border-radius:6px;border:1px solid var(--trait);background:none;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}#gen .gk button.cp{border:2px dashed var(--doux)}#gen .gk button[aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:#fff}
 #gen .gr0{background:var(--pale);border-radius:8px;padding:12px 14px;display:grid;gap:6px}#gen ol{list-style:none;margin:0;padding:0}#gen li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}#gen li span{color:var(--doux);font-size:14px}#gen li b{font-size:17px;overflow-wrap:anywhere}#gen li.ok{background:var(--g5);color:var(--g5t)}#gen li.ok span{color:inherit}#gen .ga{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){#gen{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
-#gen-w{width:min(460px,calc(100% - 24px));max-height:92dvh;border:0;border-radius:10px;padding:18px;background:var(--bg);color:var(--ink)}#gen-w[open]{display:grid;gap:14px}#gen-w::backdrop{background:#000a}#gen-w p{margin:0}#gen-w h2{font-size:22px}#gen-w label{flex:none}
+#gen-w{width:min(460px,calc(100% - 24px));max-height:92dvh;border:0;border-radius:10px;padding:18px;background:var(--bg);color:var(--ink)}#gen-w[open]{display:grid;gap:14px}#gen-w::backdrop{background:#000a}#gen-w p{margin:0}#gen-w h2{font-size:22px}#gen-w label{flex:none}#gen-w fieldset{border:0;margin:0;padding:0}#gen-w legend{font-size:14px;color:var(--doux);padding:0 0 4px}#gen-w .ro{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px;line-height:1.3;cursor:pointer}#gen-w .ro input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--vert)}
+#gen table{max-width:none;margin:10px 0 12px;font-size:15px}#gen th,#gen td{padding:6px 8px 6px 0}#gen td:first-child{font-size:13.5px;line-height:1.3}#gen td:first-child b{font-size:16px}#gen td:not(:first-child),#gen th:not(:first-child){text-align:right;white-space:nowrap}
 #gen-w input{font:inherit;font-size:18px;min-height:48px;width:100%;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px}#gen-w .gk,#gen-w .ga{display:flex;flex-wrap:wrap;gap:8px}
 #gen-w .gk button{font:inherit;font-size:18px;font-weight:700;width:48px;height:48px;border-radius:6px;border:1px solid var(--trait);background:none;color:var(--ink);cursor:pointer}#gen-w .gk button[aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:#fff}#gen-w .gk button:disabled{text-decoration:line-through;opacity:.45;cursor:default}/*fin-gen*/
 </style></head><body><nav class="ret" aria-label="Retour"><a href="https://www.facebook.com/profile.php?id=61598299041376">← Retour à Facebook</a><a href="../">Accueil du site</a></nav>
@@ -73,13 +74,14 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 <p class="d">Choisissez une course et un pari, puis un modèle, ou « Aucun » pour mettre vos propres chevaux. La page range les combinaisons de la plus forte à la moins forte, d'après l'ordre des chevaux.</p>
 <div class="g2"><label>Course<select id="gen-c"></select></label><label>Modèle<select id="gen-m"></select></label><label>Pari<select id="gen-p"></select></label><label>Mise par combinaison, en € (facultatif)<input id="gen-e" inputmode="decimal" autocomplete="off" placeholder="ex. 2"></label></div>
 <fieldset id="gen-fk"><legend>Vos chevaux : touchez pour ajouter ou retirer</legend><div class="gk" id="gen-k"></div></fieldset>
-<div id="gen-fn"><p class="d">Vos chevaux, du plus fort au moins fort selon vous</p><p id="gen-v" style="font-size:20px;font-weight:700;margin:2px 0 8px"></p><button type="button" class="bg" id="gen-o2">Changer mes chevaux</button></div>
+<div id="gen-fn"><p class="d" id="gen-vt"></p><p id="gen-v" style="font-size:20px;font-weight:700;margin:2px 0 8px"></p><div id="gen-ch"></div><button type="button" class="bg" id="gen-o2">Changer mes chevaux</button></div>
 <fieldset id="gen-fb"><legend>Chevaux de base, présents dans toutes les combinaisons (facultatif)</legend><div class="gk" id="gen-b"></div></fieldset>
 <div class="gr0" id="gen-r" aria-live="polite"></div><ol id="gen-l"></ol><div class="ga"><button type="button" class="bg" id="gen-s">Voir toutes les combinaisons</button><button type="button" class="bg" id="gen-y">Copier la liste</button></div>
+<p class="d" id="gen-h2">Vos chevaux sont classés par celui de nos modèles qui a le mieux rangé les chevaux dans l'ordre d'arrivée : « Étage 2 + carnet » au plat (301 courses) et au trot (422 courses), notre liste de référence en obstacle. Son avance sur les autres est petite. S'il n'a pas retenu un cheval, ce sont les autres modèles qui le placent. Les chances viennent de 1 250 courses passées ; sur les 383 suivantes, elles étaient proches de la réalité. Pour le Quarté+, le Multi et le Quinté+, ne retenez qu'un ordre de grandeur.</p>
 <p class="d" id="gen-h">Ces chances sont des moyennes : elles viennent de la place occupée par les chevaux dans les listes de tous nos modèles réunis, sur 1 523 courses passées, et non des qualités propres à la course. Contrôle sur les 383 courses suivantes : au trot, les combinaisons du haut sont bien sorties plus souvent que les autres. Au plat et en obstacle, ce n'est pas encore confirmé. Pour le Quarté+, le Multi et le Quinté+, ne retenez qu'un ordre de grandeur.</p>
 <p class="d">Plus probable ne veut pas dire rentable. Pas un conseil de jeu, aucun gain n'est promis. Interdit aux mineurs. Joueurs Info Service : 09 74 75 13 13 (appel non surtaxé).</p></div></dialog>
-<dialog id="gen-w" aria-labelledby="gen-wt"><h2 id="gen-wt">Mettez vos chevaux</h2><p class="d">Touchez les numéros, du plus fort au moins fort selon vous, ou écrivez-les.</p><div class="gk" id="gen-wk"></div>
-<label>Vos numéros, dans l'ordre<input id="gen-n" inputmode="text" autocomplete="off" placeholder="ex. 7 3 12 5 9"></label><p class="d" id="gen-wi" aria-live="polite"></p>
+<dialog id="gen-w" aria-labelledby="gen-wt"><h2 id="gen-wt">Mettez vos chevaux</h2><p class="d">Touchez vos numéros ou écrivez-les.</p><div class="gk" id="gen-wk"></div>
+<label>Vos numéros<input id="gen-n" inputmode="text" autocomplete="off" placeholder="ex. 7 3 12 5 9"></label><fieldset id="gen-wo"><legend>Classement de vos chevaux</legend><label class="ro"><input type="radio" name="gen-ord" value="auto" checked> <span><b>Par notre modèle le plus précis</b>, l'ordre où vous les mettez ne compte pas</span></label><label class="ro"><input type="radio" name="gen-ord" value="moi"> <span><b>Dans mon ordre</b>, du plus fort au moins fort</span></label></fieldset><p class="d" id="gen-wi" aria-live="polite"></p>
 <div class="ga"><button type="button" class="bg p" id="gen-wv">Voir les combinaisons</button><button type="button" class="bg" id="gen-we">Tout effacer</button></div></dialog><!--fin-gen-->
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
 <p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
@@ -154,16 +156,17 @@ function bilan(){
 /*gen*/
 const GEN=(()=>{
 const CAL={plat:[.262,.144,1,.814,.749,.58,.528],trot:[0,.276,1,.732,.543,.424,.295],obstacle:[.566,.092,1,.839,.562,.315,.279]};
+const PERSO={plat:[.25,.162,1,.807,.722,.545,.491],trot:[0,.278,1,.753,.55,.443,.304],obstacle:[.327,.19,1,.731,.501,.27,.229]};
 const fam=d=>/^trot/.test(d)?'trot':d==='plat'?'plat':'obstacle';
 // force par place (Henery) : k chevaux classés, les autres partants se partagent les forces restantes
-const forces=(d,n,k)=>{const [a,b,...g]=CAL[fam(d)];return g.map(e=>{let w=[...Array(n)].map((_,i)=>Math.exp(-e*(a*Math.log(i+1)+b*i)));const s=w.reduce((x,y)=>x+y);w=w.map(x=>x/s);
+const forces=(d,n,k,T=CAL)=>{const [a,b,...g]=T[fam(d)];return g.map(e=>{let w=[...Array(n)].map((_,i)=>Math.exp(-e*(a*Math.log(i+1)+b*i)));const s=w.reduce((x,y)=>x+y);w=w.map(x=>x/s);
  if(n>k){const m=w.slice(k).reduce((x,y)=>x+y)/(n-k);w=w.map((x,i)=>i<k?x:m)}return w})};
 const proba=W=>{const M=new Map([['',1]]);const f=S=>{const c=S.join();if(M.has(c))return M.get(c);const r=W[S.length-1],t=S.reduce((x,i)=>x+r[i],0);let v=0;S.forEach((i,j)=>{v+=f(S.filter((_,x)=>x!==j))*r[i]/(1-t+r[i])});M.set(c,v);return v};return f};
 const combis=(A,k)=>{const R=[],c=[];(function r(i){if(c.length===k){R.push([...c]);return}for(let j=i;j<=A.length-k+c.length;j++){c.push(A[j]);r(j+1);c.pop()}})(0);return R};
 const binom=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-k+i)/i;return Math.round(v)};
 // L : numéros du plus fort au moins fort ; k : longueur de la liste du modèle ; n : partants ; joues, bases : numéros ; top : places à prendre
-function calcul({disc,L,k,n,joues,bases,q,top}){
- n=Math.max(n,L.length);const f=proba(forces(disc,n,k)),ix=new Map(L.map((x,i)=>[x,i])),J=joues.map(x=>ix.get(x)).sort((a,b)=>a-b),B=bases.map(x=>ix.get(x)).sort((a,b)=>a-b),A=J.filter(i=>!B.includes(i));
+function calcul({disc,L,k,n,joues,bases,q,top,cal}){
+ n=Math.max(n,L.length);const f=proba(forces(disc,n,k,cal)),ix=new Map(L.map((x,i)=>[x,i])),J=joues.map(x=>ix.get(x)).sort((a,b)=>a-b),B=bases.map(x=>ix.get(x)).sort((a,b)=>a-b),A=J.filter(i=>!B.includes(i));
  if(B.length>q||A.length+B.length<q)return null;
  const nb=binom(A.length,q-B.length);if(nb>2e4)return{trop:nb};
  const T=combis(A,q-B.length).map(c=>[...B,...c].sort((a,b)=>a-b));let P,tot=0;
@@ -171,12 +174,19 @@ function calcul({disc,L,k,n,joues,bases,q,top}){
  else if(q>top){P=T.map(c=>combis(c,top).reduce((v,S)=>v+f(S),0));for(const S of combis([...A,...B].sort((a,b)=>a-b),top))if(new Set([...S,...B]).size<=q)tot+=f(S)}
  else{const m=new Map(T.map(c=>[c.join(),0]));for(const S of combis([...Array(n).keys()],top)){const v=f(S);let un=false;for(const c of combis(S,q)){const y=c.join();if(m.has(y)){m.set(y,m.get(y)+v);un=true}}if(un)tot+=v}P=T.map(c=>m.get(c.join()))}
  return{tot,l:T.map((c,i)=>({n:c.map(j=>L[j]),p:P[i]})).sort((a,b)=>b.p-a.p)}}
+// chance de chaque cheval d'être 1er, dans les 3, dans les 5
+function chances(disc,n,k){const f=proba(forces(disc,n,k,PERSO)),R=[...Array(n)].map(()=>[]);for(const t of [1,3,5]){const v=Array(n).fill(0);if(t<=n)for(const S of combis([...Array(n).keys()],t)){const p=f(S);S.forEach(i=>v[i]+=p)}v.forEach((x,i)=>R[i].push(x))}return R}
 const PARIS={5:['Quinté+ (5 chevaux)',5,5],4:['Quarté+ (4 chevaux)',4,4],m4:['Multi en 4',4,4],m5:['Multi en 5',5,4],m6:['Multi en 6',6,4],m7:['Multi en 7',7,4],3:['Tiercé, en désordre (3 chevaux)',3,3],t:['Trio (3 chevaux)',3,3],2:['Couplé gagnant (2 chevaux)',2,2],d:['2 sur 4 (2 chevaux)',2,4]};
 let habituels=[],voulu=false,c=null,joues=[],bases=[],tout=false,txt='';
 const g=i=>$('gen-'+i),pc=x=>{const v=100*x;return(v<.01?'moins de 0,01':v.toLocaleString('fr-FR',{minimumFractionDigits:v<10?2:1,maximumFractionDigits:v<10?2:1}))+' %'};
 const mods=()=>[[REF,[...c.prono.nos,...c.prono.suite]],...(c.prono.modeles||[])],np=()=>c.np||[];
 const libre=()=>g('m').value==='x';
 const saisis=()=>[...new Set((g('n').value.match(/\d+/g)||[]).map(Number))].filter(n=>n>0&&n<=30);
+// ordre de tous les chevaux connus : modèle le plus précis, puis rang moyen chez les autres modèles
+function classement(){const M=mods(),t=(/^(plat|trot)/.test(c.disc)&&M.find(m=>m[0]==='Étage 2 + carnet'))||M[0],K=t[1].length,moy=x=>M.reduce((s,m)=>s+(m[1].includes(x)?m[1].indexOf(x):K),0)/M.length;
+ const l=[...t[1],...[...new Set(M.flatMap(m=>m[1]))].filter(x=>!t[1].includes(x)).sort((x,y)=>moy(x)-moy(y)||x-y)].filter(x=>!np().includes(x));return{nom:t[0],l}}
+const auto=()=>libre()&&document.querySelector('[name=gen-ord]:checked').value==='auto';
+const cache={};
 const liste=()=>g('m').value===''?null:libre()?joues:mods()[+g('m').value][1].filter(n=>!np().includes(n));
 const ordre=()=>{const l=liste();if(libre())return l;return[...l,...[...new Set(mods().flatMap(m=>m[1]))].filter(n=>!l.includes(n)&&!np().includes(n))]};
 const nom=n=>c.prono.noms[n]||'';
@@ -187,6 +197,9 @@ function course(id,mod){c=D.courses.find(x=>x.id===id&&x.prono);if(!c)return;
  const v=g('p').value,X=Math.max(c.partants||0,c.prono.partants),K=[...(c.quinte?['5','4','3']:['t']),'2',...(X>=10?['d','m4','m5','m6']:[]),...(X>=14?['m7']:[])],Z=['5','4','3','2','d','m4','m5','m6','m7'].filter(k=>!K.includes(k)),
   O=k=>`<option value="${k}">${PARIS[k][0]}</option>`;
  habituels=K;g('p').innerHTML=`<optgroup label="Paris de cette course">${K.map(O).join('')}</optgroup>${Z.length?`<optgroup label="En principe pas proposés ici">${Z.map(O).join('')}</optgroup>`:''}`;if([...K,...Z].includes(v)&&(K.includes(v)||voulu))g('p').value=v;modele()}
+function tableau(cl,L,n){g('vt').textContent=!libre()?'':cl?`Vos chevaux, classés par ${cl.nom===REF?'notre liste de référence':'« '+cl.nom+' »'}, du plus fort au moins fort`:'Vos chevaux, dans votre ordre';
+ if(!cl||!joues.length){g('ch').innerHTML='';return}const k=[c.disc,n,cl.l.length].join(),R=cache[k]||=chances(c.disc,n,cl.l.length),e=x=>x<.01?'&lt; 1 %':Math.round(100*x)+' %';
+ g('ch').innerHTML=`<table><thead><tr><th>Cheval</th><th>1er</th><th>Dans les 3</th><th>Dans les 5</th></tr></thead><tbody>${joues.map(x=>`<tr><td><b>${E(x)}</b> ${E(nom(x))}</td>${R[L.indexOf(x)].map(v=>`<td>${e(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`+(joues.some(x=>!cl.l.includes(x))?`<p class="d" style="margin-bottom:10px">Aucun de nos modèles n'a retenu ${joues.filter(x=>!cl.l.includes(x)).map(x=>'le '+x).join(', ')}, d'où la dernière place.</p>`:'')}
 // fenêtre « Aucun » : le visiteur met ses propres numéros
 const numMax=()=>Math.max(c.partants||0,...Object.keys(c.prono.noms).map(Number));
 function clavier(){const l=saisis(),q=PARIS[g('p').value][1],m=q-joues.length;
@@ -196,21 +209,22 @@ function clavier(){const l=saisis(),q=PARIS[g('p').value][1],m=q-joues.length;
 function fenetre(){clavier();if($('gen').open&&!g('w').open)g('w').showModal()}
 function modele(){bases=[];tout=false;g('n').value='';if(libre()){joues=[];maj();fenetre();return}const l=liste();joues=l?mods()[+g('m').value][1].slice(0,8).filter(n=>!np().includes(n)):[];maj()}
 function maj(){
- if(libre())joues=saisis().filter(n=>!np().includes(n));
- const l=liste();g('fk').hidden=!l||libre();g('fn').hidden=!libre();if(libre())clavier();g('fb').hidden=g('l').hidden=!l;g('h').hidden=libre();g('s').hidden=g('y').hidden=true;txt='';
+ let cl=null;if(libre()){joues=saisis().filter(n=>!np().includes(n));if(auto()){cl=classement();const p=x=>cl.l.includes(x)?cl.l.indexOf(x):99;joues.sort((x,y)=>p(x)-p(y))}}
+ const l=liste();g('fk').hidden=!l||libre();g('fn').hidden=!libre();if(libre())clavier();g('fb').hidden=g('l').hidden=!l;g('h').hidden=libre();g('h2').hidden=!cl;g('s').hidden=g('y').hidden=true;txt='';
  if(!l){g('r').innerHTML='Choisissez un modèle : ses chevaux se placent tout seuls, puis vous les changez comme vous voulez. Ou choisissez « Aucun » et mettez vos propres chevaux.';return}
  const O=ordre(),comp=libre()?null:mods()[+g('m').value][1][8];bases=bases.filter(n=>joues.includes(n));
  g('k').innerHTML=O.map(n=>btn(n,joues.includes(n),n===comp)).join('');g('b').innerHTML=O.filter(n=>joues.includes(n)).map(n=>btn(n,bases.includes(n))).join('');g('fb').hidden=!joues.length;
- const [,q,top]=PARIS[g('p').value],r=calcul({disc:c.disc,L:O,k:Math.max(l.length,1),n:c.prono.partants-np().length,joues,bases,q,top});
+ const [,q,top]=PARIS[g('p').value],nb=Math.max(c.prono.partants-np().length,O.length),L=cl?[...cl.l,...joues.filter(n=>!cl.l.includes(n))]:O,nt=Math.max(nb,L.length),r=calcul({disc:c.disc,L,k:cl?cl.l.length:Math.max(l.length,1),n:nt,joues,bases,q,top,cal:cl?PERSO:CAL});
+ tableau(cl,L,nt);
  const max=numMax(),hors=libre()?saisis().filter(n=>n>max):[],ret=libre()?saisis().filter(n=>np().includes(n)):[],
  avis=(ret.length?`<div class="rate">Non-partant, retiré : ${ret.join(', ')}.</div>`:'')+(hors.length?`<div class="rate">Vérifiez : le n° ${hors.join(', ')} semble ne pas exister dans cette course.</div>`:'');
  if(!r){g('l').innerHTML='';if(libre()&&joues.length<q){g('r').innerHTML=`<div>${joues.length?`Encore ${pl(q-joues.length,'cheval','chevaux')} à mettre pour ce pari.`:`Mettez vos chevaux avec le bouton « Changer mes chevaux ». Il en faut au moins ${q} pour ce pari.`}</div>`+avis;return}g('r').textContent=bases.length>q?`Trop de chevaux de base : ce pari se joue à ${q} chevaux.`:`Il faut au moins ${q} chevaux pour ce pari ; vous en avez ${joues.length}. Ajoutez-en, ou choisissez « Aucun » pour mettre vos propres numéros.`;return}
  if(r.trop){g('l').innerHTML='';g('r').textContent=`${r.trop.toLocaleString('fr-FR')} combinaisons : c'est trop pour les afficher. Retirez des chevaux ou ajoutez une base.`;return}
  const N=r.l.length,a=c.arrivee||[],fini=a.length>=top,A=a.slice(0,top),ok=x=>fini&&(q>top?A.every(n=>x.n.includes(n)):x.n.every(n=>A.includes(n))),w=r.l.map((x,i)=>ok(x)?i+1:0).filter(Boolean),m=parseFloat(g('e').value.replace(',','.'));
- g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div>${libre()?'<div>Rangées d\'après votre ordre. Pas de pourcentage ici : nos chances sont mesurées sur les listes de nos modèles, pas sur vos choix.</div>':`<div>Chance ${N>1?'que l\'une d\'elles':'qu\'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`}${avis}`
+ g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div>${libre()&&!cl?'<div>Rangées d\'après votre ordre, sans pourcentage : nos chances sont mesurées sur l\'ordre de nos modèles, pas sur le vôtre.</div>':`<div>Chance ${N>1?'que l\'une d\'elles':'qu\'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`}${avis}`
  +(fini?`<div>${w.length?(w.length>1?`Combinaisons gagnantes : n° ${w.join(', ')} de la liste.`:`Combinaison gagnante : n° ${w[0]} de la liste.`):'Aucune de ces combinaisons n\'est sortie.'} Arrivée : ${A.join(' - ')}</div>`:'')
  +(new Date(c.depart)<Date.now()||fini?'<div class="d">Course déjà partie : à lire comme un exemple.</div>':habituels.includes(g('p').value)?'':`<div class="rate">Ce pari n'est en principe pas proposé sur cette course (${E(c.partants||c.prono.partants)} partants) : vérifiez avant de jouer.</div>`)+(/^m/.test(g('p').value)?`<div class="d">Au Multi, un ticket gagne si les 4 premiers sont tous parmi ses ${q} chevaux, dans n'importe quel ordre.</div>`:'');
- g('l').innerHTML=r.l.slice(0,tout?2000:20).map((x,i)=>`<li${ok(x)?' class="ok"':''}><span>${i+1}</span><b>${x.n.map(E).join(' - ')}</b><span>${libre()?'':pc(x.p)}</span></li>`).join('');
+ g('l').innerHTML=r.l.slice(0,tout?2000:20).map((x,i)=>`<li${ok(x)?' class="ok"':''}><span>${i+1}</span><b>${x.n.map(E).join(' - ')}</b><span>${libre()&&!cl?'':pc(x.p)}</span></li>`).join('');
  g('s').hidden=tout||N<=20;g('s').textContent=N>2000?'Voir les 2 000 premières':`Voir les ${N} combinaisons`;g('y').hidden=false;txt=r.l.map(x=>x.n.join('-')).join('\n')}
 const actuel=()=>libre()?'x':g('m').value!==''?mods()[+g('m').value][0]:'';
 function ouvrir(id){const L=(D?D.courses:[]).filter(x=>x.prono&&!x.annulee).sort((x,y)=>new Date(x.depart)-new Date(y.depart)),now=Date.now(),mod=c?actuel():'';
@@ -219,6 +233,7 @@ function ouvrir(id){const L=(D?D.courses:[]).filter(x=>x.prono&&!x.annulee).sort
  if(!L.length)return;const x=L.find(y=>y.id===id)||V.find(y=>y.quinte)||V[0]||P[0];g('c').value=x.id;course(x.id,mod);if(!$('gen').open)$('gen').showModal();$('gen').scrollTop=0}
 g('c').onchange=()=>course(g('c').value,actuel());g('m').onchange=modele;g('p').onchange=()=>{voulu=true;tout=false;maj()};g('e').oninput=maj;g('n').oninput=()=>{tout=false;maj()};
 g('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,l=saisis();g('n').value=(l.includes(n)?l.filter(x=>x!==n):[...l,n]).map(x=>x+' ').join('');g('n').setSelectionRange(99,99);tout=false;maj();g('wk').querySelector(`[data-n="${n}"]`)?.focus()};
+g('wo').onchange=()=>{tout=false;maj()};
 g('we').onclick=()=>{g('n').value='';tout=false;maj()};g('wv').onclick=()=>g('w').close();g('o2').onclick=()=>fenetre();
 g('n').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();g('w').close()}};
 g('w').addEventListener('click',e=>{if(e.target===g('w')){const r=g('w').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)g('w').close()}});
