@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>La force des modèles hippiques</title>
-<meta name="claude:search" content="Page publique en français sur des modèles qui prédisent l'arrivée des courses hippiques françaises. On compare la force de chaque modèle à une liste de référence de 9 chevaux et à la cote du public, puis on parcourt les courses jour par jour avec l'arrivée et les chevaux trouvés en couleur. Fond blanc et vert bouteille, pensée pour le téléphone.">
+<meta name="claude:search" content="Page publique en français sur des modèles qui prédisent l'arrivée des courses hippiques françaises. On compare la force de chaque modèle à une liste de référence et à la cote du public, puis on parcourt les courses jour par jour avec l'arrivée et les chevaux trouvés en couleur. Fond blanc et vert bouteille, pensée pour le téléphone.">
 <meta name="description" content="Des modèles prédisent les courses hippiques françaises avant le départ. Voici toutes leurs listes, toutes les arrivées, et la question que nous vous posons.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://modeles-hippiques.github.io/"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="La force des modèles hippiques"><meta property="og:description" content="Toutes nos listes, toutes les arrivées, réussites et échecs. Aucun gain promis.">
@@ -37,9 +37,9 @@ details>summary{cursor:pointer;min-height:44px}
 .k{display:flex;gap:4px;flex-wrap:nowrap;align-items:center}
 .n{flex:0 0 35px;height:35px;border-radius:6px;display:grid;place-items:center;font-weight:700;background:var(--pale);border:2px solid transparent;position:relative;font-variant-numeric:tabular-nums}
 .n sup{position:absolute;right:2px;top:1px;font-size:10px;line-height:1}
-.n.t{background:var(--g3);color:#fff}.n.q{background:var(--g5);color:var(--g5t)}.n.h{border-color:var(--or)}.n.e{margin-left:5px;outline:1px dashed var(--doux);outline-offset:1px}
+.n.t{background:var(--g3);color:#fff}.n.q{background:var(--g5);color:var(--g5t)}.n.h{border-color:var(--or)}.n.e{margin-left:5px;border:1px dashed var(--doux);font-size:14px}.n.e:not(.t,.q){background:transparent;color:var(--doux)}
 .r{display:grid;grid-template-columns:minmax(0,1fr) 364px 150px;gap:4px 16px;align-items:center;padding:8px 0;border-top:1px dotted var(--trait)}.r .s{font-size:14px}.r .s b{font-variant-numeric:tabular-nums}
-.le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}.le span{display:flex;gap:7px;align-items:center}.le .n{flex:0 0 30px;height:30px}
+.le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0}.le span{display:flex;gap:7px;align-items:center}.le .n{flex:0 0 30px;height:30px;justify-content:center}
 .qu{background:var(--pale)}.g{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:22px}.g p{margin:0}
 .bt{display:inline-block;background:var(--or);color:#1d0f00;font-weight:700;padding:12px 20px;border-radius:6px;text-decoration:none;margin:0 12px 8px 0}
 .mo{padding:10px 0;border-top:1px solid var(--trait)}footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
@@ -48,7 +48,7 @@ details>summary{cursor:pointer;min-height:44px}
 </style></head><body>
 <div class="br" id="brouillon" hidden>Brouillon privé, pas encore public.</div>
 <header class="b tete"><div class="in"><div>
-<h1 id="titre">Nos 9 chevaux font mieux que la cote du public.</h1>
+<h1 id="titre">Nos listes trouvent un peu plus de chevaux que la cote du public.</h1>
 <p id="intro">Chaque jour, des modèles classent les chevaux des courses françaises avant le départ. Nous montrons ici toutes leurs listes et toutes les arrivées, réussites et échecs compris.</p>
 <a class="bt" href="pronostics/" style="margin-top:8px">Voir les pronostics avant la course</a></div>
 <dl class="cf" id="cf"></dl></div></header>
@@ -57,11 +57,11 @@ details>summary{cursor:pointer;min-height:44px}
 <div class="ch"><label for="jour">Jour<select id="jour"></select></label><label for="mod">Modèle suivi<select id="mod"></select></label></div>
 <p class="d">Par défaut, chaque course montre le modèle qui a fait le mieux sur elle. Il est désigné après l'arrivée : cela dit qui a vu juste, pas qui verra juste la prochaine fois. À égalité, on garde celui qui plaçait les chevaux de l'arrivée le plus haut dans sa liste.</p>
 <div class="ch" style="margin-top:0"><button id="av" style="flex:1;width:auto">Jour précédent</button><button id="ap" style="flex:1;width:auto">Jour suivant</button></div>
-<div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de notre liste</span><span><span class="n e">7</span>le 9e cheval</span></div>
+<div class="le"><span><span class="n t">7<sup>2</sup></span>dans les 3 premiers, avec sa place</span><span><span class="n q">7<sup>4</sup></span>4e ou 5e</span><span><span class="n h">7</span>absent de notre liste</span><span><span class="n e">(7)</span>9e cheval, complémentaire</span></div>
 <p class="d" id="rj" aria-live="polite"></p><div id="lc"><p>Chargement des courses…</p></div></div></section>
-<section class="b qu" id="question"><div class="in"><h2>Comment réunir ces modèles en une seule liste de 9 chevaux ?</h2>
+<section class="b qu" id="question"><div class="in"><h2>Comment réunir ces modèles en une seule liste ?</h2>
 <p>Les modèles ne se trompent pas sur les mêmes chevaux : chacun en trouve que les autres manquent. Nous avons essayé de les réunir de plusieurs façons, sans gain prouvé jusqu'ici. Nous demandons donc votre avis. <a href="#force">Voir les statistiques de chaque modèle</a></p>
-<div class="g"><div><h3>La règle du jeu</h3><p>9 chevaux dès 11 partants, la moitié des partants dans les petites courses. Jamais plus : allonger la liste trouve plus de chevaux sans mieux prédire.</p></div>
+<div class="g"><div><h3>La règle du jeu</h3><p>À partir de 16 partants : 8 chevaux, et un 9e complémentaire. En dessous : la moitié des partants. Jamais plus : allonger la liste trouve plus de chevaux sans mieux prédire.</p></div>
 <div><h3>Ce que nous cherchons</h3><p>Une façon de choisir entre deux modèles en désaccord, une information que nous n'utilisons pas, une erreur dans notre méthode.</p></div>
 <div><h3>Comment une idée est jugée</h3><p>Elle est écrite avant l'essai, puis comparée à notre liste, à nombre de chevaux égal, sur des courses qu'elle n'a jamais vues.</p></div></div>
 <p id="avis"></p></div></section>
@@ -69,7 +69,7 @@ details>summary{cursor:pointer;min-height:44px}
 <div><h3>Prédit avant le départ</h3><p>On garde la dernière prédiction enregistrée avant l'heure de départ. Une liste marquée ° a été recalculée après la course, car le modèle n'existait pas encore : elle est montrée mais ne compte pas dans les scores.</p></div>
 <div><h3>Toutes les courses sont montrées</h3><p id="manque"></p></div>
 <div><h3>Des périodes courtes</h3><p>Plusieurs modèles n'ont que quelques semaines, parfois quelques jours. Sous 100 courses communes, nous n'en tirons aucune conclusion.</p></div>
-<div><h3>9 chevaux ou la moitié</h3><p>À partir de 11 partants, la liste a 9 chevaux. À 10 partants ou moins, elle s'arrête à la moitié, arrondie au-dessus : 4 chevaux sur 8, 5 sur 9 ou 10. Les scores à 9, à 8 et des petites courses restent séparés, car une liste plus longue trouve toujours plus de chevaux. Deux modèles conçus pour 8 ou 5 chevaux gardent leur taille.</p></div>
+<div><h3>La taille des listes</h3><p>À partir de 16 partants, la liste a 8 chevaux et un 9e entre parenthèses : c'est un cheval complémentaire, pas une priorité. À 15 partants ou moins, elle s'arrête à la moitié, arrondie au-dessus : 8 chevaux sur 15, 7 sur 14, 6 sur 11. Les scores de chaque taille restent séparés, car une liste plus longue trouve toujours plus de chevaux. Un modèle conçu pour 5 chevaux garde sa taille.</p><p>Cette règle date du 26/12/2026. Avant, la page montrait 9 chevaux dès 11 partants. Toutes les courses passées ont été recomptées avec la nouvelle règle.</p></div>
 <div><h3>Trouver n'est pas gagner</h3><p>Placer des chevaux dans une liste ne dit pas si un pari rapporte. Aucun gain n'est calculé ni promis ici, et ces listes ne sont pas des conseils de jeu.</p></div>
 </div></div></section>
 <section class="b qu" id="modeles"><div class="in"><h2>Les modèles en une phrase</h2><div id="lm" style="margin-top:18px"></div></div></section>
@@ -78,7 +78,7 @@ details>summary{cursor:pointer;min-height:44px}
 <p id="regle"></p>
 <div class="ch"><label for="per">Période<select id="per"><option value="r">Depuis le 08/12, règle actuelle</option><option value="t">Depuis le début, 19/09</option></select></label>
 <label for="fam">Discipline<select id="fam"><option value="tout">Toutes</option><option value="plat">Plat</option><option value="trot attelé">Trot attelé</option><option value="obstacle">Obstacle</option></select></label>
-<label for="lis">Taille des listes<select id="lis"><option value="9">Grandes courses : 9 chevaux</option><option value="8">Grandes courses : les 8 premiers seuls</option><option value="m">Petites courses : la moitié des partants</option></select></label></div>
+<label for="lis">Taille des listes<select id="lis"><option value="h">11 à 15 partants : la moitié</option><option value="8">16 partants et plus : nos 8</option><option value="9">16 partants et plus : avec le 9e</option><option value="m">10 partants ou moins : la moitié</option></select></label></div>
 <p class="d" id="ref"></p><div id="ch"></div>
 <p class="d">Le point est l'écart moyen, la barre son intervalle à 95 %. Une barre qui touche le trait central ne prouve aucune différence. Comme on compare une vingtaine de modèles, un ou deux peuvent sortir du lot par simple hasard.</p>
 <p class="d" id="avert" hidden>Avant le 08/12, notre liste suivait une règle plus ancienne et plus faible. Une bonne partie de l'avance visible ici vient de là.</p>
@@ -100,11 +100,11 @@ $('avis').innerHTML=AVIS.length?AVIS.map(([t,u])=>`<a href="${E(u)}" class="bt">
 let B,PUB,mem={};
 const lire=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
 function force(){
- const T=$('lis').value,t=B.bilan[$('per').value+'|'+$('fam').value+'|'+T],R=t[0],M=.4,P=T==='m',nos=P?'notre liste':'nos '+T,X=v=>50+50*Math.max(-1,Math.min(1,v/M));
+ const T=$('lis').value,t=B.bilan[$('per').value+'|'+$('fam').value+'|'+T],R=t[0],M=.4,P=T==='m',H=P||T==='h',nos=H?'notre liste':'nos '+T,X=v=>50+50*Math.max(-1,Math.min(1,v/M));
  $('avert').hidden=$('per').value==='r';
- $('regle').textContent=P?"Dans les courses de 10 partants ou moins, chaque liste s'arrête à la moitié des partants. On compte combien des 3 premiers à l'arrivée s'y trouvent, puis on compare avec notre liste sur les mêmes courses."
- :`Dans les courses de 11 partants et plus, on garde ${T==='9'?'9 chevaux':'les 8 premiers chevaux'} de chaque modèle. On compte combien des 5 premiers à l'arrivée s'y trouvent, puis on compare avec notre liste de référence, « nos ${T} », sur les mêmes courses.`;
- $('ref').textContent=R?`${P?'Notre liste':'Nos '+T} : ${F(R.q)} des ${P?3:5} premiers trouvés en moyenne et tiercé complet dans ${Math.round(R.t3)} % des ${R.n} courses. La liste ne dit rien de l'ordre.`:'';
+ $('regle').textContent=H?`Dans les courses ${P?'de 10 partants ou moins':'de 11 à 15 partants'}, chaque liste s'arrête à la moitié des partants, arrondie au-dessus. On compte combien des ${P?3:5} premiers à l'arrivée s'y trouvent, puis on compare avec notre liste sur les mêmes courses.`
+ :`Dans les courses de 16 partants et plus, on garde ${T==='9'?'les 8 chevaux de chaque modèle et son 9e, complémentaire':'les 8 premiers chevaux de chaque modèle, sans le 9e'}. On compte combien des 5 premiers à l'arrivée s'y trouvent, puis on compare avec notre liste de référence sur les mêmes courses.`;
+ $('ref').textContent=R?`${H?'Notre liste':'Nos '+T} : ${F(R.q)} des ${P?3:5} premiers trouvés en moyenne et tiercé complet dans ${Math.round(R.t3)} % des ${R.n} courses. La liste ne dit rien de l'ordre.`:'';
  if(!R){$('ch').innerHTML='<p>Aucune course dans ce choix.</p>';return}
  const L=Object.entries(t).filter(([i,d])=>+i&&d.e!==undefined).sort((a,b)=>b[1].e-a[1].e);
  const ligne=([i,d])=>{const c=d.nc<100?'':d.b>0?'plus':d.u<0?'moins':'';
@@ -114,24 +114,25 @@ function force(){
  $('ch').innerHTML=(a.length?`<div class="l ax"><span></span><div><span>moins que ${nos}</span><span>${nos}</span><span>plus que ${nos}</span></div></div>`+a.map(ligne).join(''):'<p>Aucun modèle n\'a encore 100 courses communes avec notre liste dans ce choix.</p>')
  +(b.length?`<details style="border-top:1px solid var(--trait)"><summary style="padding:12px 0;font-weight:600">${b.length} modèles avec moins de 100 courses : trop tôt pour juger</summary>${b.map(ligne).join('')}</details>`:'');
 }
-const puces=(q,a,n8)=>`<div class="k">${q.map((n,i)=>{const p=a.indexOf(n);return`<span class="n${p<0?'':p<3?' t':' q'}${n8&&!n8.includes(n)?' h':''}${i===8?' e':''}">${E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`}).join('')}</div>`;
+const puces=(q,a,n8)=>`<div class="k">${q.map((n,i)=>{const p=a.indexOf(n);return`<span class="n${p<0?'':p<3?' t':' q'}${n8&&!n8.includes(n)?' h':''}${i===8?' e':''}">${i===8?'('+E(n)+')':E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`}).join('')}</div>`;
 const nb5=(q,a)=>a.filter(n=>q.includes(n)).length;
-const note=(q,a,n)=>a.length<3?'':`tiercé <b>${nb5(q,a.slice(0,3))}/3</b>`+(a.length<5||n<B.minp?'':` · <b>${nb5(q,a)}/5</b>`+(a.includes(q[8])?` <span class="d">(à 8 : ${nb5(q.slice(0,8),a)}/5)</span>`:''));
-// Meilleur modèle d'une course, après l'arrivée : le plus de chevaux trouvés (5 premiers, ou 3 dans les petites courses), puis le plus dans les 3 premiers,
+const P8=q=>q.slice(0,8); // le 9e est complémentaire : les scores affichés portent sur les 8 premiers
+const note=(q,a,n)=>a.length<3?'':`tiercé <b>${nb5(P8(q),a.slice(0,3))}/3</b>`+(a.length<5||n<B.min5?'':` · <b>${nb5(P8(q),a)}/5</b>`+(a.includes(q[8])?` <span class="d">(avec le 9e : ${nb5(q,a)}/5)</span>`:''));
+// Meilleur modèle d'une course, après l'arrivée : le plus de chevaux trouvés, sans le 9e (5 premiers, ou 3 à 10 partants ou moins), puis le plus dans les 3 premiers,
 // puis la plus petite somme des rangs donnés à ces chevaux. Listes d'avant le départ seulement, sans la cote du public.
 function meilleur(c){
  if(c.a.length<3)return null;
- const G=c.n>=B.minp&&c.a.length===5,cib=G?c.a:c.a.slice(0,3),k=l=>[-nb5(l[1],cib),-nb5(l[1],c.a.slice(0,3)),cib.reduce((s,n)=>s+(l[1].includes(n)?l[1].indexOf(n):0),0)];
+ const G=c.n>=B.min5&&c.a.length===5,cib=G?c.a:c.a.slice(0,3),k=l=>{const q=P8(l[1]);return[-nb5(q,cib),-nb5(q,c.a.slice(0,3)),cib.reduce((s,n)=>s+(q.includes(n)?q.indexOf(n):0),0)]};
  const L=c.l.filter(l=>!l[2]&&l[0]!==PUB).map(l=>[k(l),l]);if(!L.length)return null;
  L.sort((x,y)=>x[0][0]-y[0][0]||x[0][1]-y[0][1]||x[0][2]-y[0][2]||x[1][0]-y[1][0]);
  return{l:L[0][1],eg:L.filter(x=>x[0][0]===L[0][0][0]).length-1,tot:L.length};
 }
 function rendre(C){
- const m=+$('mod').value;let t9=0,t8=0,nb=0,tc=0,tp=0,np=0;
- C.forEach(c=>{const l=c.l.find(x=>x[0]===m);if(!l||l[2])return;
-  if(c.n>=B.minp){if(c.a.length===5){nb++;t9+=nb5(l[1],c.a);t8+=nb5(l[1].slice(0,8),c.a);tc+=nb5(l[1],c.a.slice(0,3))===3}}else if(c.a.length>=3){np++;tp+=nb5(l[1],c.a.slice(0,3))}});
- const mx=m?Math.max(0,...C.filter(c=>c.n>=B.minp).map(c=>(c.l.find(x=>x[0]===m)||[0,[]])[1].length)):9;
- $('rj').textContent=m<0?`${C.length} courses. Pas de score ici : choisir le meilleur après l'arrivée donnerait un résultat trop beau. Pour juger un modèle, choisissez-le dans la liste.`:`${C.length} courses. `+(nb||np||!m?'':`${N(B.modeles[m][0])} n'en a prédit aucune avant le départ. `)+(nb||np?`${N(B.modeles[m][0])}, courses prédites avant le départ. `:'')+(nb?`${B.minp} partants et plus (${nb}) : ${F(t9/nb)} des 5 premiers avec ${mx} chevaux${mx===9?`, ${F(t8/nb)} avec 8`:''}, tiercé complet ${tc} fois. `:'')+(np?`Petites courses (${np}) : ${F(tp/np)} des 3 premiers avec la moitié des partants.`:'');
+ const m=+$('mod').value,z={g:[0,0,0],h:[0,0],m:[0,0]};
+ C.forEach(c=>{const l=c.l.find(x=>x[0]===m);if(!l||l[2])return;const t=c.n>=B.minp?'g':c.n>=B.min5?'h':'m',k=t==='m'?3:5;if(c.a.length<k)return;
+  const a=c.a.slice(0,k);z[t][0]++;z[t][1]+=nb5(P8(l[1]),a);if(t==='g')z.g[2]+=nb5(l[1],a)});
+ const nb=z.g[0]+z.h[0]+z.m[0],mo=(t,i=1)=>F(z[t][i]/z[t][0]);
+ $('rj').textContent=m<0?`${C.length} courses. Pas de score ici : choisir le meilleur après l'arrivée donnerait un résultat trop beau. Pour juger un modèle, choisissez-le dans la liste.`:`${C.length} courses. `+(!nb?`${N(B.modeles[m][0])} n'en a prédit aucune avant le départ.`:`${N(B.modeles[m][0])}, courses prédites avant le départ. `+(z.g[0]?`16 partants et plus (${z.g[0]}) : ${mo('g')} des 5 premiers avec 8 chevaux${z.g[2]>z.g[1]?`, ${mo('g',2)} avec le 9e`:''}. `:'')+(z.h[0]?`11 à 15 partants (${z.h[0]}) : ${mo('h')} des 5 premiers avec la moitié. `:'')+(z.m[0]?`10 partants ou moins (${z.m[0]}) : ${mo('m')} des 3 premiers avec la moitié.`:''));
  $('lc').innerHTML=C.map(c=>{const n8=c.l[0][1],a=c.a,g=m<0?meilleur(c):null,l=m<0?(g?g.l:c.l[0]):c.l.find(x=>x[0]===m);
   return `<details class="c"><summary><span class="ti"><b>${E(c.h)} · ${E(c.v)} ${E(c.c)}</b><span class="d">${E(c.d)}, ${E(c.m)} m, ${E(c.n)} partants${c.q?', Quinté+ du jour':''}</span><span class="f"></span></span>
 <span class="d">Arrivée : ${a.length?`<b style="color:var(--ink)">${a.join(' - ')}</b>`:c.x?'course annulée':'non retrouvée'}</span>
@@ -145,9 +146,9 @@ async function jour(){
 const pas=k=>{const s=$('jour');s.selectedIndex-=k;jour()};
 (async()=>{
  try{B=await lire('data/bilan.json')}catch(e){$('ch').innerHTML='<p>Les scores n\'ont pas pu être chargés. Rechargez la page.</p>';return}
- const t=B.bilan['r|tout|9'],R=t[0],p=t[B.modeles.findIndex(m=>m[0]==='Le public (cote)')];
- $('cf').innerHTML=[[F(R.q)+'<small> sur 5</small>','premiers trouvés par nos 9'],[F(p.q)+'<small> sur 5</small>','avec 9 chevaux choisis par la cote'],[Math.round(R.t3)+' %','de tiercés complets dans nos 9']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
- $('intro').insertAdjacentHTML('afterend',`<p style="font-size:14px">Chiffres du ${D(B.regle)} au ${D(B.fin)}, sur ${R.n} courses de ${B.minp} partants et plus.</p>`);
+ const ip=B.modeles.findIndex(m=>m[0]==='Le public (cote)'),h=B.bilan['r|tout|h'],g=B.bilan['r|tout|9'];
+ $('cf').innerHTML=[[F(h[0].q)+'<small> sur 5</small>','premiers trouvés par notre liste'],[F(h[ip].q)+'<small> sur 5</small>','avec la cote du public, même taille'],[Math.round(h[0].t3)+' %','de tiercés complets dans notre liste']].map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('');
+ $('intro').insertAdjacentHTML('afterend',`<p style="font-size:14px">Chiffres du ${D(B.regle)} au ${D(B.fin)}, sur ${h[0].n} courses de 11 à 15 partants. À partir de 16 partants (${g[0].n} courses), nos 8 et le 9e en trouvent ${F(g[0].q)}, contre ${F(g[ip].q)} pour la cote : cet écart n'est pas encore prouvé.</p>`);
  $('jour').innerHTML=B.jours.slice().reverse().map(([j,n])=>`<option value="${j}">${DL(j)} (${n} courses)</option>`).join('');
  $('mod').innerHTML='<option value="-1">Le meilleur, après l\'arrivée</option>'+B.modeles.map((m,i)=>`<option value="${i}">${E(N(m[0]))}</option>`).join('');
  PUB=B.modeles.findIndex(m=>m[0]==='Le public (cote)');
