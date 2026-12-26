@@ -106,7 +106,7 @@ function lesBases(A,c){const l=A.bases!==undefined?A.bases:A.top===5&&c.disc==='
  return l&&l.map(b=>({...b,x:A.chevaux.find(x=>x.n===b.n)})).filter(b=>b.x&&!(c.np||[]).includes(b.n))}
 // Deux courses du 26/12/2026 : signes tirés de la même prédiction figée, ajoutés avant le départ, dans un fichier à part
 let SA;
-async function signes(A,k){try{SA??=fetch('signes-ajoutes.json').then(r=>r.ok?r.json():null);const s=await SA,l=s?.courses[`${k.slice(0,10)}/${k.slice(10)}`];A.ajout=l?s.ajoute:'';if(!l)return;A.signes=s.mention[`${k.slice(0,10)}/${k.slice(10)}`];
+async function signes(A,k){try{SA??=fetch('signes-ajoutes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);const s=await SA,l=s?.courses[`${k.slice(0,10)}/${k.slice(10)}`];A.ajout=l?s.ajoute:'';if(!l)return;A.signes=s.mention[`${k.slice(0,10)}/${k.slice(10)}`];
  A.chevaux.forEach(x=>{x.prep=l[x.n]||[];const d=x.prep.map(z=>z[1]).join(' ');x.savoir=x.savoir.filter(f=>!d.includes(f)&&!(/^N'a pas couru/.test(f)&&/rentrée/.test(d))&&!(/^Change de driver/.test(f)&&/driver du jour/.test(d)))})}catch(e){A.ajout='';SA=undefined}}
 // Signes de préparation : la mention de l'espace de travail (A.signes = [[numéro, sens, libellé]]), même liste et même ordre
 const cs=s=>s==='+'?'m':'p',ses=(A,n)=>(A.signes||[]).filter(z=>z[0]===n);
