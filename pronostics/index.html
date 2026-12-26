@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Pronostics avant la course · La force des modèles hippiques</title>
+<meta name="description" content="Nos 8 chevaux et le 9e, publiés environ une heure avant chaque course française, jamais modifiés ensuite, puis comparés à l'arrivée.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1712);--ink:light-dark(#14211b,#e9f1ec);--doux:light-dark(#53645b,#a3b5ab);--trait:light-dark(#d5dfd9,#2a3b32);
+--vert:#0f4a35;--pale:light-dark(#eaf3ee,#13241c);--g3:light-dark(#1f7f47,#2a8f53);--g5:light-dark(#bfe6cc,#1f5a3a);--g5t:light-dark(#0d3a22,#d9f5e3);--or:light-dark(#d96a00,#ff9a3d);--lien:light-dark(#0f5f42,#7fdcae)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.b{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:860px;margin:0 auto}
+h1,h2{line-height:1.1;margin:0;font-weight:800;font-stretch:88%;text-wrap:balance}h1{font-size:clamp(30px,4.9vw,46px)}h2{font-size:clamp(22px,3.2vw,30px)}
+h3{font-size:18px;margin:0 0 6px}p{margin:12px 0;max-width:66ch}a{color:var(--lien)}.d{color:var(--doux);font-size:14px}
+.tete{background:var(--vert);color:#fff}.tete p{color:#d8eade}.tete a{color:#fff}
+label{display:grid;gap:3px;font-size:14px;color:var(--doux);max-width:340px}
+select{font:inherit;min-height:44px;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.gr{margin-top:34px}.gr h2{margin-bottom:10px}
+.c{border-top:1px solid var(--trait);padding:16px 0;display:grid;gap:8px}
+.ti{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.ti b{font-size:19px}
+.k{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.n{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--pale);position:relative;font-variant-numeric:tabular-nums}
+.n sup{position:absolute;right:3px;top:1px;font-size:11px;line-height:1.1}
+.n.t{background:var(--g3);color:#fff}.n.q{background:var(--g5);color:var(--g5t)}.n.x{text-decoration:line-through;opacity:.55}
+.s{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.s small{color:var(--doux);font-size:13px;margin:0 1px 0 5px}.s .n:not(.t,.q){background:none;border:2px dashed var(--trait)}
+.att{color:var(--doux)}.rate{border-left:4px solid var(--or);padding-left:10px}
+.le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:14px 0 0}.le span{display:flex;gap:7px;align-items:center}.le i{width:18px;height:18px;border-radius:4px}
+.qu{background:var(--pale)}.g{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:20px}.g p{margin:0}
+table{border-collapse:collapse;margin-top:14px;width:100%;max-width:560px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--doux);font-weight:500}
+footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
+@media(max-width:440px){.n{width:35px;height:36px;font-size:17px}.k,.s{gap:4px}}
+</style></head><body>
+<header class="b tete"><div class="in"><p style="margin:0 0 14px"><a href="../">Résultats de tous les modèles</a></p>
+<h1>Nos pronostics, publiés avant la course</h1>
+<p>Environ une heure avant chaque départ, nous publions nos 8 chevaux, du plus fort au moins fort, et le 9e. La liste ne change plus ensuite. L'arrivée s'affiche à côté, que nous ayons eu raison ou tort.</p>
+<p style="font-size:14px">Ce ne sont pas des conseils de jeu. Interdit aux mineurs. Jouer comporte des risques : endettement, isolement, dépendance.</p></div></header>
+<main>
+<section class="b"><div class="in">
+<label for="jour">Jour<select id="jour"></select></label>
+<p class="d" id="etat" aria-live="polite">Chargement des courses…</p>
+<div class="le" id="le" hidden><span><i style="background:var(--g3)"></i>dans les 3 premiers</span><span><i style="background:var(--g5)"></i>4e ou 5e</span><span>Petit chiffre : la place</span></div>
+<div id="lc"></div></div></section>
+<section class="b qu"><div class="in"><h2>Le bilan des pronostics publiés</h2><div id="bilan"></div></div></section>
+<section class="b"><div class="in"><h2>Comment vérifier</h2><div class="g">
+<div><h3>L'heure est celle de GitHub</h3><p>Chaque pronostic est un fichier déposé sur GitHub, un service indépendant de nous, qui date le dépôt. Le lien sous chaque course montre ce dépôt et toute modification éventuelle.</p></div>
+<div><h3>Rien après le départ</h3><p>Si notre ordinateur ou internet tombe en panne, la course porte la mention « pas de pronostic publié à temps ». Elle n'est jamais complétée après coup.</p></div>
+<div><h3>Le 9e compte à part</h3><p>Avec un cheval de plus, on en trouve forcément au moins autant. Le bilan sépare donc nos 8 et nos 9.</p></div>
+<div><h3>Les petites courses</h3><p>À 10 partants ou moins, seuls nos 5 premiers chevaux comptent comme pronostic. Les suivants sont montrés à titre indicatif et ces courses n'entrent pas dans le bilan.</p></div>
+</div></div></section></main>
+<footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
+<p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
+<script>
+{
+const DEPOT='modeles-hippiques/modeles-hippiques.github.io',LOCAL=new URLSearchParams(location.search).get('essai')&&/^(localhost|127\.)/.test(location.hostname);
+const RAW=LOCAL?'/donnees/':`https://raw.githubusercontent.com/${DEPOT}/pronostics/`,PREUVE=`https://github.com/${DEPOT}/commits/pronostics/`;
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=x=>x.toFixed(2).replace('.',','),H=t=>t.slice(11,16).replace(':',' h '),pl=(n,s,p)=>n+' '+(n>1?p:s);
+const auj=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
+const DL=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+let I={jours:[]};
+const lire=async u=>{const r=await fetch(RAW+u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
+const puce=(n,c)=>{const p=(c.arrivee||[]).indexOf(n),np=(c.np||[]).includes(n);
+ return `<span class="n${np?' x':p<0?'':p<3?' t':' q'}" title="${E(c.prono.noms[n])}${np?', non-partant':''}">${E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`};
+function carte(c,j){
+ const p=c.prono,a=c.arrivee||[],tete=`<div class="ti"><b>${H(c.depart)} · ${E(c.lieu)} ${E(c.id)}</b><span class="d">${E(c.disc)}, ${E(c.dist)} m, ${E(p?p.partants:c.partants)} partants${c.quinte?', <strong>Quinté+ du jour</strong>':''}</span></div>`;
+ const arr=c.annulee?'<div>Course annulée.</div>':a.length?`<div>Arrivée : <b>${a.join(' - ')}</b></div>`:'';
+ if(!p){
+  const m=(new Date(c.depart)-Date.now())/6e4;
+  const t=c.annulee?'':m>0?`<div class="att">Pronostic attendu vers ${new Date(new Date(c.depart)-36e5).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':',' h ')}.</div>`:'<div class="rate">Pas de pronostic publié à temps.</div>';
+  return `<article class="c">${tete}${t}${arr}</article>`}
+ const petite=p.nos.length<8,tr=(l,k)=>a.slice(0,k).filter(n=>l.includes(n)).length,tous=[...p.nos,...p.suite];
+ let bil='';
+ if(a.length>=3){const s=(l)=>`${tr(l,3)} des 3 premiers${a.length===5?`, ${tr(l,5)} des 5 premiers`:''}`;
+  bil=`<div>${petite?'Nos 5':'Nos 8'} : <b>${s(p.nos)}</b>${!petite&&p.suite.length?(a.includes(p.suite[0])?`. Le 9e est arrivé ${a.indexOf(p.suite[0])+1}${a.indexOf(p.suite[0])?'e':'er'}.`:'. Le 9e n\'est pas dans les 5 premiers.'):'.'}</div>`}
+ return `<article class="c">${tete}<div class="k">${p.nos.map(n=>puce(n,c)).join('')}${petite?'':`<span class="s"><small>9e</small>${p.suite.map(n=>puce(n,c)).join('')}</span>`}</div>
+${petite&&p.suite.length?`<div class="s"><small style="margin-left:0">Petite course, les suivants :</small>${p.suite.map(n=>puce(n,c)).join('')}</div>`:''}
+<div class="d">${tous.map(n=>`${n} ${E(p.noms[n])}`).join(' · ')}</div>${(c.np||[]).length?`<div class="d">Non-partant depuis la publication : ${c.np.join(', ')}.</div>`:''}${arr}${bil}
+<div class="d">Publié à ${H(p.publie)}, ${E(p.avant)} minutes avant le départ prévu. <a href="${PREUVE}${E(j)}/${E(c.id)}.json">Vérifier sur GitHub</a></div></article>`}
+const groupe=(t,l,j)=>l.length?`<div class="gr"><h2>${t}</h2>${l.map(c=>carte(c,j)).join('')}</div>`:'';
+function rendre(J){
+ const L=J.courses.filter(c=>c.suivie||c.prono),hors=J.courses.filter(c=>!c.suivie&&!c.prono),now=Date.now();
+ const fini=c=>c.arrivee||c.annulee||new Date(c.depart)<now,a=L.filter(c=>!fini(c)),pub=L.filter(c=>c.prono).length;
+ $('etat').textContent=`${pl(pub,'pronostic publié','pronostics publiés')} sur ${pl(L.length,'course suivie','courses suivies')}. Dernière mise à jour à ${H(J.maj)}.`;
+ $('le').hidden=!L.some(c=>c.prono&&c.arrivee);
+ $('lc').innerHTML=groupe('Pronostics publiés, course à venir',a.filter(c=>c.prono),J.date)+groupe('Bientôt publiés',a.filter(c=>!c.prono),J.date)+groupe('Courses parties',L.filter(fini).reverse(),J.date)
+ +(hors.length?`<p class="d" style="margin-top:28px">Courses françaises sans pronostic de notre part ce jour : ${hors.map(c=>`${E(c.lieu)} ${E(c.id)}`).join(', ')}. Nos modèles ne couvrent pas toutes les courses.</p>`:'')}
+function bilan(){
+ const S=k=>I.jours.reduce((s,j)=>s+j[k],0),n=S('n'),pub=S('publiees'),man=S('manquees');
+ $('bilan').innerHTML=(n?`<table><thead><tr><th></th><th>Nos 8</th><th>Avec le 9e</th></tr></thead><tbody><tr><td>Chevaux trouvés parmi les 5 premiers, en moyenne</td><td><b>${F(S('q8')/n)}</b></td><td>${F(S('q9')/n)}</td></tr><tr><td>Courses où les 3 premiers sont tous dans la liste</td><td><b>${S('t8')} sur ${n}</b></td><td>${S('t9')} sur ${n}</td></tr></tbody></table><p class="d">Sur ${pl(n,'course','courses')} de 11 partants et plus.${n<100?' Sous 100 courses, le hasard pèse trop pour conclure.':''}</p>`:'<p>Le bilan commence avec la première course de 11 partants et plus dont l\'arrivée est connue.</p>')
+ +`<p class="d">${pl(pub,'pronostic publié','pronostics publiés')} avant le départ${man?`, ${pl(man,'course suivie sans pronostic à temps','courses suivies sans pronostic à temps')}`:''}.</p>`}
+async function jour(){const j=$('jour').value;
+ try{const J=await lire(`${j}/jour.json`);if($('jour').value!==j)return;
+  if(J)rendre(J);else{$('etat').textContent=j===auj()?'Le programme du jour n\'est pas encore publié. Il arrive en général dans la matinée.':'Aucune donnée pour ce jour.';$('lc').innerHTML='';$('le').hidden=true}
+ }catch(e){$('etat').textContent='Les courses n\'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page.'}}
+async function tout(){
+ try{I=await lire('index.json')||I}catch(e){}
+ const v=$('jour').value,t=auj(),L=[...new Set([t,...I.jours.map(j=>j.date)])].sort().reverse();
+ $('jour').innerHTML=L.map(j=>`<option value="${E(j)}">${E(DL(j))}${j===t?' (aujourd\'hui)':''}</option>`).join('');
+ $('jour').value=L.includes(v)?v:t;bilan();await jour()}
+$('jour').onchange=jour;tout();setInterval(()=>{if(!document.hidden)tout()},12e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tout()});
+}
+</script></body></html>
