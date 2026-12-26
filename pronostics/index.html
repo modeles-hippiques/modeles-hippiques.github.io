@@ -24,6 +24,7 @@ select{font:inherit;min-height:44px;border:1px solid var(--trait);border-radius:
 .n{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--pale);position:relative;font-variant-numeric:tabular-nums}
 .n sup{position:absolute;right:3px;top:1px;font-size:11px;line-height:1.1}
 .n.t{background:var(--g3);color:#fff}.n.q{background:var(--g5);color:var(--g5t)}.n.x{text-decoration:line-through;opacity:.55}
+.n.cp{border:2px dashed var(--doux);font-weight:500}.n.cp:not(.t,.q){background:none;color:var(--doux)}
 .s{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.s small{color:var(--doux);font-size:13px;margin:0 1px 0 5px}.s .n:not(.t,.q){background:none;border:2px dashed var(--trait)}
 .m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:4px 0;border-top:1px dotted var(--trait);font-size:14px;line-height:1.2}.m .k{flex-wrap:nowrap;gap:3px}.m .n{width:34px;height:32px;font-size:15px;border-radius:5px}.m .n sup{font-size:9px;right:2px}.m small{display:block;color:var(--doux);font-size:12.5px;margin-top:1px}.m.pr{border-top:0;font-weight:600}details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--lien);font-weight:600;font-size:15px}.att{color:var(--doux)}.rate{border-left:4px solid var(--or);padding-left:10px}
 .le{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:14px 0 0}.le span{display:flex;gap:7px;align-items:center}.le i{width:18px;height:18px;border-radius:4px}
@@ -34,7 +35,7 @@ select{font:inherit;min-height:44px;border:1px solid var(--trait);border-radius:
 .qu{background:var(--pale)}.g{display:grid;gap:22px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:20px}.g p{margin:0}
 table{border-collapse:collapse;margin-top:14px;width:100%;max-width:560px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--doux);font-weight:500}
 footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
-@media(max-width:440px){.tete{padding-block:14px}.tete p{margin:8px 0;line-height:1.4}.tete h1{font-size:26px}.tete+main>.b:first-child{padding-top:14px}.ch label{grid-template-columns:auto 1fr;align-items:center;gap:10px;flex:1}#etat{margin:8px 0;font-size:13px}#nav{grid-template-columns:repeat(3,1fr);gap:6px}#nav a{padding:5px 7px;min-height:58px;font-size:12px}#nav b{font-size:15px}.n{width:35px;height:36px;font-size:17px}.k,.s{gap:4px}.m{gap:4px 6px;font-size:12.5px}.m .k{gap:2px}.m .n{width:26px;height:31px;font-size:14px}.m .n sup{font-size:8px;right:1px;top:0}.m small{font-size:12px}}
+@media(max-width:440px){.tete{padding-block:14px}.tete p{margin:8px 0;line-height:1.4}.tete h1{font-size:26px}.tete+main>.b:first-child{padding-top:14px}.ch label{grid-template-columns:auto 1fr;align-items:center;gap:10px;flex:1}#etat{margin:8px 0;font-size:13px}#nav{grid-template-columns:repeat(3,1fr);gap:6px}#nav a{padding:5px 7px;min-height:58px;font-size:12px}#nav b{font-size:15px}.n{width:35px;height:36px;font-size:17px}.k,.s{gap:4px}.m{gap:4px 6px;font-size:12.5px}.m .k{gap:2px}.m .n{width:26px;height:31px;font-size:14px}.m .n sup{font-size:8px;right:1px;top:0}.m .n.cp{width:30px;font-size:12px;border-width:1px}.m small{font-size:12px}}
 </style></head><body>
 <header class="b tete"><div class="in"><p style="margin:0 0 14px"><a href="../">Résultats de tous les modèles</a></p>
 <h1>Nos pronostics, publiés avant la course</h1>
@@ -51,7 +52,7 @@ footer{background:var(--vert);color:#e4f1e9;font-size:14px}footer a{color:#fff}
 <div><h3>L'heure est celle de GitHub</h3><p>Chaque pronostic est un fichier déposé sur GitHub, un service indépendant de nous, qui date le dépôt. Le lien sous chaque course montre ce dépôt et toute modification éventuelle.</p></div>
 <div><h3>Rien après le départ</h3><p>Si notre ordinateur ou internet tombe en panne, la course porte la mention « pas de pronostic publié à temps ». Elle n'est jamais complétée après coup.</p></div>
 <div><h3>Tous les modèles ensemble</h3><p>Aucun modèle n'a encore prouvé qu'il est le meilleur. Nous publions donc toutes les listes en même temps, avant le départ. Après l'arrivée, celui qui a trouvé le plus de chevaux sur la course passe en tête : cela ne veut pas dire qu'il gagnera la suivante.</p></div>
-<div><h3>Les petites courses</h3><p>Chaque modèle donne 9 chevaux, du plus fort au moins fort. À 10 partants ou moins, chaque modèle donne la moitié des partants, arrondie au-dessus : 4 chevaux sur 7 ou 8, 5 sur 9 ou 10. Ces courses sont comptées à part.</p></div>
+<div><h3>Combien de chevaux</h3><p>Du plus fort au moins fort. Jusqu'à 15 partants, la moitié, arrondie au-dessus : 6 chevaux sur 11 ou 12, 7 sur 13 ou 14. À partir de 16 partants, 8 chevaux, plus un 9e entre parenthèses : il est complémentaire, pas prioritaire.</p><p style="margin-top:8px">Règle appliquée depuis le 26 décembre 2026 à 13 h 35. Avant, nous donnions 9 chevaux dès 11 partants ; ces listes restent telles quelles.</p></div>
 </div></div></section>
 <section class="b qu"><div class="in"><h2>Le bilan des pronostics publiés</h2><div id="bilan"></div></div></section></main>
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
@@ -68,13 +69,13 @@ const DL=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',
 let I={jours:[]},D=null,sel='',voir=false;
 const adresse=()=>{const m=location.hash.match(/^#(?:(\d{4}-\d\d-\d\d)\/)?(R\d+C\d+)$/i);return m?{j:m[1]||auj(),id:m[2].toUpperCase()}:null};
 const lire=async u=>{const r=await fetch(RAW+u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
-const puce=(n,c)=>{const p=(c.arrivee||[]).indexOf(n),np=(c.np||[]).includes(n);
- return `<span class="n${np?' x':p<0?'':p<3?' t':' q'}" title="${E(c.prono.noms[n])}${np?', non-partant':''}">${E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`};
+const puce=(n,c,comp)=>{const p=(c.arrivee||[]).indexOf(n),np=(c.np||[]).includes(n);
+ return `<span class="n${np?' x':p<0?'':p<3?' t':' q'}${comp?' cp':''}" title="${E(c.prono.noms[n])}${comp?', cheval complémentaire':''}${np?', non-partant':''}">${comp?`(${E(n)})`:E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`};
 const REF='Notre liste de référence';
 function lignes(c){const p=c.prono,a=c.arrivee||[],G=[];
  [[REF,[...p.nos,...p.suite]],...(p.modeles||[])].forEach(([nom,l])=>{G.push({l,nom,t:a.slice(0,3).filter(n=>l.includes(n)).length,q:a.filter(n=>l.includes(n)).length})});
  return a.length>=3?G.sort((x,y)=>y.q-x.q||y.t-x.t):G}
-const ligne=(g,c,pr)=>`<div class="m${pr?' pr':''}"><div>${E(g.nom)}${(c.arrivee||[]).length>=3?`<small>${g.t}/3${c.arrivee.length===5?` · ${g.q}/5`:''}</small>`:''}</div><div class="k">${g.l.map(n=>puce(n,c)).join('')}</div></div>`;
+const ligne=(g,c,pr)=>`<div class="m${pr?' pr':''}"><div>${E(g.nom)}${(c.arrivee||[]).length>=3?`<small>${g.t}/3${c.arrivee.length===5?` · ${g.q}/5`:''}</small>`:''}</div><div class="k">${g.l.map((n,i)=>puce(n,c,i===8)).join('')}</div></div>`;
 function carte(c,j){
  const p=c.prono,a=c.arrivee||[],tete=`<div class="ti"><b>${H(c.depart)} · ${E(c.lieu)} ${E(c.id)}</b><span class="d">${E(c.disc)}, ${E(c.dist)} m, ${E(p?p.partants:c.partants)} partants${c.quinte?', <strong>Quinté+ du jour</strong>':''}</span></div>`;
  const arr=c.annulee?'<div>Course annulée.</div>':a.length?`<div>Arrivée : <b>${a.join(' - ')}</b></div>`:'';
@@ -84,7 +85,7 @@ function carte(c,j){
   return `<article class="c">${tete}${t}${arr}</article>`}
  const G=lignes(c),fini=a.length>=3,nb=G.length,eg=G.filter(g=>g.q===G[0].q&&g.t===G[0].t).length;
  const ch=[...new Set([...p.nos,...p.suite,...(p.modeles||[]).flatMap(m=>m[1])])];
- return `<article class="c">${tete}${arr}<div class="d">${p.partants<11?`Petite course : la moitié des partants, soit ${G[0].l.length} chevaux. `:''}${p.modeles?'':'Seule notre liste de référence était publiée pour cette course.'}</div>
+ return `<article class="c">${tete}${arr}<div class="d">${G[0].l.length<9?`La moitié des partants, soit ${G[0].l.length} chevaux. `:'8 chevaux, plus un 9e complémentaire entre parenthèses. '}${p.modeles?'':'Seule notre liste de référence était publiée pour cette course.'}</div>
 <div>${fini?`<div class="d">${nb>1?(eg>1?`Meilleur résultat sur cette course, à égalité avec ${eg-1} autre${eg>2?'s':''} :`:'Meilleur résultat sur cette course :'):''}</div>${ligne(G[0],c,1)}${G.length>1?`<details><summary>Voir les ${G.length-1} autres modèles</summary>${G.slice(1).map(g=>ligne(g,c)).join('')}</details>`:''}`:G.map(g=>ligne(g,c)).join('')}</div>
 <div class="d">${ch.map(n=>`${n} ${E(p.noms[n])}`).join(' · ')}</div>${(c.np||[]).length?`<div class="d">Non-partant depuis la publication : ${c.np.join(', ')}.</div>`:''}
 <div class="d">Publié à ${H(p.publie)}, ${E(p.avant)} minutes avant le départ prévu. <a href="${PREUVE}${E(j)}/${E(c.id)}.json">Vérifier sur GitHub</a></div></article>`}
@@ -107,11 +108,15 @@ function rendre(J){
 function bilan(){
  const S=k=>I.jours.reduce((s,j)=>s+(j[k]||0),0),n=S('n'),np=S('np'),M={};
  I.jours.forEach(j=>Object.entries(j.m||{}).forEach(([k,v])=>{const x=M[k]||=[0,0,0,0];v.forEach((y,i)=>x[i]+=y)}));
+ const P={};
+ I.jours.forEach(j=>Object.entries(j.mp||{}).forEach(([k,v])=>{const x=P[k]||=[0,0,0];v.forEach((y,i)=>x[i]+=y)}));
+ const LP=Object.entries(P).sort((a,b)=>(b[1][1]-b[1][2])/b[1][0]-(a[1][1]-a[1][2])/a[1][0]);
  const L=Object.entries(M).sort((a,b)=>(b[1][1]-b[1][3])/b[1][0]-(a[1][1]-a[1][3])/a[1][0]);
- const tm=L.length?`<h3 style="margin-top:28px">Modèle par modèle</h3><p class="d" style="margin-top:0">Chevaux trouvés parmi les 5 premiers avec 9 chevaux, et ce que notre liste de référence a trouvé sur les mêmes courses.</p><table><thead><tr><th>Modèle</th><th>Courses</th><th>Trouvés</th><th>Référence</th></tr></thead><tbody>${L.map(([k,v])=>`<tr><td>${E(k)}</td><td>${v[0]}</td><td><b>${F(v[1]/v[0])}</b></td><td>${F(v[3]/v[0])}</td></tr>`).join('')}</tbody></table>`:'';
+ const tm=L.length?`<h3 style="margin-top:28px">Modèle par modèle, courses à 9 chevaux</h3><p class="d" style="margin-top:0">Chevaux trouvés parmi les 5 premiers avec 9 chevaux, et ce que notre liste de référence a trouvé sur les mêmes courses.</p><table><thead><tr><th>Modèle</th><th>Courses</th><th>Trouvés</th><th>Référence</th></tr></thead><tbody>${L.map(([k,v])=>`<tr><td>${E(k)}</td><td>${v[0]}</td><td><b>${F(v[1]/v[0])}</b></td><td>${F(v[3]/v[0])}</td></tr>`).join('')}</tbody></table>`:'';
+ const tp=LP.length?`<table><thead><tr><th>Modèle</th><th>Courses</th><th>Trouvés sur 3</th><th>Référence</th></tr></thead><tbody>${LP.map(([k,v])=>`<tr><td>${E(k)}</td><td>${v[0]}</td><td><b>${F(v[1]/v[0])}</b></td><td>${F(v[2]/v[0])}</td></tr>`).join('')}</tbody></table>`:'';
  const pub=S('publiees'),man=S('manquees');
- $('bilan').innerHTML=(n?`<table><thead><tr><th></th><th>Référence, 9 chevaux</th><th>Ses 8 premiers</th></tr></thead><tbody><tr><td>Chevaux trouvés parmi les 5 premiers, en moyenne</td><td><b>${F(S('q9')/n)}</b></td><td>${F(S('q8')/n)}</td></tr><tr><td>Courses où les 3 premiers sont tous dans la liste</td><td><b>${S('t9')} sur ${n}</b></td><td>${S('t8')} sur ${n}</td></tr></tbody></table><p class="d">Sur ${pl(n,'course','courses')} de 11 partants et plus.${n<100?' Sous 100 courses, le hasard pèse trop pour conclure.':''}</p>`:'<p>Le bilan commence avec la première course de 11 partants et plus dont l\'arrivée est connue.</p>')
- +tm+(np?`<p>Petites courses : ${F(S('p3')/np)} des 3 premiers trouvés en moyenne avec la moitié des partants, sur ${pl(np,'course','courses')}.</p>`:'')+`<p class="d">${pl(pub,'pronostic publié','pronostics publiés')} avant le départ${man?`, ${pl(man,'course suivie sans pronostic à temps','courses suivies sans pronostic à temps')}`:''}.</p>`}
+ $('bilan').innerHTML=(n?`<table><thead><tr><th></th><th>Référence, 9 chevaux</th><th>Ses 8 premiers</th></tr></thead><tbody><tr><td>Chevaux trouvés parmi les 5 premiers, en moyenne</td><td><b>${F(S('q9')/n)}</b></td><td>${F(S('q8')/n)}</td></tr><tr><td>Courses où les 3 premiers sont tous dans la liste</td><td><b>${S('t9')} sur ${n}</b></td><td>${S('t8')} sur ${n}</td></tr></tbody></table><p class="d">Sur ${pl(n,'course publiée','courses publiées')} avec 9 chevaux.${n<100?' Sous 100 courses, le hasard pèse trop pour conclure.':''}</p>`:'<p>Pas encore d\'arrivée connue pour une course publiée avec 9 chevaux.</p>')
+ +tm+(np?`<h3 style="margin-top:28px">Courses à la moitié des partants</h3><p>Notre liste de référence : ${F(S('p3')/np)} des 3 premiers trouvés en moyenne, sur ${pl(np,'course','courses')}.</p>`:'')+tp+`<p class="d">${pl(pub,'pronostic publié','pronostics publiés')} avant le départ${man?`, ${pl(man,'course suivie sans pronostic à temps','courses suivies sans pronostic à temps')}`:''}.</p>`}
 async function jour(){const j=$('jour').value;
  try{const J=await lire(`${j}/jour.json`);if($('jour').value!==j)return;
   if(J)rendre(J);else{$('etat').textContent=j===auj()?'Le programme du jour n\'est pas encore publié. Il arrive en général dans la matinée.':'Aucune donnée pour ce jour.';$('lc').innerHTML=$('nav').innerHTML='';$('le').hidden=true}
