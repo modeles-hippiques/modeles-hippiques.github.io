@@ -45,7 +45,10 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 #gen .g2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#gen input{font:inherit;min-height:44px;width:100%;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px}
 #gen .gk{display:flex;flex-wrap:wrap;gap:7px}#gen .gk button{font:inherit;font-size:18px;font-weight:700;min-width:46px;height:46px;border-radius:6px;border:1px solid var(--trait);background:none;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}#gen .gk button.cp{border:2px dashed var(--doux)}#gen .gk button[aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:#fff}
 #gen .gr0{background:var(--pale);border-radius:8px;padding:12px 14px;display:grid;gap:6px}#gen ol{list-style:none;margin:0;padding:0}#gen li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--trait);font-variant-numeric:tabular-nums}#gen li span{color:var(--doux);font-size:14px}#gen li b{font-size:17px;overflow-wrap:anywhere}#gen li.ok{background:var(--g5);color:var(--g5t)}#gen li.ok span{color:inherit}#gen .ga{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:640px){#gen{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}/*fin-gen*/
+@media(max-width:640px){#gen{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
+#gen-w{width:min(460px,calc(100% - 24px));max-height:92dvh;border:0;border-radius:10px;padding:18px;background:var(--bg);color:var(--ink)}#gen-w[open]{display:grid;gap:14px}#gen-w::backdrop{background:#000a}#gen-w p{margin:0}#gen-w h2{font-size:22px}#gen-w label{flex:none}
+#gen-w input{font:inherit;font-size:18px;min-height:48px;width:100%;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px}#gen-w .gk,#gen-w .ga{display:flex;flex-wrap:wrap;gap:8px}
+#gen-w .gk button{font:inherit;font-size:18px;font-weight:700;width:48px;height:48px;border-radius:6px;border:1px solid var(--trait);background:none;color:var(--ink);cursor:pointer}#gen-w .gk button[aria-pressed=true]{background:var(--vert);border-color:var(--vert);color:#fff}#gen-w .gk button:disabled{text-decoration:line-through;opacity:.45;cursor:default}/*fin-gen*/
 </style></head><body><nav class="ret" aria-label="Retour"><a href="https://www.facebook.com/profile.php?id=61598299041376">← Retour à Facebook</a><a href="../">Accueil du site</a></nav>
 <header class="b tete"><div class="in"><p style="margin:0 0 14px"><a href="../">Résultats de tous les modèles</a></p>
 <h1>Nos pronostics, publiés avant la course</h1>
@@ -70,11 +73,14 @@ html{scroll-padding-top:60px}.ret{position:sticky;top:0;z-index:20;display:flex;
 <p class="d">Choisissez une course et un pari, puis un modèle, ou « Aucun » pour mettre vos propres chevaux. La page range les combinaisons de la plus forte à la moins forte, d'après l'ordre des chevaux.</p>
 <div class="g2"><label>Course<select id="gen-c"></select></label><label>Modèle<select id="gen-m"></select></label><label>Pari<select id="gen-p"></select></label><label>Mise par combinaison, en € (facultatif)<input id="gen-e" inputmode="decimal" autocomplete="off" placeholder="ex. 2"></label></div>
 <fieldset id="gen-fk"><legend>Vos chevaux : touchez pour ajouter ou retirer</legend><div class="gk" id="gen-k"></div></fieldset>
-<label id="gen-fn">Vos chevaux, du plus fort au moins fort selon vous<input id="gen-n" inputmode="text" autocomplete="off" placeholder="ex. 7 3 12 5 9"></label>
+<div id="gen-fn"><p class="d">Vos chevaux, du plus fort au moins fort selon vous</p><p id="gen-v" style="font-size:20px;font-weight:700;margin:2px 0 8px"></p><button type="button" class="bg" id="gen-o2">Changer mes chevaux</button></div>
 <fieldset id="gen-fb"><legend>Chevaux de base, présents dans toutes les combinaisons (facultatif)</legend><div class="gk" id="gen-b"></div></fieldset>
 <div class="gr0" id="gen-r" aria-live="polite"></div><ol id="gen-l"></ol><div class="ga"><button type="button" class="bg" id="gen-s">Voir toutes les combinaisons</button><button type="button" class="bg" id="gen-y">Copier la liste</button></div>
 <p class="d" id="gen-h">Ces chances sont des moyennes : elles viennent de la place occupée par les chevaux dans les listes de tous nos modèles réunis, sur 1 523 courses passées, et non des qualités propres à la course. Contrôle sur les 383 courses suivantes : au trot, les combinaisons du haut sont bien sorties plus souvent que les autres. Au plat et en obstacle, ce n'est pas encore confirmé. Pour le Quarté+, le Multi et le Quinté+, ne retenez qu'un ordre de grandeur.</p>
-<p class="d">Plus probable ne veut pas dire rentable. Pas un conseil de jeu, aucun gain n'est promis. Interdit aux mineurs. Joueurs Info Service : 09 74 75 13 13 (appel non surtaxé).</p></div></dialog><!--fin-gen-->
+<p class="d">Plus probable ne veut pas dire rentable. Pas un conseil de jeu, aucun gain n'est promis. Interdit aux mineurs. Joueurs Info Service : 09 74 75 13 13 (appel non surtaxé).</p></div></dialog>
+<dialog id="gen-w" aria-labelledby="gen-wt"><h2 id="gen-wt">Mettez vos chevaux</h2><p class="d">Touchez les numéros, du plus fort au moins fort selon vous, ou écrivez-les.</p><div class="gk" id="gen-wk"></div>
+<label>Vos numéros, dans l'ordre<input id="gen-n" inputmode="text" autocomplete="off" placeholder="ex. 7 3 12 5 9"></label><p class="d" id="gen-wi" aria-live="polite"></p>
+<div class="ga"><button type="button" class="bg p" id="gen-wv">Voir les combinaisons</button><button type="button" class="bg" id="gen-we">Tout effacer</button></div></dialog><!--fin-gen-->
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis. Programme et arrivées : PMU. Heures de Paris.</p>
 <p>Les jeux d'argent sont interdits aux mineurs. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
 <script>
@@ -171,17 +177,24 @@ function course(id,mod){c=D.courses.find(x=>x.id===id&&x.prono);if(!c)return;
  const i=mods().findIndex(m=>m[0]===mod);if(i>=0)g('m').value=i;else if(mod==='x')g('m').value='x';
  const N=c.prono.partants-np().length,v=g('p').value,K=c.quinte?['5','4','3','2','d']:N>=10?['t','2','d','m']:['t','2'];
  g('p').innerHTML=K.map(k=>`<option value="${k}">${PARIS[k][0]}</option>`).join('');if(K.includes(v))g('p').value=v;modele()}
-function modele(){bases=[];tout=false;g('n').value='';if(libre()){joues=[];maj();return}const l=liste();joues=l?mods()[+g('m').value][1].slice(0,8).filter(n=>!np().includes(n)):[];maj()}
+// fenêtre « Aucun » : le visiteur met ses propres numéros
+const numMax=()=>Math.max(c.partants||0,...Object.keys(c.prono.noms).map(Number));
+function clavier(){const l=saisis(),q=PARIS[g('p').value][1],m=q-joues.length;
+ g('wk').innerHTML=[...Array(numMax()).keys()].map(i=>i+1).map(n=>`<button type="button" data-n="${n}" aria-pressed="${l.includes(n)}"${np().includes(n)?' disabled title="Non-partant"':` title="${E(nom(n))}"`}>${n}</button>`).join('');
+ g('v').textContent=joues.join(' - ')||'Aucun cheval pour le moment';
+ g('wi').textContent=m>0?`Encore ${pl(m,'cheval','chevaux')} au moins pour ce pari : ${PARIS[g('p').value][0]}.`:`${pl(joues.length,'cheval choisi','chevaux choisis')}. Vous pouvez en ajouter.`}
+function fenetre(){clavier();if($('gen').open&&!g('w').open)g('w').showModal()}
+function modele(){bases=[];tout=false;g('n').value='';if(libre()){joues=[];maj();fenetre();return}const l=liste();joues=l?mods()[+g('m').value][1].slice(0,8).filter(n=>!np().includes(n)):[];maj()}
 function maj(){
  if(libre())joues=saisis().filter(n=>!np().includes(n));
- const l=liste();g('fk').hidden=!l||libre();g('fn').hidden=!libre();g('fb').hidden=g('l').hidden=!l;g('h').hidden=libre();g('s').hidden=g('y').hidden=true;txt='';
+ const l=liste();g('fk').hidden=!l||libre();g('fn').hidden=!libre();if(libre())clavier();g('fb').hidden=g('l').hidden=!l;g('h').hidden=libre();g('s').hidden=g('y').hidden=true;txt='';
  if(!l){g('r').innerHTML='Choisissez un modèle : ses chevaux se placent tout seuls, puis vous les changez comme vous voulez. Ou choisissez « Aucun » et mettez vos propres chevaux.';return}
  const O=ordre(),comp=libre()?null:mods()[+g('m').value][1][8];bases=bases.filter(n=>joues.includes(n));
  g('k').innerHTML=O.map(n=>btn(n,joues.includes(n),n===comp)).join('');g('b').innerHTML=O.filter(n=>joues.includes(n)).map(n=>btn(n,bases.includes(n))).join('');g('fb').hidden=!joues.length;
  const [,q,top]=PARIS[g('p').value],r=calcul({disc:c.disc,L:O,k:Math.max(l.length,1),n:c.prono.partants-np().length,joues,bases,q,top});
- const max=Math.max(c.partants||0,...Object.keys(c.prono.noms).map(Number)),hors=libre()?saisis().filter(n=>n>max):[],ret=libre()?saisis().filter(n=>np().includes(n)):[],
+ const max=numMax(),hors=libre()?saisis().filter(n=>n>max):[],ret=libre()?saisis().filter(n=>np().includes(n)):[],
  avis=(ret.length?`<div class="rate">Non-partant, retiré : ${ret.join(', ')}.</div>`:'')+(hors.length?`<div class="rate">Vérifiez : le n° ${hors.join(', ')} semble ne pas exister dans cette course.</div>`:'');
- if(!r){g('l').innerHTML='';if(libre()&&joues.length<q){g('r').innerHTML=`<div>${joues.length?`Encore ${pl(q-joues.length,'cheval','chevaux')} à mettre pour ce pari.`:`Écrivez les numéros de vos chevaux, séparés par un espace. Il en faut au moins ${q} pour ce pari.`}</div>`+avis;return}g('r').textContent=bases.length>q?`Trop de chevaux de base : ce pari se joue à ${q} chevaux.`:`Il faut au moins ${q} chevaux pour ce pari ; vous en avez ${joues.length}.`;return}
+ if(!r){g('l').innerHTML='';if(libre()&&joues.length<q){g('r').innerHTML=`<div>${joues.length?`Encore ${pl(q-joues.length,'cheval','chevaux')} à mettre pour ce pari.`:`Mettez vos chevaux avec le bouton « Changer mes chevaux ». Il en faut au moins ${q} pour ce pari.`}</div>`+avis;return}g('r').textContent=bases.length>q?`Trop de chevaux de base : ce pari se joue à ${q} chevaux.`:`Il faut au moins ${q} chevaux pour ce pari ; vous en avez ${joues.length}.`;return}
  const N=r.l.length,a=c.arrivee||[],fini=a.length>=top,A=a.slice(0,top),ok=x=>fini&&x.n.every(n=>A.includes(n)),w=r.l.map((x,i)=>ok(x)?i+1:0).filter(Boolean),m=parseFloat(g('e').value.replace(',','.'));
  g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div>${libre()?'<div>Rangées d\'après votre ordre. Pas de pourcentage ici : nos chances sont mesurées sur les listes de nos modèles, pas sur vos choix.</div>':`<div>Chance que ${N>1?'l\'une d\'elles':'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`}${avis}`
  +(fini?`<div>${w.length?(w.length>1?`Combinaisons gagnantes : n° ${w.join(', ')} de la liste.`:`Combinaison gagnante : n° ${w[0]} de la liste.`):'Aucune de ces combinaisons n\'est sortie.'} Arrivée : ${A.join(' - ')}</div>`:'')
@@ -194,6 +207,11 @@ function ouvrir(id){const L=(D?D.courses:[]).filter(x=>x.prono&&!x.annulee).sort
  g('c').innerHTML=(V.length?`<optgroup label="À venir">${V.map(op).join('')}</optgroup>`:'')+(P.length?`<optgroup label="Déjà parties">${P.map(op).join('')}</optgroup>`:'');
  if(!L.length)return;const x=L.find(y=>y.id===id)||V.find(y=>y.quinte)||V[0]||P[0];g('c').value=x.id;course(x.id,mod);if(!$('gen').open)$('gen').showModal();$('gen').scrollTop=0}
 g('c').onchange=()=>course(g('c').value,actuel());g('m').onchange=modele;g('p').onchange=()=>{tout=false;maj()};g('e').oninput=maj;g('n').oninput=()=>{tout=false;maj()};
+g('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,l=saisis();g('n').value=(l.includes(n)?l.filter(x=>x!==n):[...l,n]).map(x=>x+' ').join('');g('n').setSelectionRange(99,99);tout=false;maj();g('wk').querySelector(`[data-n="${n}"]`)?.focus()};
+g('we').onclick=()=>{g('n').value='';tout=false;maj()};g('wv').onclick=()=>g('w').close();g('o2').onclick=()=>fenetre();
+g('n').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();g('w').close()}};
+g('w').addEventListener('click',e=>{if(e.target===g('w')){const r=g('w').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)g('w').close()}});
+g('w').addEventListener('close',()=>{if($('gen').open)g('fn').scrollIntoView({block:'start'});$('gen').scrollTop-=80});
 const bascule=(id,f)=>g(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;f(n);maj();g(id).querySelector(`[data-n="${n}"]`)?.focus()});
 bascule('k',n=>{joues=joues.includes(n)?joues.filter(x=>x!==n):[...joues,n]});bascule('b',n=>{bases=bases.includes(n)?bases.filter(x=>x!==n):[...bases,n]});
 g('s').onclick=()=>{tout=true;maj()};g('x').onclick=()=>$('gen').close();$('gen').addEventListener('click',e=>{if(e.target===$('gen'))$('gen').close()});
