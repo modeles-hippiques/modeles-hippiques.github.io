@@ -1,0 +1,53 @@
+name: Images du Quinté
+# Chaque envoi du PC sur « pronostics » lance ce contrôle, qui s'arrête aussitôt s'il n'y a rien à faire.
+# Un message contenant [essai-images] refait les images d'une course passée, sans rien publier.
+on:
+  push:
+    branches: [pronostics]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: images-quinte
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: site}
+      - uses: actions/checkout@v4
+        with: {ref: pronostics, path: donnees, persist-credentials: false}
+      - id: pret
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          case "$MSG" in *"[essai-images]"*) essai=2026-12-27; echo essai=1 >> "$GITHUB_OUTPUT";; esac
+          r=$(python3 site/outils/images-quinte/pret.py donnees site ${essai:-}); echo "à faire : ${r:-rien}"
+          if [ -n "$r" ]; then set -- $r; echo "jour=$1" >> "$GITHUB_OUTPUT"; echo "course=$2" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.pret.outputs.course
+        env:
+          NODE_PATH: ${{ github.workspace }}/outils/node_modules
+          JOUR: ${{ steps.pret.outputs.jour }}
+          COURSE: ${{ steps.pret.outputs.course }}
+        run: |
+          mkdir -p outils && npm --prefix outils install --silent playwright-core@1.56.1
+          node site/outils/images-quinte/images_quinte.cjs "donnees/$JOUR/$COURSE.json" images
+          node site/outils/images-quinte/quinte_partage.cjs "donnees/$JOUR/$COURSE.json" images site
+          ls -l "site/quinte/$JOUR"
+      - if: steps.pret.outputs.essai
+        uses: actions/upload-artifact@v4
+        with: {name: essai, path: site/quinte/*/, retention-days: 1}
+      - if: steps.pret.outputs.course && !steps.pret.outputs.essai
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: site
+        run: |
+          git config user.name "Modèles hippiques"; git config user.email "modeles-hippiques@users.noreply.github.com"
+          git add -A quinte
+          git diff --cached --quiet && exit 0
+          git commit -qm "Images du Quinté+ du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; [ $i = 5 ] && exit 1; sleep 3; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
