@@ -93,6 +93,18 @@ $('vo').innerHTML=[['tous nos modèles',59],['un seul modèle',28],['aucun modè
 let jours=[],D=null,sel='',choisi=false,vu='';const cache={};
 const adresse=()=>{const m=location.hash.match(/^#(?:(\d{4}-\d\d-\d\d)\/)?(R\d+C\d+)$/i);return m?{j:m[1]||auj(),id:m[2].toUpperCase()}:null};
 const lire=async u=>{const r=await fetch(RAW+u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
+// v289 : l'arrivée provisoire est montrée comme telle ; « arrivee » dans les données reste la définitive.
+const vue=J=>{(J?.courses||[]).forEach(c=>{if(!c.arrivee?.length&&c.provisoire?.length){c.arrivee=c.provisoire;c.prov=true}});return J};
+const enCours=c=>{const a=Date.now()-new Date(c.depart);return !c.annulee&&(c.prono||c.suivie)&&a>9e4&&(!c.arrivee?.length||c.prov?a<36e5:c.arrivee.length<5&&a<15e5)};
+const attend=()=>!!D&&D.date===auj()&&D.courses.some(c=>enCours(c)&&(!sel||c.id===sel));
+// raw.githubusercontent.com garde ses fichiers 5 minutes : pendant qu'une course attend son arrivée, on lit la dernière version par son numéro (60 lectures par heure).
+let repos=0;
+async function lireJour(j){
+ if(!LOCAL&&D?.date===j&&attend()&&Date.now()>repos)try{
+  const r=await fetch(`https://api.github.com/repos/${DEPOT}/git/ref/heads/pronostics`,{cache:'no-store'}),n=+(r.headers.get('x-ratelimit-remaining')??9);
+  if(!r.ok||n<2)repos=Math.max(Date.now()+6e4,1e3*(+r.headers.get('x-ratelimit-reset')||0));
+  if(r.ok){const v=await fetch(RAW.replace('/pronostics/',`/${(await r.json()).object.sha}/`)+j+'/jour.json');if(v.ok)return vue(await v.json())}}catch(e){}
+ const J=vue(await lire(`${j}/jour.json`));return D&&J&&D.date===J.date&&J.maj<D.maj?D:J}
 const place=(n,c)=>(c.arrivee||[]).indexOf(n)+1,cl=(n,c)=>{const p=place(n,c);return p?(p<4?' t':' q'):''};
 const rang=p=>p===1?'1er':p+'e',puce=(x,c,pe)=>`<span class="n${pe?' cp':''}${cl(x.n,c)}" title="${E(x.nom)}">${E(x.n)}</span>`;
 // Règle du Dr (26/12/2026) : non retenu = aucun de nos modèles ne l'a dans sa liste ; un seul suffit pour retenir. Le public ne compte pas.
@@ -144,7 +156,7 @@ function bref(A,c){
  return `<div class="bref">${out.map(t=>`<p>${t}</p>`).join('')}<p><b>Retenus par au moins la moitié de nos modèles</b><br><span class="k">${R.map(x=>puce(x,c)).join('')}</span></p>${R1.length?`<p><b>Retenus par quelques modèles seulement</b><br><span class="k">${R1.map(x=>puce(x,c,1)).join('')}</span></p>`:''}${s.length?`<p><b>Surprise possible :</b> ${nom(s)}.</p>`:''}${q.length?`<p><b>Prudence :</b> ${nom(q)}, très joué${q.length>1?'s':''} par le public.</p>`:''}${np.length?`<p><b>Non-partant depuis la publication :</b> ${np.map(E).join(', ')}.</p>`:''}</div>`}
 async function course(c,j){
  const t=`<h2>${E(c.lieu)}, ${H(c.depart)}</h2><p class="d" style="margin-top:4px">${E(c.id)} · ${E(c.disc)} · ${E(c.dist)} m · ${E(c.prono?c.prono.partants:c.partants)} partants${c.quinte?' · <strong>Quinté+ du jour</strong>':''}</p>`;
- const a=c.arrivee||[],arr=c.annulee?'<p>Course annulée.</p>':a.length?`<p>Arrivée : <b>${a.map(E).join(' - ')}</b></p>`:'';
+ const a=c.arrivee||[],arr=c.annulee?'<p>Course annulée.</p>':a.length?`<p>${c.prov?'Arrivée provisoire':'Arrivée'} : <b>${a.map(E).join(' - ')}</b></p>${c.prov?'<p class="d">Pas encore confirmée : l\'ordre peut changer (enquête, disqualification). Cette page se met à jour toute seule.</p>':''}`:enCours(c)?'<p class="d">Course partie. L\'arrivée s\'affichera ici toute seule, d\'abord provisoire.</p>':'';
  if(!c.prono?.conseil){const av=new Date(c.depart)>Date.now();
   $('course').innerHTML=t+arr+`<p>${c.annulee?'':!c.prono&&av?`Nos conseils sont attendus vers ${H1(c.depart)}, une heure avant le départ.`:c.prono?`Pas de conseil détaillé pour cette course. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de nos modèles</a>`:'Rien n\'a été publié à temps pour cette course. Nous ne complétons jamais après coup.'}</p>`;return}
  const u=`${j}/conseil/${c.id}.json`,k=j+c.id;let A=cache[u];
@@ -155,7 +167,7 @@ async function course(c,j){
  $('course').innerHTML=t+arr+bref(A,c)+base(A,c)+signesCourse(A,c)+`<h3>Retenus par au moins la moitié de nos modèles</h3><p class="d" style="margin-top:4px">${A.tous?'':`Le grand chiffre : la chance de finir dans les ${A.top} premiers. `}Touchez un cheval pour voir pourquoi.</p>${G(0)}${G(1)?`<h3 class="gt">Retenus par quelques modèles seulement</h3><p class="d" style="margin-top:4px">Touchez un cheval pour voir quels modèles le retiennent, et pourquoi les autres non.</p>${G(1)}`:''}${G(2)?`<h3 class="gt">Non retenus : aucun modèle ne les a dans sa liste</h3>${G(2)}`:''}
 <p class="d">Publié à ${H(c.prono.publie)}, ${E(c.prono.avant)} minutes avant le départ prévu, jamais modifié ensuite.${A.ajout?` Les signes de préparation ont été ajoutés à ${H(A.ajout)}, avant le départ ; les chances et les listes n'ont pas changé.`:''} <a href="${PREUVE}${E(u)}">Vérifier sur GitHub</a>. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de tous nos modèles</a></p>`}
 function bouton(c,j){const parti=new Date(c.depart)<Date.now(),ok=c.prono?.conseil;
- const e=c.annulee?'annulée':ok?(c.arrivee?.length?'arrivée connue':parti?'partie':'conseils prêts'):c.prono?'liste seule':parti?'non publiée':`vers ${H1(c.depart)}`;
+ const e=c.annulee?'annulée':ok?(c.arrivee?.length?(c.prov?'arrivée provisoire':'arrivée connue'):parti?'partie':'conseils prêts'):c.prono?'liste seule':parti?'non publiée':`vers ${H1(c.depart)}`;
  return `<a href="#${E(j)}/${E(c.id)}" class="${ok?'pu':''}${c.quinte?' qi':''}"${sel===c.id?' aria-current="true"':''}><b>${H(c.depart)}</b><span>${c.quinte?'<strong>Quinté+</strong> ':E(c.lieu)+' '}${E(c.id)}</span><em>${e}</em></a>`}
 async function rendre(J){D=J;
  const L=J.courses.filter(c=>c.suivie||c.prono).sort((x,y)=>new Date(x.depart)-new Date(y.depart)),P=L.filter(c=>c.prono?.conseil),now=Date.now();
@@ -165,7 +177,7 @@ async function rendre(J){D=J;
  if(!c){$('course').innerHTML='';return}
  try{await course(c,J.date)}catch(e){if(sel===c.id)$('course').innerHTML='<p>Les conseils de cette course n\'ont pas pu être chargés. Rechargez la page dans une minute.</p>'}}
 async function jour(){const j=$('jour').value;
- try{const J=await lire(`${j}/jour.json`);if($('jour').value!==j)return;
+ try{const J=await lireJour(j);if($('jour').value!==j)return;
   if(J)await rendre(J);else{$('etat').textContent=j===auj()?'Le programme du jour n\'est pas encore publié. Il arrive en général dans la matinée.':'Aucune donnée pour ce jour.';$('nav').innerHTML=$('course').innerHTML=''}
  }catch(e){$('etat').textContent='Les courses n\'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page.'}}
 let prem=true;
@@ -178,7 +190,8 @@ async function tout(){
 $('jour').onchange=()=>{sel='';choisi=false;history.replaceState(null,'',location.pathname+location.search);jour()};
 addEventListener('hashchange',async()=>{const h=adresse();if(!h)return;sel=h.id;choisi=true;
  if(h.j!==$('jour').value&&[...$('jour').options].some(o=>o.value===h.j)){$('jour').value=h.j;await jour()}else if(D)await rendre(D);$('course').scrollIntoView()});
-tout();setInterval(()=>{if(!document.hidden)tout()},12e4);
+let rapide=false;setInterval(async()=>{if(document.hidden||rapide||!attend())return;rapide=true;try{const j=$('jour').value,m=D.maj,J=await lireJour(j);if(J&&$('jour').value===j&&J.maj!==m)await rendre(J)}catch(e){}rapide=false},45e3);
+tout().then(()=>{if(attend())jour()});setInterval(()=>{if(!document.hidden)tout()},12e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tout()});
 }
 </script></body></html>

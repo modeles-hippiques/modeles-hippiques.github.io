@@ -99,6 +99,18 @@ const DL=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',
 let I={jours:[]},D=null,sel='',voir=false;
 const adresse=()=>{const m=location.hash.match(/^#(?:(\d{4}-\d\d-\d\d)\/)?(R\d+C\d+)$/i);return m?{j:m[1]||auj(),id:m[2].toUpperCase()}:null};
 const lire=async u=>{const r=await fetch(RAW+u,{cache:'no-cache'});if(r.status===404)return null;if(!r.ok)throw Error(r.status);return r.json()};
+// v289 : l'arrivée provisoire est montrée comme telle ; « arrivee » dans les données reste la définitive.
+const vue=J=>{(J?.courses||[]).forEach(c=>{if(!c.arrivee?.length&&c.provisoire?.length){c.arrivee=c.provisoire;c.prov=true}});return J};
+const enCours=c=>{const a=Date.now()-new Date(c.depart);return !c.annulee&&(c.prono||c.suivie)&&a>9e4&&(!c.arrivee?.length||c.prov?a<36e5:c.arrivee.length<5&&a<15e5)};
+const attend=()=>!!D&&D.date===auj()&&D.courses.some(c=>enCours(c)&&(!sel||c.id===sel));
+// raw.githubusercontent.com garde ses fichiers 5 minutes : pendant qu'une course attend son arrivée, on lit la dernière version par son numéro (60 lectures par heure).
+let repos=0;
+async function lireJour(j){
+ if(!LOCAL&&D?.date===j&&attend()&&Date.now()>repos)try{
+  const r=await fetch(`https://api.github.com/repos/${DEPOT}/git/ref/heads/pronostics`,{cache:'no-store'}),n=+(r.headers.get('x-ratelimit-remaining')??9);
+  if(!r.ok||n<2)repos=Math.max(Date.now()+6e4,1e3*(+r.headers.get('x-ratelimit-reset')||0));
+  if(r.ok){const v=await fetch(RAW.replace('/pronostics/',`/${(await r.json()).object.sha}/`)+j+'/jour.json');if(v.ok)return vue(await v.json())}}catch(e){}
+ const J=vue(await lire(`${j}/jour.json`));return D&&J&&D.date===J.date&&J.maj<D.maj?D:J}
 const puce=(n,c,comp)=>{const p=(c.arrivee||[]).indexOf(n),np=(c.np||[]).includes(n);
  return `<span class="n${np?' x':p<0?'':p<3?' t':' q'}${comp?' cp':''}" title="${E(c.prono.noms[n])}${comp?', cheval complémentaire':''}${np?', non-partant':''}">${comp?`(${E(n)})`:E(n)}${p<0?'':`<sup>${p+1}</sup>`}</span>`};
 // Critère du Dr (26/12/2026) : d'abord le plus de chevaux de l'arrivée trouvés, puis le MOINS de chevaux à prendre dans l'ordre de la liste pour les avoir,
@@ -114,7 +126,7 @@ function lignes(c){const p=c.prono,a=c.arrivee||[],G=[];
 const ligne=(g,c,pr)=>`<div class="m${pr?' pr':''}"><div>${E(g.nom)}${(c.arrivee||[]).length>=3?`<small>${g.t}/3${c.arrivee.length===5?` · ${g.q}/5`:''}</small>`:''}</div><div class="k">${g.l.map((n,i)=>puce(n,c,i===8)).join('')}</div></div>`;
 function carte(c,j){
  const p=c.prono,a=c.arrivee||[],tete=`<div class="ti"><b>${H(c.depart)} · ${E(c.lieu)} ${E(c.id)}</b><span class="d">${E(c.disc)}, ${E(c.dist)} m, ${E(p?p.partants:c.partants)} partants${c.quinte?', <strong>Quinté+ du jour</strong>':''}</span></div>`;
- const arr=c.annulee?'<div>Course annulée.</div>':a.length?`<div>Arrivée : <b>${a.join(' - ')}</b></div>`:'';
+ const arr=c.annulee?'<div>Course annulée.</div>':a.length?`<div>${c.prov?'Arrivée provisoire':'Arrivée'} : <b>${a.join(' - ')}</b></div>${c.prov?'<div class="rate">Pas encore confirmée : l\'ordre peut changer (enquête, disqualification). Cette page se met à jour toute seule.</div>':''}`:enCours(c)?'<div class="att">Course partie. L\'arrivée s\'affichera ici toute seule, d\'abord provisoire.</div>':'';
  if(!p){
   const m=(new Date(c.depart)-Date.now())/6e4;
   const t=c.annulee?'':m>0?`<div class="att">Pronostic attendu vers ${H1(c.depart)}.</div>`:'<div class="rate">Pas de pronostic publié à temps.</div>';
@@ -128,7 +140,7 @@ function carte(c,j){
 ${p.conseil?`<div><a href="../conseil/#${E(j)}/${E(c.id)}">Comprendre chaque cheval, en mots simples</a></div>`:''}
 <div class="d">Publié à ${H(p.publie)}, ${E(p.avant)} minutes avant le départ prévu. <a href="${PREUVE}${E(j)}/${E(c.id)}.json">Vérifier sur GitHub</a></div></article>`}
 function bouton(c,j){
- const parti=new Date(c.depart)<Date.now(),e=c.annulee?'annulée':c.arrivee?.length?'arrivée connue':c.prono?(parti?'partie':'publiée'):parti?'non publiée':`vers ${H1(c.depart)}`;
+ const parti=new Date(c.depart)<Date.now(),e=c.annulee?'annulée':c.arrivee?.length?(c.prov?'arrivée provisoire':'arrivée connue'):c.prono?(parti?'partie':'publiée'):parti?'non publiée':`vers ${H1(c.depart)}`;
  return `<a href="#${E(j)}/${E(c.id)}" class="${c.prono?'pu':''}${c.quinte?' qi':''}"${sel===c.id?' aria-current="true"':''}><b>${H(c.depart)}</b><span>${c.quinte?'<strong>Quinté+</strong> ':E(c.lieu)+' '}${E(c.id)}</span><em>${e}</em></a>`}
 const groupe=(t,l,j)=>l.length?`<div class="gr"><h2>${t}</h2>${l.map(c=>carte(c,j)).join('')}</div>`:'';
 function rendre(J){
@@ -225,7 +237,7 @@ function maj(){
  if(r.trop){g('l').innerHTML='';g('r').textContent=`${r.trop.toLocaleString('fr-FR')} combinaisons : c'est trop pour les afficher. Retirez des chevaux ou ajoutez une base.`;return}
  const N=r.l.length,a=c.arrivee||[],fini=a.length>=top,A=a.slice(0,top),ok=x=>fini&&(q>top?A.every(n=>x.n.includes(n)):x.n.every(n=>A.includes(n))),w=r.l.map((x,i)=>ok(x)?i+1:0).filter(Boolean),m=parseFloat(g('e').value.replace(',','.'));
  g('r').innerHTML=`<div><b>${pl(N,'combinaison','combinaisons')}</b>${m>0?`, soit <b>${(N*m).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} €</b> pour tout jouer`:''}</div>${libre()&&!cl?'<div>Rangées d\'après votre ordre, sans pourcentage : nos chances sont mesurées sur l\'ordre de nos modèles, pas sur le vôtre.</div>':`<div>Chance ${N>1?'que l\'une d\'elles':'qu\'elle'} sorte : environ <b>${pc(r.tot)}</b></div>`}${avis}`
- +(fini?`<div>${w.length?(w.length>1?`Combinaisons gagnantes : n° ${w.join(', ')} de la liste.`:`Combinaison gagnante : n° ${w[0]} de la liste.`):'Aucune de ces combinaisons n\'est sortie.'} Arrivée : ${A.join(' - ')}</div>`:'')
+ +(fini?`<div>${w.length?(w.length>1?`Combinaisons gagnantes : n° ${w.join(', ')} de la liste.`:`Combinaison gagnante : n° ${w[0]} de la liste.`):'Aucune de ces combinaisons n\'est sortie.'} ${c.prov?'Arrivée provisoire, à confirmer':'Arrivée'} : ${A.join(' - ')}</div>`:'')
  +(new Date(c.depart)<Date.now()||fini?'<div class="d">Course déjà partie : à lire comme un exemple.</div>':habituels.includes(g('p').value)?'':`<div class="rate">Ce pari n'est en principe pas proposé sur cette course (${E(c.partants||c.prono.partants)} partants) : vérifiez avant de jouer.</div>`)+(/^m/.test(g('p').value)?`<div class="d">Au Multi, un ticket gagne si les 4 premiers sont tous parmi ses ${q} chevaux, dans n'importe quel ordre.</div>`:'');
  g('l').innerHTML=r.l.slice(0,tout?2000:20).map((x,i)=>`<li${ok(x)?' class="ok"':''}><span>${i+1}</span><b>${x.n.map(E).join(' - ')}</b><span>${libre()&&!cl?'':pc(x.p)}</span></li>`).join('');
  g('s').hidden=tout||N<=20;g('s').textContent=N>2000?'Voir les 2 000 premières':`Voir les ${N} combinaisons`;g('y').hidden=false;txt=r.l.map(x=>x.n.join('-')).join('\n')}
@@ -249,7 +261,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gen]');if(
 return{calcul,maj:()=>{$('gen-o').hidden=!(D&&D.courses.some(x=>x.prono&&!x.annulee))}}})();
 /*fin-gen*/
 async function jour(){const j=$('jour').value;
- try{const J=await lire(`${j}/jour.json`);if($('jour').value!==j)return;
+ try{const J=await lireJour(j);if($('jour').value!==j)return;
   if(J)rendre(J);else{$('etat').textContent=j===auj()?'Le programme du jour n\'est pas encore publié. Il arrive en général dans la matinée.':'Aucune donnée pour ce jour.';$('lc').innerHTML=$('nav').innerHTML='';$('le').hidden=true}
  }catch(e){$('etat').textContent='Les courses n\'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page.'}}
 let prem=true;
@@ -262,7 +274,8 @@ async function tout(){
 $('jour').onchange=()=>{sel='';history.replaceState(null,'',location.pathname+location.search);jour()};
 addEventListener('hashchange',()=>{const h=adresse();sel=h?h.id:'';voir=!!h;
  if(h&&h.j!==$('jour').value&&[...$('jour').options].some(o=>o.value===h.j)){$('jour').value=h.j;jour()}else if(D&&D.date===$('jour').value)rendre(D);else jour()});
-tout();setInterval(()=>{if(!document.hidden)tout()},12e4);
+let rapide=false;setInterval(async()=>{if(document.hidden||rapide||!attend())return;rapide=true;try{const j=$('jour').value,m=D.maj,J=await lireJour(j);if(J&&$('jour').value===j&&J.maj!==m)await rendre(J)}catch(e){}rapide=false},45e3);
+tout().then(()=>{if(attend())jour()});setInterval(()=>{if(!document.hidden)tout()},12e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tout()});
 }
 </script></body></html>
