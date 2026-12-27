@@ -1,0 +1,37 @@
+// Deux images : 1 = toutes les listes, 2 = combien de modèles gardent chaque cheval. Course avec TOUS les modèles, sans en désigner un meilleur.
+// Usage : node images_quinte.cjs <course.json de la branche pronostics> <dossier de sortie> [--exemple]
+const fs=require('fs'),{chromium}=require('playwright-core'),NAV=process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'};
+const [src,out,ex]=process.argv.slice(2),C=JSON.parse(fs.readFileSync(src)),p=C.prono;
+if(!p||!p.modeles)throw Error('Pas de listes de modèles publiées pour cette course');
+const h=s=>new Date(s).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).replace(':','\u00a0h\u00a0');
+const J=new Date(C.depart).toLocaleDateString('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long'}),jour=J[0].toUpperCase()+J.slice(1);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=p.partants||C.partants,jeu=C.date||C.depart.slice(0,10),k=n>=16||(C.quinte&&jeu==='2026-12-26')?9:C.quinte?8:Math.ceil(n/2)/* Quinté : jamais moins de 8 ; 9e complémentaire dès 16 partants, et par exception le 26/12/2026 (Dr) */;
+// Affichage seulement (demande du Dr, 26/12/2026) : règle fixe, jamais selon la course du jour. Les suivis continuent.
+const RETIRES=m=>/^Le public/.test(m)||/^Étage 2 : chance d.être dans les 5/.test(m) // mêmes 9 chevaux que la référence (276 courses sur 276)
+  ||/^Ancien modèle corrigé/.test(m) // mêmes chevaux que « Chance de gagner » dans 93 % des courses
+  ||/^5 unifié/.test(m); // 5 chevaux seulement
+// « Sans cote + carnet » reste affiché, au trot aussi (demande du Dr, 26/12/2026)
+const M=[['Notre liste de référence',[...p.nos,...(p.suite||[])]],...p.modeles.filter(m=>!RETIRES(m[0]))].map(m=>[m[0],m[1].slice(0,k)]);
+const N={};M.forEach(m=>m[1].slice(0,8).forEach(x=>N[x]=(N[x]||0)+1));
+const V=Object.entries(N).map(([x,v])=>[+x,v]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+const MX=11,exm=ex==='--exemple',titre=C.quinte?'Quinté+ du jour':e(C.lieu)+' '+e(C.id);
+const css=`<!DOCTYPE html><meta charset=utf-8><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=block"><style>
+*{box-sizing:border-box;margin:0}body{font:500 32px/1.25 Archivo,Arial,sans-serif;color:#fff;background:#0f4a35;width:1080px;height:1350px;display:flex;flex-direction:column}
+header{background:#d96a00;color:#1d0f00;padding:44px 56px 36px}header p{font-size:34px;font-weight:700}h1{font-size:88px;line-height:1.02;font-weight:800;font-stretch:85%;margin:8px 0 12px}h1.s{font-size:58px;margin:0 0 6px}
+main{flex:1;min-height:0;padding:30px 56px 0;display:flex;flex-direction:column}.d{font-size:36px;font-weight:700;margin-bottom:18px}
+.v{flex:1;display:flex;flex-direction:column;gap:9px;min-height:0}.v div{flex:1;display:grid;grid-template-columns:92px 1fr 70px;align-items:center;gap:16px;max-height:88px}.v b{font-size:50px;font-weight:800;text-align:right;line-height:1}
+.v i{display:block;height:100%;background:#1c6148;border-radius:10px;position:relative;overflow:hidden;font-style:normal}.v i u{position:absolute;inset:0 auto 0 0;background:#2e9e5b}.v i span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:30px;font-weight:700;font-stretch:85%;white-space:nowrap}.v em{font-style:normal;font-size:36px;font-weight:800}
+
+.t{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}.t div{flex:1;max-height:84px;min-height:0;display:grid;grid-template-columns:306px repeat(${k},1fr);gap:6px}.t h2{font-size:29px;font-weight:700;font-stretch:80%;line-height:1;align-self:center;white-space:nowrap;overflow:hidden}.t b{background:#fff;color:#0f4a35;border-radius:9px;display:grid;place-items:center;font-size:42px;line-height:1;font-weight:800}
+.t b.x{background:transparent;color:#ffc48a;border:2px dashed #ffc48a;font-size:32px}
+footer{padding:24px 56px 38px}footer .s{font-size:36px;font-weight:800}footer p{font-size:24px;color:#d8eade;margin-top:6px}</style>`;
+const pied=`<footer><div class="s">Autres courses : gratuit, sans abonnement<br>modeles-hippiques.github.io/pronostics</div><p>${exm?'EXEMPLE DE PRÉSENTATION, à ne pas publier.':`Listes publiées à ${h(p.publie)}, ${p.avant} minutes avant le départ. Elles ne changent plus.`}</p><p>Recherche indépendante, aucun gain promis. Interdit aux mineurs. Jouer comporte des risques : endettement, isolement, dépendance.</p></footer>`;
+const P=[`<header><p>${jour} · ${e(C.id)}</p><h1>${titre}</h1><p>${e(C.lieu)}, départ ${h(C.depart)}. ${e(C.disc[0].toUpperCase()+C.disc.slice(1))}, ${C.dist} m, ${n} partants</p></header>
+<main><p class="d">Combien de ces ${M.length} modèles gardent chaque cheval ?</p><div class="v">${V.slice(0,MX).map(([x,v])=>`<div><b>${x}</b><i><u style="width:${v/M.length*100}%"></u><span>${e(p.noms[x]||'')}</span></i><em>${v}</em></div>`).join('')}</div><p style="font-size:28px;margin-top:16px">${V.length>MX?`${V.length-MX>1?`${V.length-MX} autres chevaux sont gardés`:'Un autre cheval est gardé'} par ${V[MX][1]} modèle${V[MX][1]>1?'s':''} au plus. `:''}${k===9?'Le 9e cheval n\'est pas compté. ':''}Aucun modèle n'est désigné meilleur.</p></main>`];
+const court=x=>x.replace(/ \(grandes courses, obstacle\)| du jour$| aux adversaires.*$|, sans les aptitudes.*$/g,'').replace("Étage 2 : chance d'être dans les 3",'Étage 2, 3 premiers').replace('Notre liste de référence','Liste de référence').replace('R : sans cote face','R : face aux adversaires').replace('M10 : R + 10 % de cote du matin','M10 : R + cote du matin').replace('musique par spécialité','musique');
+P.unshift(`<header><p>${jour} · ${e(C.id)}</p><h1 style="font-size:70px">${C.quinte?'Quinté+':titre} : ${M.length} modèles</h1><p>${e(C.lieu)}, départ ${h(C.depart)}. ${e(C.disc[0].toUpperCase()+C.disc.slice(1))}, ${C.dist} m, ${n} partants</p></header>
+<main style="padding:22px 56px 0"><p style="font-size:28px;margin-bottom:12px">Du plus fort au moins fort. ${k===9?'Entre parenthèses : le 9e, cheval complémentaire.':C.quinte?`${k} chevaux par modèle.`:`${k} chevaux, la moitié des partants.`}</p><div class="t">${M.map(m=>`<div><h2>${e(court(m[0]))}</h2>${m[1].map((x,i)=>i===8?`<b class="x">(${x})</b>`:`<b>${x}</b>`).join('')}</div>`).join('')}</div></main>`);
+(async()=>{fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/listes.json',JSON.stringify({M:M.map(m=>[court(m[0]),m[1]]),V,k,n}));const b=await chromium.launch(NAV);await Promise.all(P.map(async(x,i)=>{const g=await b.newPage({viewport:{width:1080,height:1350}});await g.setContent(css+x+pied);await g.evaluate(()=>document.fonts.ready);
+const d=await g.evaluate(()=>{const m=document.querySelector('main'),z=m.lastElementChild.getBoundingClientRect().bottom,l=document.querySelector('.t'),v=document.querySelector('.v');return[v?Math.round(v.lastElementChild.getBoundingClientRect().bottom-v.nextElementSibling.getBoundingClientRect().top):0,document.documentElement.scrollHeight-1350,Math.round(z-m.getBoundingClientRect().bottom),l?Math.round(l.lastElementChild.getBoundingClientRect().bottom-m.getBoundingClientRect().bottom):0,...[...document.querySelectorAll('.t h2')].map(x=>x.scrollWidth-x.clientWidth)]});if(Math.max(...d)>1)console.log('image',i+1,'déborde',d);
+await g.screenshot({path:`${out}/${i+1}.png`})}));await b.close();console.log(P.length,'images,',M.length,'modèles',JSON.stringify(V))})();
