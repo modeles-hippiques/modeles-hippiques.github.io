@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="polices/archivo.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#0f4a35;color:#fff;font-family:Archivo,sans-serif;position:relative}
+#ha{position:absolute;inset:0 0 auto;height:150px;background:#d96a00;color:#1d0f00;display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-size:46px;font-weight:800;font-stretch:88%}
+#ba{position:absolute;inset:auto 0 0;height:130px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600;color:#d8eade;background:#0b3627}
+#co{position:absolute;left:64px;right:64px;top:150px;bottom:130px;display:flex;flex-direction:column;justify-content:center;gap:40px}
+h1{font-size:104px;line-height:1.02;font-weight:800;font-stretch:84%;text-wrap:balance}p{font-size:52px;line-height:1.28;font-weight:550;text-wrap:pretty}
+.or{align-self:flex-start;background:#d96a00;color:#1d0f00;font-weight:800;padding:18px 32px;border-radius:16px;font-size:54px}
+.n{flex:none;display:grid;place-items:center;background:#fff;color:#0f4a35;font-weight:800;border-radius:24px;width:128px;height:128px;font-size:84px;line-height:1}
+.tete{display:flex;align-items:center;gap:36px}.tete .n{width:210px;height:210px;border-radius:36px;font-size:146px}.tete h2{font-size:80px;line-height:1.02;font-weight:800;font-stretch:84%}
+.et{display:flex;flex-wrap:wrap;gap:14px}.et span{font-size:36px;font-weight:700;padding:10px 22px;border-radius:12px;background:#ffc48a;color:#1d0f00}.et .m{background:#bfeccf;color:#0b3627}.et .p{background:#ffd9d2;color:#6d1608}
+.ch{display:flex;align-items:baseline;gap:24px}.ch b{font-size:132px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.ch span{font-size:42px;line-height:1.15;font-weight:600;color:#d8eade}
+.ja{height:26px;border-radius:13px;background:#0b3627;overflow:hidden}.ja i{display:block;height:100%;background:#ff8a1f;border-radius:13px}
+.bl{border-radius:28px;padding:32px 38px;color:#14211b}.bl h3{font-size:46px;font-weight:800;margin-bottom:10px}.bl p{font-size:43px;line-height:1.24}.bl p+p{margin-top:16px;padding-top:16px;border-top:3px solid #0002}
+.po{background:#d9f3e2}.po h3{color:#0f5f42}.ct{background:#ffe3dc}.ct h3{color:#8f2410}
+.li{display:flex;align-items:center;gap:30px;font-size:52px;font-weight:700;font-stretch:88%}.li .n{width:112px;height:112px;font-size:72px}.li em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;font-size:60px}
+.gr{display:flex;flex-wrap:wrap;gap:22px}.gr div{text-align:center;font-size:30px;font-weight:600;color:#d8eade}.gr .n{margin:0 auto 8px}.gr .z .n{background:#1c6148;color:#d8eade}
+.fa{display:flex;flex-direction:column;gap:14px;font-size:60px;font-weight:700}
+</style><div id="ha"><span id="h1"></span><span id="h2"></span></div><div id="co"></div><div id="ba">modeles-hippiques.github.io · gratuit, sans abonnement</div>
+<script>
+const E=s=>String(s??'').replace(/(\d) (h|m|sur|chances)\b/g,'$1\u00a0$2').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),a=(l,h,cl='',tag='div')=>`<${tag} class="${cl}" data-l="${l}">${h}</${tag}>`;
+// data-l : la phrase dite au moment où l'élément apparaît
+const G={
+ titre:s=>`<img src="photo-profil.png" data-l="0" style="width:210px;margin-left:-52px;align-self:flex-start">`+a(0,E(s.titre),'','h1')+a(0,E(s.quand),'or')+a(0,E(s.ou),'','p')+a(1,E(s.sous),'','p'),
+ course:s=>a(0,E(s.titre),'','h1')+a(0,s.faits.map(f=>`<div>${E(f)}</div>`).join(''),'fa')+a(1,E(s.texte),'','p'),
+ cheval:s=>a(0,`<span class="n">${E(s.n)}</span><h2>${E(s.nom)}</h2>`,'tete')+(s.etiquettes.length+s.signes.length?a(0,s.etiquettes.map(e=>`<span>${E(e)}</span>`).join('')+s.signes.map(([k,t])=>`<span class="${k==='+'?'m':'p'}">${E(t)}</span>`).join(''),'et'):'')
+  +a(0,`<div class="ch"><b>${E(s.p)}</b><span>chances sur 100 de finir<br>dans les ${E(s.top)} premiers</span></div><div class="ja" style="margin:18px 0 16px"><i data-w="${s.p}"></i></div><p style="font-size:38px;color:#d8eade">${E(s.voix)}</p>`)
+  +a(1,`<h3>Pour</h3>${s.pour.map(t=>`<p>${E(t)}</p>`).join('')}`,'bl po')+a(2,`<h3>Contre</h3>${s.contre.map(t=>`<p>${E(t)}</p>`).join('')}`,'bl ct'),
+ base:s=>a(0,E(s.titre),'','h1')+s.chevaux.map(([n,m,p])=>a(0,`<span class="n">${E(n)}</span>${E(m)}<em>${E(p)}</em>`,'li')).join('')+a(1,E(s.texte),'','p')+a(1,E(s.note),'" style="font-size:42px;color:#d8eade','p'),
+ autres:s=>a(0,E(s.titre),'','h1')+s.blocs.map(([t,l],i)=>a(i,`<p style="margin-bottom:22px">${E(t)}</p><div class="gr">${l.map(([n,v])=>`<div class="${v?'':'z'}"><span class="n">${E(n)}</span>${v?E(v)+' sur '+E(s.nb):''}</div>`).join('')}</div>`)).join(''),
+ resume:s=>a(0,E(s.titre),'','h1')+a(0,`Chances sur 100 de finir dans les ${E(s.top)} premiers`,'" style="font-size:42px;color:#d8eade','p')+`<div style="display:flex;flex-direction:column;gap:20px">${s.chevaux.map(([n,m,p])=>a(0,`<span class="n">${E(n)}</span>${E(m)}<em>${E(p)}</em>`,'li')).join('')}</div>`+a(1,'À vous de choisir.','','p'),
+ fin:s=>a(0,'Toutes nos listes sont sur le site','','h1')+a(0,'modeles-hippiques.github.io','or" style="font-size:52px')+a(0,'Gratuit, sans abonnement.','','p')+a(1,'<b>Aucun gain n\'est promis. Interdit aux mineurs.</b><br>Jouer comporte des risques : endettement, isolement, dépendance.','','p')+a(1,'En France, Joueurs Info Service : <b>09 74 75 13 13</b> (appel non surtaxé)','" style="font-size:42px;color:#d8eade','p')
+};
+const ez=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);let S,L;
+async function prep(s,m){S=s;document.getElementById('h1').textContent=`Quinté+ · ${m.lieu} · ${m.heure}`;document.getElementById('h2').textContent=s.genre==='cheval'?`${s.i} / ${s.nb}`:'';
+ const co=document.getElementById('co');co.innerHTML=G[s.genre](s);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));
+ // textes longs : on réduit jusqu'à ce que tout tienne
+ const haut=()=>{const r=[...co.children].map(e=>e.getBoundingClientRect());return Math.max(...r.map(x=>x.bottom))-Math.min(...r.map(x=>x.top))};
+ let z=1;while(haut()>co.clientHeight-70&&z>.6){z-=.03;[...co.children].forEach(e=>e.style.zoom=z)}
+ const k={};L=[...co.querySelectorAll('[data-l]')].map(e=>{const l=+e.dataset.l,i=k[l]=(k[l]??-1)+1;return{e,t:s.debuts[l]+i*.12-.1}});
+ return{z,debord:Math.max(haut()-co.clientHeight+40,co.scrollWidth-co.clientWidth,...[...co.querySelectorAll('h1,h2,p,.li,.bl')].map(e=>e.scrollWidth-e.clientWidth))}}
+// image à l'instant t ; vrai si quelque chose bouge encore
+function pas(t){let b=false;for(const{e,t:d}of L){const x=(t-d)/.45,v=ez(x);if(x>0&&x<1.12)b=true;e.style.opacity=v;e.style.transform=`translateY(${40*(1-v)}px)`;const w=e.querySelector('[data-w]');if(w){const y=(t-d)/.9;if(y>0&&y<1.06)b=true;w.style.width=w.dataset.w*ez(y)+'%'}}return b}
+</script></html>

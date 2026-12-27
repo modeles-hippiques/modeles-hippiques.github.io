@@ -1,0 +1,57 @@
+name: Vidéo du Quinté
+# Un message d'envoi contenant [essai] fabrique une vidéo d'essai sans la publier.
+# Le PC publie les conseils sur la branche « pronostics » : chaque envoi lance ce contrôle, qui s'arrête aussitôt s'il n'y a rien à faire.
+on:
+  push:
+    branches: [pronostics]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: video-quinte
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: site}
+      - uses: actions/checkout@v4
+        with: {ref: pronostics, path: donnees, persist-credentials: false}
+      - id: pret
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          r=$(python3 site/outils/video-quinte/fabriquer.py donnees site - --pret); echo "$r"
+          case "$MSG" in *"[essai]"*) r=PRET; echo essai="--jour 2026-12-26 --course R1C9 --essai" >> "$GITHUB_OUTPUT";; esac
+          [ "$r" = PRET ] && echo oui=1 >> "$GITHUB_OUTPUT" || true
+      - if: steps.pret.outputs.oui
+        id: voix
+        uses: actions/cache@v4
+        with: {path: voix, key: kokoro-multi-lang-v1_0}
+      - if: steps.pret.outputs.oui
+        run: |
+          if [ ! -f voix/kokoro-multi-lang-v1_0/model.onnx ]; then
+            mkdir -p voix && curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C voix
+          fi
+          python3 -m venv env && env/bin/pip install -q sherpa-onnx==1.12.40 soundfile numpy
+          mkdir -p outils && npm --prefix outils install --silent playwright-core@1.56.1
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends ffmpeg; }
+      - if: steps.pret.outputs.oui
+        env:
+          NODE_PATH: ${{ github.workspace }}/outils/node_modules
+        run: env/bin/python site/outils/video-quinte/fabriquer.py donnees site voix/kokoro-multi-lang-v1_0 ${{ steps.pret.outputs.essai }}
+      - if: steps.pret.outputs.oui && !steps.pret.outputs.essai
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: site
+        run: |
+          git config user.name "Modèles hippiques"; git config user.email "modeles-hippiques@users.noreply.github.com"
+          git add -A video
+          git diff --cached --quiet && exit 0
+          git commit -qm "Vidéo du Quinté+ du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; [ $i = 3 ] && exit 1; sleep 3; done
+          # un envoi fait par une action ne relance pas toujours le site : on le demande
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
