@@ -130,10 +130,14 @@ def scenario(c, A, maximum=8, avertissement=""):
         scene("base", [t + nums + ".", tx], titre=t, chevaux=[[x["n"], nom_propre(x["nom"]), x["p"]] for x in qui], texte=tx,
               note="Une base est un cheval gardé dans toutes les combinaisons.")
     l, blocs = [], []
-    if autres:
-        l.append(("Quelques modèles gardent aussi le " if len(autres) > 1 else "Un autre cheval est gardé par des modèles : le ")
-                 + liste([x["n"] for x in autres]).replace(", ", ", le ").replace(" et ", " et le ") + ".")
-        blocs.append(["Gardés aussi par au moins un modèle", [[x["n"], x["voix"]] for x in autres]])
+    le = lambda q: "le " + liste([x["n"] for x in q]).replace(", ", ", le ").replace(" et ", " et le ")  # noqa: E731
+    large, peu = [x for x in autres if x["voix"] >= nb / 2], [x for x in autres if x["voix"] < nb / 2]
+    if large:
+        l.append(f"Au moins la moitié de nos modèles gardent aussi {le(large)}.")
+        blocs.append(["Gardés aussi par au moins la moitié des modèles", [[x["n"], x["voix"]] for x in large]])
+    if peu:
+        l.append(f"{'Un seul modèle garde' if len(peu) == 1 and peu[0]['voix'] == 1 else 'Quelques modèles seulement gardent'} {le(peu)}.")
+        blocs.append(["Gardés par quelques modèles seulement", [[x["n"], x["voix"]] for x in peu]])
     if aucun:
         l.append("Aucun modèle ne garde le " + liste(aucun).replace(", ", ", le ").replace(" et ", " et le ") + ".")
         blocs.append(["Gardés par aucun modèle", [[n, 0] for n in aucun]])
