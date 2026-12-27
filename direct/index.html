@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image</title><style>html,body{margin:0;height:100%;background:#0f2440;overflow:hidden}img{display:block;width:100vw;height:100vh;object-fit:contain}</style></head><body><img id="i" alt=""><script>
+// Affiche une image du site en plein écran sur fond uni : ?i=/rangs/x/carte.png
+const p=new URLSearchParams(location.search).get('i')||'';if(/^\/(rangs|quinte)\/[\w\/.-]+\.png$/.test(p)&&!p.includes('..')){const g=document.getElementById('i');g.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(g,0,g.naturalHeight-2,1,1,0,0,1,1);document.body.style.background=`rgb(${[...x.getImageData(0,0,1,1).data].slice(0,3)})`};g.src=p}
+</script></body></html>
