@@ -1,1 +1,25 @@
-[]
+[
+ {
+  "date": "2026-12-27",
+  "id": "R1C4",
+  "lieu": "Vincennes",
+  "heure": "15 h 15",
+  "depart": "2026-12-27T15:15+01:00",
+  "quand": "dimanche 27 décembre",
+  "nb": 18,
+  "k": 8,
+  "publie": "14 h 11",
+  "resume": [
+   18,
+   17,
+   8,
+   11,
+   4,
+   7,
+   16,
+   15
+  ],
+  "minutes": "2 minutes 25",
+  "mo": 5
+ }
+]
