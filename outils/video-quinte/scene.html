@@ -22,6 +22,7 @@ const E=s=>String(s??'').replace(/(\d) (h|m|sur|chances)\b/g,'$1\u00a0$2').repla
 // data-l : la phrase dite au moment où l'élément apparaît
 const G={
  titre:s=>`<img src="photo-profil.png" data-l="0" style="width:210px;margin-left:-52px;align-self:flex-start">`+a(0,E(s.titre),'','h1')+a(0,E(s.quand),'or')+a(0,E(s.ou),'','p')+a(1,E(s.sous),'','p'),
+ avis:s=>a(0,E(s.titre),'','h1')+a(0,E(s.texte),'','p'),
  course:s=>a(0,E(s.titre),'','h1')+a(0,s.faits.map(f=>`<div>${E(f)}</div>`).join(''),'fa')+a(1,E(s.texte),'','p'),
  cheval:s=>a(0,`<span class="n">${E(s.n)}</span><h2>${E(s.nom)}</h2>`,'tete')+(s.etiquettes.length+s.signes.length?a(0,s.etiquettes.map(e=>`<span>${E(e)}</span>`).join('')+s.signes.map(([k,t])=>`<span class="${k==='+'?'m':'p'}">${E(t)}</span>`).join(''),'et'):'')
   +a(0,`<div class="ch"><b>${E(s.p)}</b><span>chances sur 100 de finir<br>dans les ${E(s.top)} premiers</span></div><div class="ja" style="margin:18px 0 16px"><i data-w="${s.p}"></i></div><p style="font-size:38px;color:#d8eade">${E(s.voix)}</p>`)

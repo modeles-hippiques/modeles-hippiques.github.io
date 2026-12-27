@@ -110,6 +110,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("donnees", type=Path), p.add_argument("site", type=Path), p.add_argument("voix", type=Path)
     p.add_argument("--jour"), p.add_argument("--course"), p.add_argument("--essai", action="store_true")
+    p.add_argument("--avertissement", default="", help="phrase dite et montrée en tête d'un essai")
     p.add_argument("--pret", action="store_true", help="dit seulement s'il y a une vidéo à faire (PRET)")
     a = p.parse_args()
     paris = datetime.now(ZoneInfo("Europe/Paris"))
@@ -130,7 +131,7 @@ def main():
         return print("Vidéo déjà faite.")
     if a.pret:
         return print("PRET")
-    P = scenario(c, lire(a.donnees / j / "conseil" / f"{c['id']}.json"))
+    P = scenario(c, lire(a.donnees / j / "conseil" / f"{c['id']}.json"), avertissement=a.avertissement)
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         duree = voix(P["scenes"], a.voix, t / "voix.wav")
@@ -144,7 +145,7 @@ def main():
             return print("Course partie pendant la fabrication : vidéo non publiée.")
         d.mkdir(parents=True, exist_ok=True)
         shutil.copy(t / "quinte.mp4", d / "quinte.mp4")
-        shutil.copy(sorted((t / "images/00").glob("*.jpg"))[-1], d / "affiche.jpg")
+        shutil.copy(sorted((t / f"images/{bool(a.avertissement):02d}").glob("*.jpg"))[-1], d / "affiche.jpg")
         shutil.copy(t / "images/partage.jpg", d / "partage.jpg")
         if a.essai:
             shutil.copy(t / "plan.json", d / "plan.json")

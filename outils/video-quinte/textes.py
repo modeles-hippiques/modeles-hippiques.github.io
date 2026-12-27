@@ -56,7 +56,7 @@ def contre(x, chevaux):
     return "Aucun point faible net dans nos données."
 
 
-def scenario(c, A, maximum=8):
+def scenario(c, A, maximum=8, avertissement=""):
     """c : la course dans jour.json ; A : conseil/RxCy.json. Renvoie {"meta", "scenes"}."""
     j, np = A["date"], set(c.get("np") or [])
     listes = [(REF, c["prono"]["nos"] + c["prono"].get("suite", []))]
@@ -69,7 +69,7 @@ def scenario(c, A, maximum=8):
     tetes = [x for x in H if x["voix"]][:maximum]
     pris = {x["n"] for x in tetes}
     autres = [x for x in H if x["voix"] and x["n"] not in pris]
-    aucun = sorted(x["n"] for x in H if not x["voix"])
+    aucun = [x["n"] for x in H if not x["voix"]]  # du plus fort au moins fort, jamais par numéro (règle du Dr)
     top, h = A["top"], c["depart"][11:16].replace(":", " h ")
     quand, lieu = date_longue(j), c["lieu"]
     dist = f"{c['dist']:,}".replace(",", " ")
@@ -79,6 +79,8 @@ def scenario(c, A, maximum=8):
     def scene(genre, lignes, **k):
         S.append({"genre": genre, "lignes": [dire(t) for t in lignes], **k})
 
+    if avertissement:
+        scene("avis", [avertissement], titre="Exemple", texte=avertissement)
     scene("titre", [f"Quinté+ du {quand}, à {lieu}.", f"Le pour et le contre de nos {len(tetes)} premiers chevaux, avant la course."],
           titre="Le Quinté+ en vidéo", quand=quand[0].upper() + quand[1:], ou=f"{lieu}, départ {h}",
           sous=f"Le pour et le contre de nos {len(tetes)} premiers chevaux")
