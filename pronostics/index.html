@@ -141,7 +141,7 @@ const doubleObs=(p,disc)=>{if(!/^(haies|steeple|cross|obstacle)/.test(disc))retu
 function ordreSyn(p,disc=''){const db=doubleObs(p,disc),M=[[...p.nos,...p.suite],...p.modeles.filter(m=>!DOUBLE.test(m[0])&&m[0]!==db).map(m=>m[1])].map(l=>l.slice(0,8)),r={};
  M.forEach(l=>l.forEach((x,i)=>{(r[x]=r[x]||Array(9).fill(0))[0]++;r[x][i+1]++}));
  const ref=x=>(M[0].indexOf(x)+99)%99;return {n:M.length,r,db,o:Object.keys(r).map(Number).sort((x,y)=>{for(let i=0;i<9;i++)if(r[x][i]!==r[y][i])return r[y][i]-r[x][i];return ref(x)-ref(y)||x-y})}}
-function synthese(c){const p=c.prono,n=p.partants;if(p.publie<SYN||!p.modeles)return '';
+function synthese(c){const p=c.prono,n=p.partants;if(!p.modeles)return '';if(p.publie<SYN)return '<div class="d">Le tableau des chevaux les plus gardés existe depuis le 28 décembre.</div>';
  const {n:N,r,db,o:O}=ordreSyn(p,c.disc),pt=n<11,L=n<9?Math.min(3,Math.ceil(n/2)):4,sg=n<9?'sg p3':'sg',mes=/^(plat|trot attelé)$/.test(c.disc)&&(pt?MESP:MES).find(m=>n>=m[0]&&n<=m[1]),a=c.arrivee||[],q=(k,z)=>O.slice(0,k).filter(x=>a.slice(0,z).includes(x)).length;
  const t=x=>`<span class="sy">${puce(x,c)}<b>${E(p.noms[x]||'')}</b><small>${r[x][0]} sur ${N}</small></span>`,li=(d,f)=>O.length>d?`<div class="${sg}">${O.slice(d,f).map(t).join('')}</div>`:'';
  const vu=pt?(a.length>=3?`Parmi les 3 premiers de l'arrivée : ${q(L,3)} sur la première ligne, ${q(2*L,3)} sur les deux lignes.`:''):a.length===5?`Parmi les 5 premiers de l'arrivée : ${q(4,5)} sur la première ligne, ${q(8,5)} sur les deux lignes.`:'';
@@ -154,7 +154,7 @@ function carte(c,j){
  const arr=c.annulee?'<div>Course annulée.</div>':a.length?`<div>${c.prov?'Arrivée provisoire':'Arrivée'} : <b>${a.join(' - ')}</b></div>${c.prov?'<div class="rate">Pas encore confirmée : l\'ordre peut changer (enquête, disqualification). Cette page se met à jour toute seule.</div>':''}`:enCours(c)?'<div class="att">Course partie. L\'arrivée s\'affichera ici toute seule, d\'abord provisoire.</div>':'';
  if(!p){
   const m=(new Date(c.depart)-Date.now())/6e4;
-  const t=c.annulee?'':m>0?`<div class="att">Pronostic attendu vers ${H1(c.depart)}.</div>`:'<div class="rate">Pas de pronostic publié à temps.</div>';
+  const t=c.annulee?'':m>0?`<div class="att">Pronostic et tableau des chevaux les plus gardés : ici vers <b>${H1(c.depart)}</b>.</div>`:'<div class="rate">Pas de pronostic publié à temps.</div>';
   return `<article class="c">${tete}${t}${arr}</article>`}
  const G=lignes(c),fini=a.length>=3,nb=G.length,eg=G.filter(g=>pareil(g.z,G[0].z)).length;
  const ch=[...new Set([...p.nos,...p.suite,...(p.modeles||[]).flatMap(m=>m[1])])];
@@ -173,7 +173,7 @@ function rendre(J){
  D=J;/*gen*/setTimeout(GEN.maj);/*fin-gen*/
 const L=J.courses.filter(c=>c.suivie||c.prono),hors=J.courses.filter(c=>!c.suivie&&!c.prono),now=Date.now();
  const fini=c=>c.arrivee||c.annulee||new Date(c.depart)<now,a=L.filter(c=>!fini(c)),pub=L.filter(c=>c.prono).length;
- $('etat').textContent=`${pl(pub,'course publiée','courses publiées')} sur ${pl(L.length,'course suivie','courses suivies')}. Dernière mise à jour à ${H(J.maj)}.`;
+ $('etat').textContent=`${pl(pub,'course publiée','courses publiées')} sur ${pl(L.length,'course suivie','courses suivies')}. Dernière mise à jour à ${H(J.maj)}.${L.some(c=>!c.prono&&!c.annulee&&new Date(c.depart)>Date.now())?' Le tableau des chevaux les plus gardés apparaît dans chaque course avec son pronostic, environ une heure avant le départ.':''}`;
  const un=L.find(c=>c.id===sel),abs=sel&&!un;if(abs)sel='';
  $('nav').innerHTML=(un?'<a class="to" href="#toutes">Voir toutes les courses</a>':'')+[...L].sort((x,y)=>new Date(x.depart)-new Date(y.depart)).map(c=>bouton(c,J.date)).join('');
  if(abs)$('etat').textContent='Nous n\'avons pas de pronostic pour la course demandée. '+$('etat').textContent;
