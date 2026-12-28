@@ -56,6 +56,18 @@ def contre(x, chevaux):
     return "Aucun point faible net dans nos données."
 
 
+def faute(x):
+    """La phrase publiée « Risque de faute élevé » (trot, 30 chances sur 100 ou plus), ou None."""
+    return next((t for t in x["contre"] if t.startswith("Risque de faute élevé")), None)
+
+
+def incident(x, disc):
+    """Obstacle : aucun risque de chute n'est calculé ; on signale seulement un fait publié sur la dernière course."""
+    if disc.startswith(("trot", "plat")):
+        return None
+    return next((t for t in x.get("savoir", []) if t.startswith("Sa dernière course s'est terminée par")), None)
+
+
 def scenario(c, A, maximum=8, avertissement=""):
     """c : la course dans jour.json ; A : conseil/RxCy.json. Renvoie {"meta", "scenes"}."""
     j, np = A["date"], set(c.get("np") or [])
@@ -99,12 +111,18 @@ def scenario(c, A, maximum=8, avertissement=""):
     bases = {b["n"]: b["solide"] for b in A.get("bases") or []}
     for i, x in enumerate(tetes):
         pour = x["pour"][:2] or ["Aucun point fort net dans nos données."]
-        cont = x["contre"][:2] or [contre(x, A["chevaux"])]
+        # demande du Dr (28/12/2026) : le risque de faute est toujours montré et lu, même si un autre « contre » passe avant
+        risque, chute = faute(x), incident(x, c["disc"])
+        cont = x["contre"][:2] or ([] if chute else [contre(x, A["chevaux"])])
+        for t in (risque, chute):
+            if t and t not in cont:
+                cont = cont[:1] + [t]
         et = []
         if i == 0:
             et.append("Le plus sûr")
         if x["n"] in bases:
             et.append("Base solide" if bases[x["n"]] else "Base possible")
+        alerte = ["Risque de faute"] if risque else ["Incident à sa dernière course"] if chute else []
         if x.get("signe") == "outsider":
             et.append("Surprise possible")
         if x.get("signe") == "prudence":
@@ -112,7 +130,8 @@ def scenario(c, A, maximum=8, avertissement=""):
         sig = [[s, t] for n, s, t in A.get("signes") or [] if n == x["n"]]
         bas = lambda t: (t if re.match(r"\d", t) else t[0].lower() + t[1:]).replace(" : ", ", ")  # noqa: E731
         scene("cheval", [f"Le {x['n']}, {nom_propre(x['nom'])}. {x['p']} chances sur 100.",
-                         "Pour : " + bas(pour[0]), "Contre : " + bas(cont[0])],
+                         "Pour : " + bas(pour[0]), "Contre : " + bas(cont[0])] + [("Attention : " if t == risque else "À savoir : ") + bas(t) for t in cont[1:] if t in (risque, chute)],
+              alerte=alerte,
               n=x["n"], nom=nom_propre(x["nom"]), p=x["p"], top=top, i=i + 1, nb=len(tetes), etiquettes=et, signes=sig,
               voix=f"Retenu par nos {nb} modèles" if x["voix"] == nb else f"Retenu par {x['voix']} modèle{'s' if x['voix'] > 1 else ''} sur {nb}",
               pour=pour, contre=cont)
@@ -141,11 +160,17 @@ def scenario(c, A, maximum=8, avertissement=""):
     if aucun:
         l.append("Aucun modèle ne garde le " + liste(aucun).replace(", ", ", le ").replace(" et ", " et le ") + ".")
         blocs.append(["Gardés par aucun modèle", [[n, 0] for n in aucun]])
+    danger = [x for x in H if x["n"] not in pris and faute(x)]
+    if danger:
+        t = "Risque de faute élevé " + ("aussi pour" if any(faute(x) for x in tetes) else "pour")
+        l.append(f"{t} {le(danger)}.")
+        blocs.append([t, [[x["n"], -1] for x in danger]])
     if l:
         scene("autres", l, titre="Et les autres ?", blocs=blocs, nb=nb)
+    danger = [x["n"] for x in tetes if faute(x)]
     scene("resume", [f"En résumé, nos {len(tetes)} chevaux, du plus sûr au moins sûr : {', '.join('le ' + str(x['n']) for x in tetes)}.",
-                     "À vous de choisir."],
-          titre="En résumé", chevaux=[[x["n"], nom_propre(x["nom"]), x["p"]] for x in tetes], top=top)
+                     (f"Attention au risque de faute pour {le([x for x in tetes if x['n'] in danger])}. " if danger else "") + "À vous de choisir."],
+          titre="En résumé", danger=danger, chevaux=[[x["n"], nom_propre(x["nom"]), x["p"]] for x in tetes], top=top)
     scene("fin", ["Toutes les listes de nos modèles sont sur le site, gratuit et sans abonnement.",
                   "Aucun gain n'est promis. Jouer comporte des risques, et c'est interdit aux mineurs."])
     meta = {"date": j, "id": c["id"], "lieu": lieu, "heure": h, "depart": c["depart"], "quand": quand, "nb": nb, "k": len(tetes),
