@@ -149,7 +149,7 @@ function ordreSyn(p,disc=''){const db=doubleObs(p,disc),M9=[[...p.nos,...p.suite
  return {n:M.length,r,db,o,pl,n9:Object.keys(n9).map(Number).filter(x=>!r[x]).sort((x,y)=>n9[y]-n9[x]||x-y).map(x=>[x,n9[x]])}}
 // v315 (Dr, 28/12/2026) : p.tocards = tous les chevaux à cote élevée, hors des 8, gardés par un modèle qui ignore la cote ; étiquette « Tocard » sur leur case.
 // tocards.json : signe ajouté après la publication mais avant le départ, calculé avec les données figées ; les listes ne changent pas.
-let AJ={};const tocs=c=>{const p=c.prono,x=AJ[`${D?.date||''}/${c.id}`];return p.tocards||(p.tocard?[p.tocard.n]:x&&x.t<c.depart?x.l:p.publie>='2026-12-28T13:30'&&p.partants>10&&p.partants<19&&c.disc!=='trot monté'?[]:null)};
+let AJ={};const tocs=c=>{const p=c.prono,x=AJ[`${D?.date||''}/${c.id}`];return p.tocards||(p.tocard?[p.tocard.n]:x&&x.t<c.depart?x.l:p.publie>='2026-12-28T12:59'&&p.partants>10&&p.partants<19&&c.disc!=='trot monté'?[]:null)};
 function tocard(c){const p=c.prono,l=tocs(c);if(!l)return '';const obs=!/^(plat|trot attelé)$/.test(c.disc),x=!p.tocards&&!p.tocard&&AJ[`${D?.date||''}/${c.id}`],aj=x?` Signe ajouté à ${H(x.t)}, avant le départ. Les listes n'ont pas changé.`:'';
  if(!l.length)return `<div class="d">Aucun tocard à signaler dans cette course.${aj}</div>`;
  const a=c.arrivee||[],g=l.filter(n=>!(c.np||[]).includes(n)),v=g.filter(n=>a.includes(n)),un=l.length<2,pr=p.tocard;
