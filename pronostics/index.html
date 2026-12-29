@@ -121,6 +121,10 @@ const cle=(l,a,k)=>{const p=a.slice(0,k).map(n=>l.indexOf(n)+1).filter(Boolean);
 const ordre4=(x,y)=>x[0]-y[0]||x[1]-y[1]||x[2]-y[2]||x[3]-y[3],pareil=(x,y)=>x[0]===y[0]&&x[1]===y[1]&&x[2]===y[2];
 const dit=(z,k)=>z[0]?`${-z[0]===k?`les ${k} premiers`:`${-z[0]} des ${k} premiers`} avec ses ${z[1]} premiers chevaux, ${-z[2]===3?'le tiercé':-z[2]?`${-z[2]} cheva${z[2]<-1?'ux':'l'} du tiercé`:'aucun cheval du tiercé'} dans ses 5 premiers`:'aucun cheval trouvé';
 const REF='Notre liste de référence';
+// v322 : après l'arrivée, la synthèse est jugée comme une liste : même nombre de chevaux que les modèles, puis, s'il en manque, le nombre qu'il aurait fallu dans tout le tableau.
+function ditSyn(c){const p=c.prono,a=c.arrivee||[],k=arr5(c);if(!p.modeles||p.publie<SYN||a.length<3)return '';
+ const {o,n9}=ordreSyn(p,c.disc),K=Math.max(...p.modeles.map(m=>m[1].length)),z=cle(o.slice(0,K),a,k),t=a.slice(0,k).map(n=>o.indexOf(n)+1);
+ return `<div><b>Synthèse des modèles :</b> ${dit(z,k)}.${-z[0]<k?t.every(Boolean)?` Pour avoir les ${k} premiers, il fallait ses ${Math.max(...t)} premiers chevaux.`:` ${pl(t.filter(x=>!x).length,"cheval de l'arrivée n'était gardé","chevaux de l'arrivée n'étaient gardés")} par aucun modèle${a.slice(0,k).some(n=>n9.some(x=>x[0]===n))?', sauf en 9e cheval':''}.`:''}</div>`}
 const arr5=c=>(c.quinte||(c.prono.partants||c.partants)>=11)&&(c.arrivee||[]).length===5?5:3;
 function lignes(c){const p=c.prono,a=c.arrivee||[],G=[];
  [[REF,[...p.nos,...p.suite]],...(p.modeles||[])].forEach(([nom,l])=>{G.push({l,nom,t:a.slice(0,3).filter(n=>l.includes(n)).length,q:a.filter(n=>l.includes(n)).length,z:cle(l,a,arr5(c)),pu:/^Le public/.test(nom)})});
@@ -209,7 +213,7 @@ function carte(c,j){
  return `<article class="c">${tete}${arr}<div class="d">${G[0].l.length<9&&c.quinte&&G[0].l.length*2>p.partants+1?`Quinté+ : ${G[0].l.length} chevaux. `:G[0].l.length<9?`La moitié des partants, soit ${G[0].l.length} chevaux. `:'8 chevaux, plus un 9e complémentaire entre parenthèses. '}${p.modeles?'':'Seule notre liste de référence était publiée pour cette course.'}</div>
 ${synthese(c)}
 ${noteChance(c)}
-<div>${fini?`<div class="d">${nb>1?(eg>1?`Meilleur résultat sur cette course, à égalité avec ${eg-1} autre${eg>2?'s':''} :`:'Meilleur résultat sur cette course :'):'Trouvé :'}${nb?` ${E(dit(G[0].z,arr5(c)))}.`:''}</div>${ligne(G[0],c,1)}${G.length>1?`<details><summary>Voir les ${G.length-1} autres modèles</summary>${G.slice(1).map(g=>ligne(g,c)).join('')}</details>`:''}`:G.map(g=>ligne(g,c)).join('')}</div>
+<div>${fini?`${ditSyn(c)}<div class="d">${nb>1?(eg>1?`Meilleur résultat sur cette course, à égalité avec ${eg-1} autre${eg>2?'s':''} :`:'Meilleur résultat sur cette course :'):'Trouvé :'}${nb?` ${E(dit(G[0].z,arr5(c)))}.`:''}</div>${ligne(G[0],c,1)}${G.length>1?`<details><summary>Voir les ${G.length-1} autres modèles</summary>${G.slice(1).map(g=>ligne(g,c)).join('')}</details>`:''}`:G.map(g=>ligne(g,c)).join('')}</div>
 <div class="d">${ch.map(n=>`${n} ${E(p.noms[n])}`).join(' · ')}</div>${(c.np||[]).length?`<div class="d">Non-partant depuis la publication : ${c.np.join(', ')}.</div>`:''}
 <!--gen-->${c.annulee?'':`<button type="button" class="bg" data-gen="${E(c.id)}">Combinaisons de cette course</button>`}<!--fin-gen-->
 ${p.conseil?`<div><a href="../conseil/#${E(j)}/${E(c.id)}">Comprendre chaque cheval, en mots simples</a></div>`:''}
