@@ -1,5 +1,28 @@
 [
  {
+  "date": "2026-12-30",
+  "id": "R1C1",
+  "lieu": "Deauville",
+  "heure": "13 h 55",
+  "depart": "2026-12-30T13:55+01:00",
+  "quand": "mercredi 30 décembre",
+  "nb": 20,
+  "k": 8,
+  "publie": "12 h 51",
+  "resume": [
+   12,
+   7,
+   8,
+   3,
+   4,
+   16,
+   15,
+   14
+  ],
+  "minutes": "2 minutes 40",
+  "mo": 6
+ },
+ {
   "date": "2026-12-29",
   "id": "R1C1",
   "lieu": "Vincennes",
