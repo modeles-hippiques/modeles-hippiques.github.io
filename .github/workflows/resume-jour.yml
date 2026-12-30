@@ -1,0 +1,52 @@
+name: Résumé du matin
+# Chaque envoi du PC sur « pronostics » lance ce contrôle, qui s'arrête aussitôt s'il n'y a rien à faire.
+# Un message contenant [essai-resume] refait le bilan du 28/12/2026, sans rien publier.
+on:
+  push:
+    branches: [pronostics]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: resume-jour
+  cancel-in-progress: false
+jobs:
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: site}
+      - uses: actions/checkout@v4
+        with: {ref: pronostics, path: donnees, persist-credentials: false}
+      - id: pret
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          j=$(python3 site/outils/resume-jour/pret.py donnees site)
+          case "$MSG" in *"[essai-resume]"*) j=2026-12-29; echo essai=1 >> "$GITHUB_OUTPUT";; esac
+          echo "à faire : ${j:-rien}"; echo "jour=$j" >> "$GITHUB_OUTPUT"
+      - if: steps.pret.outputs.jour
+        env:
+          NODE_PATH: ${{ github.workspace }}/outils/node_modules
+          JOUR: ${{ steps.pret.outputs.jour }}
+        run: |
+          mkdir -p outils && npm --prefix outils install --silent playwright-core@1.56.1
+          node site/outils/resume-jour/resume.cjs donnees site "$JOUR" "site/resume/$JOUR"
+          python3 site/outils/resume-jour/page.py site "$JOUR"
+          ls -l "site/resume/$JOUR"
+      - if: steps.pret.outputs.essai
+        uses: actions/upload-artifact@v4
+        with: {name: essai-resume, path: site/resume/, retention-days: 1}
+      - if: steps.pret.outputs.jour && !steps.pret.outputs.essai
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: site
+        run: |
+          git config user.name "Modèles hippiques"; git config user.email "modeles-hippiques@users.noreply.github.com"
+          git add -A resume
+          git diff --cached --quiet && exit 0
+          git commit -qm "Résumé du matin du $(TZ=Europe/Paris date +%d/%m/%Y)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; [ $i = 5 ] && exit 1; sleep 3; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
