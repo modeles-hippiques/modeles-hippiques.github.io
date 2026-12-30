@@ -160,8 +160,10 @@ const ACC={plat:{fort:[54,442],moyen:[43,1208],faible:[34,476]},'trot attelé':{
 function accord(c){const p=c.prono;if(!ACC[c.disc]||p.ordre!=='rang'||p.partants<11||p.partants>18||c.depart<'2026-12-28T17:50')return null;
  const o=ordreSyn(p,c.disc).o,F=[[[...p.nos,...p.suite].slice(0,8)],[]];p.modeles.forEach(([m,l])=>{const k=famille(m);if(k<2&&!DOUBLE.test(m)&&!/^(Supramodèle|8 conciliés)/.test(m))F[k].push(l.slice(0,8))});if(F[0].length<2||F[1].length<2)return null;
  const [a,b]=F.map(f=>{const s=x=>f.reduce((t,l)=>t+(l.includes(x)?l.indexOf(x):l.length)+1,0);return [...o].sort((x,y)=>s(x)-s(y)).slice(0,4)});return a.filter(x=>b.includes(x)).length}
+// v327 : le tiercé complet dans les 4 premiers de la synthèse, mêmes courses et même accord, trot attelé seulement (au plat, non confirmé sur les courses récentes).
+const ACT={'trot attelé':{fort:20,moyen:14,faible:11}};
 function ligneAccord(c){const k=accord(c);if(k===null)return '';const n=k>3?'fort':k>2?'moyen':'faible',[q,t]=ACC[c.disc][n];
- return `<div><b>Accord des familles : ${n}.</b> <span class="d">Les modèles avec cote et les modèles sans cote ont ${k?`${k} ${k>1?'chevaux communs':'cheval commun'}`:'aucun cheval commun'} dans leurs 4 premiers. Sur ${t} anciennes courses de ${c.disc} avec un accord ${n}, au moins 3 de nos 4 bases étaient dans les 5 premiers ${q} fois sur 100. C'est un repère, pas une certitude.</span></div>`}
+ return `<div><b>Accord des familles : ${n}.</b> <span class="d">Les modèles avec cote et les modèles sans cote ont ${k?`${k} ${k>1?'chevaux communs':'cheval commun'}`:'aucun cheval commun'} dans leurs 4 premiers. Sur ${t} anciennes courses de ${c.disc} avec un accord ${n}, au moins 3 de nos 4 bases étaient dans les 5 premiers ${q} fois sur 100.${ACT[c.disc]?` Le tiercé complet, dans le désordre, était dans nos 4 bases ${ACT[c.disc][n]} fois sur 100${n==='fort'?', soit environ 1 course sur 5':''}.`:''} C'est un repère, pas une certitude.</span></div>`}
 function ordreSyn(p,disc=''){const db=doubleObs(p,disc),M9=[[...p.nos,...p.suite],...p.modeles.filter(m=>!DOUBLE.test(m[0])&&m[0]!==db).map(m=>m[1])],M=M9.map(l=>l.slice(0,8)),r={},n9={};
  M9.forEach(l=>{if(l.length>8)n9[l[8]]=(n9[l[8]]||0)+1});
  M.forEach(l=>l.forEach((x,i)=>{(r[x]=r[x]||Array(9).fill(0))[0]++;r[x][i+1]++}));
