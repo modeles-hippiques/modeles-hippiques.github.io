@@ -6,16 +6,17 @@ Sans --essai : ne fait rien (code 0) s'il n'y a pas encore de conseil pour le Qu
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess as sp
 import sys
 import tempfile
+import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from textes import scenario
 
 ICI, SR, IPS, GARDE = Path(__file__).resolve().parent, 24000, 25, 30
 URL = "https://modeles-hippiques.github.io/"
@@ -106,11 +107,33 @@ video{{display:block;width:100%;aspect-ratio:9/16;max-height:84vh;border-radius:
 """
 
 
+def fabriquer(a, c, A, t, secours):
+    """Fabrique t/quinte.mp4 et t/images ; renvoie (plan, durée)."""
+    if secours:
+        from textes_secours import scenario
+        P = scenario(c, A, avertissement=a.avertissement)
+    else:
+        from textes import scenario
+        # mêmes données que l'image du Quinté+ : on lit ce que son programme écrit
+        sp.run(["node", str(ICI.parent / "images-quinte" / "images_quinte.cjs"), str(a.donnees / A["date"] / f"{c['id']}.json"), str(t / "quinte")], check=True, timeout=180)
+        P = scenario(c, A, lire(t / "quinte" / "listes.json"), avertissement=a.avertissement)
+    duree = voix(P["scenes"], a.voix, t / "voix.wav")
+    (t / "plan.json").write_text(json.dumps(P, ensure_ascii=False), encoding="utf-8")
+    sp.run(["node", str(ICI / "film.cjs"), str(t / "plan.json"), str(t / "images")], check=True, timeout=900,
+           env={**os.environ, "SCENE": "scene_secours.html" if secours else "scene.html"})
+    monter(P, t, t / "quinte.mp4")
+    vraie = float(sp.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(t / "quinte.mp4")]))
+    if abs(vraie - duree) > .5:
+        raise RuntimeError(f"durée {vraie} au lieu de {duree}")
+    return P, duree
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("donnees", type=Path), p.add_argument("site", type=Path), p.add_argument("voix", type=Path)
     p.add_argument("--jour"), p.add_argument("--course"), p.add_argument("--essai", action="store_true")
     p.add_argument("--avertissement", default="", help="phrase dite et montrée en tête d'un essai")
+    p.add_argument("--secours", action="store_true", help="ancienne présentation, d'avant le 30/12/2026")
     p.add_argument("--pret", action="store_true", help="dit seulement s'il y a une vidéo à faire (PRET)")
     a = p.parse_args()
     paris = datetime.now(ZoneInfo("Europe/Paris"))
@@ -131,24 +154,28 @@ def main():
         return print("Vidéo déjà faite.")
     if a.pret:
         return print("PRET")
-    P = scenario(c, lire(a.donnees / j / "conseil" / f"{c['id']}.json"), avertissement=a.avertissement)
-    with tempfile.TemporaryDirectory() as t:
-        t = Path(t)
-        duree = voix(P["scenes"], a.voix, t / "voix.wav")
-        (t / "plan.json").write_text(json.dumps(P, ensure_ascii=False), encoding="utf-8")
-        sp.run(["node", str(ICI / "film.cjs"), str(t / "plan.json"), str(t / "images")], check=True)
-        monter(P, t, t / "quinte.mp4")
-        vraie = float(sp.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(t / "quinte.mp4")]))
-        if abs(vraie - duree) > .5:
-            raise RuntimeError(f"durée {vraie} au lieu de {duree}")
-        if not a.essai and parti():
-            return print("Course partie pendant la fabrication : vidéo non publiée.")
-        d.mkdir(parents=True, exist_ok=True)
-        shutil.copy(t / "quinte.mp4", d / "quinte.mp4")
-        shutil.copy(sorted((t / f"images/{bool(a.avertissement):02d}").glob("*.jpg"))[-1], d / "affiche.jpg")
-        shutil.copy(t / "images/partage.jpg", d / "partage.jpg")
-        if a.essai:
-            shutil.copy(t / "plan.json", d / "plan.json")
+    A = lire(a.donnees / j / "conseil" / f"{c['id']}.json")
+    P = None
+    for secours in ([True] if a.secours else [False, True]):  # la nouvelle présentation ; si elle échoue, l'ancienne part quand même
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            try:
+                P, duree = fabriquer(a, c, A, t, secours)
+            except Exception:
+                if secours:
+                    raise
+                traceback.print_exc()
+                print("::warning::Nouvelle présentation en échec : vidéo faite avec l'ancienne.", flush=True)
+                continue
+            if not a.essai and parti():
+                return print("Course partie pendant la fabrication : vidéo non publiée.")
+            d.mkdir(parents=True, exist_ok=True)
+            shutil.copy(t / "quinte.mp4", d / "quinte.mp4")
+            shutil.copy(sorted((t / f"images/{bool(a.avertissement):02d}").glob("*.jpg"))[-1], d / "affiche.jpg")
+            shutil.copy(t / "images/partage.jpg", d / "partage.jpg")
+            if a.essai:
+                shutil.copy(t / "plan.json", d / "plan.json")
+            break
     m = P["meta"]
     mn, s = divmod(round(duree / 5) * 5, 60)
     m["minutes"] = f"{mn} minute{'s' if mn > 1 else ''}" + (f" {s}" if s else "") if mn else f"{s} secondes"

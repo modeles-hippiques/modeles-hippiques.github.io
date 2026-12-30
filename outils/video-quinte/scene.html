@@ -11,6 +11,12 @@ h1{font-size:104px;line-height:1.02;font-weight:800;font-stretch:84%;text-wrap:b
 .et{display:flex;flex-wrap:wrap;gap:14px}.et span{font-size:36px;font-weight:700;padding:10px 22px;border-radius:12px;background:#ffc48a;color:#1d0f00}.et .m{background:#bfeccf;color:#0b3627}.et .p{background:#ffd9d2;color:#6d1608}
 .al,.et .al,.gr .z .n.al{background:#c8321a;color:#fff}.li small{font-size:32px;font-weight:700;padding:6px 14px;border-radius:10px;margin-left:-8px}.ch{display:flex;align-items:baseline;gap:24px}.ch b{font-size:132px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.ch span{font-size:42px;line-height:1.15;font-weight:600;color:#d8eade}
 .ja{height:26px;border-radius:13px;background:#0b3627;overflow:hidden}.ja i{display:block;height:100%;background:#ff8a1f;border-radius:13px}
+.et .su,u.su{background:#00a5b5;color:#04262a}.et .tk,u.tk{background:#ffd84d;color:#2b0f45}.et .pf,u.pf{background:#2f7fe0;color:#fff}.et .pd,u.pd,u.al{background:#c92a0e;color:#fff}
+.re{display:flex;gap:32px;align-items:flex-start;background:#1c6148;border-radius:28px;padding:30px 34px}.re b{font-size:58px;font-weight:800;font-stretch:86%;line-height:1.05}.re .et{margin:14px 0}.re p{font-size:42px;line-height:1.24}
+.gc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gc>div{position:relative;background:#1c6148;border-radius:18px;padding:14px 8px;min-height:236px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.gc b{font-size:88px;line-height:.95;font-weight:800}.gc span{font-size:29px;line-height:1.05;font-weight:700;font-stretch:80%}.gc em{font-style:normal;font-size:27px;font-weight:600}.gc u{text-decoration:none;font-size:25px;line-height:1.15;font-weight:800;font-stretch:85%;padding:2px 12px;border-radius:7px}
+.gc i{position:absolute;top:10px;right:10px;background:#fff;border-radius:7px;padding:7px;line-height:0}.gc i svg{margin:0!important}.gc .ba{background:#fff;color:#0f4a35;box-shadow:inset 0 0 0 8px #ff9a3d}
+.gc .csu{box-shadow:inset 0 0 0 8px #00a5b5}.gc .cpf{box-shadow:inset 0 0 0 8px #2f7fe0}.gc .cpd,.gc .cal{box-shadow:inset 0 0 0 8px #ff5a3c}.gc .ctk{background:#6a2fa0;color:#fff;box-shadow:inset 0 0 0 8px #ffd84d}.gc .rp{outline:5px dashed #cfe3d8;outline-offset:-3px}p.ht{font-size:42px;line-height:1.15;margin-bottom:-18px}
 .bl{border-radius:28px;padding:32px 38px;color:#14211b}.bl h3{font-size:46px;font-weight:800;margin-bottom:10px}.bl p{font-size:43px;line-height:1.24}.bl p+p{margin-top:16px;padding-top:16px;border-top:3px solid #0002}
 .po{background:#d9f3e2}.po h3{color:#0f5f42}.ct{background:#ffe3dc}.ct h3{color:#8f2410}
 .li{display:flex;align-items:center;gap:30px;font-size:52px;font-weight:700;font-stretch:88%}.li .n{width:112px;height:112px;font-size:72px}.li em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;font-size:60px}
@@ -20,16 +26,23 @@ h1{font-size:104px;line-height:1.02;font-weight:800;font-stretch:84%;text-wrap:b
 <script>
 const E=s=>String(s??'').replace(/(\d) (h|m|sur|chances)\b/g,'$1\u00a0$2').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),a=(l,h,cl='',tag='div')=>`<${tag} class="${cl}" data-l="${l}">${h}</${tag}>`;
 // data-l : la phrase dite au moment où l'élément apparaît
+const TRI=h=>`<svg width="26" height="26" viewBox="0 0 10 10" style="margin-right:10px"><path d="${h?'M5 0L10 10H0Z':'M0 0H10L5 10Z'}" fill="${h?'#0b7a3b':'#c01818'}"/></svg>`;
+const CASE=([n,m,v,q,g],c='')=>`<div class="${c} ${q[0]?'c'+q[0][0]:''}">${q.map(([k,e])=>`<u class="${k}">${E(e)}</u>`).join('')}${g.map(h=>`<i>${TRI(h)}</i>`).join('')}<b>${E(n)}</b><span>${E(m)}</span><em>${E(v)}</em></div>`;
 const G={
  titre:s=>`<img src="photo-profil.png" data-l="0" style="width:210px;margin-left:-52px;align-self:flex-start">`+a(0,E(s.titre),'','h1')+a(0,E(s.quand),'or')+a(0,E(s.ou),'','p')+a(1,E(s.sous),'','p'),
  avis:s=>a(0,E(s.titre),'','h1')+a(0,E(s.texte),'','p'),
  course:s=>a(0,E(s.titre),'','h1')+a(0,s.faits.map(f=>`<div>${E(f)}</div>`).join(''),'fa')+a(1,E(s.texte),'','p'),
- cheval:s=>a(0,`<span class="n">${E(s.n)}</span><h2>${E(s.nom)}</h2>`,'tete')+(s.etiquettes.length+s.signes.length+s.alerte.length?a(0,s.etiquettes.map(e=>`<span>${E(e)}</span>`).join('')+s.alerte.map(e=>`<span class="al">⚠ ${E(e)}</span>`).join('')+s.signes.map(([k,t])=>`<span class="${k==='+'?'m':'p'}">${E(t)}</span>`).join(''),'et'):'')
+ cheval:s=>a(0,`<span class="n">${E(s.n)}</span><h2>${E(s.nom)}</h2>`,'tete')+(s.etiquettes.length+s.signes.length+s.alerte.length?a(0,s.etiquettes.map(([k,e])=>`<span class="${k}">${E(e)}</span>`).join('')+s.alerte.map(e=>`<span class="al">⚠ ${E(e)}</span>`).join('')+s.signes.map(([k,t])=>`<span class="${k==='+'?'m':'p'}">${E(t)}</span>`).join(''),'et'):'')
   +a(0,`<div class="ch"><b>${E(s.p)}</b><span>chances sur 100 de finir<br>dans les ${E(s.top)} premiers</span></div><div class="ja" style="margin:18px 0 16px"><i data-w="${s.p}"></i></div><p style="font-size:38px;color:#d8eade">${E(s.voix)}</p>`)
   +a(1,`<h3>Pour</h3>${s.pour.map(t=>`<p>${E(t)}</p>`).join('')}`,'bl po')+a(2,`<h3>Contre</h3>${s.contre.map(t=>`<p>${E(t)}</p>`).join('')}`,'bl ct'),
  base:s=>a(0,E(s.titre),'','h1')+s.chevaux.map(([n,m,p])=>a(0,`<span class="n">${E(n)}</span>${E(m)}<em>${E(p)}</em>`,'li')).join('')+a(1,E(s.texte),'','p')+a(1,E(s.note),'" style="font-size:42px;color:#d8eade','p'),
- autres:s=>a(0,E(s.titre),'','h1')+s.blocs.map(([t,l],i)=>a(i,`<p style="margin-bottom:22px">${E(t)}</p><div class="gr">${l.map(([n,v])=>`<div class="${v>0?'':'z'}"><span class="n${v<0?' al':''}">${E(n)}</span>${v>0?E(v)+' sur '+E(s.nb):''}</div>`).join('')}</div>`)).join(''),
- resume:s=>a(0,E(s.titre),'','h1')+a(0,`Chances sur 100 de finir dans les ${E(s.top)} premiers`,'" style="font-size:42px;color:#d8eade','p')+`<div style="display:flex;flex-direction:column;gap:20px">${s.chevaux.map(([n,m,p])=>a(0,`<span class="n">${E(n)}</span>${E(m)}${s.danger.includes(n)?'<small class="al">⚠ faute</small>':''}<em>${E(p)}</em>`,'li')).join('')}</div>`+a(1,'À vous de choisir.','','p'),
+ // un cheval, ses étiquettes, une raison : signes de préparation, surprises, tocards
+ reperes:s=>a(0,E(s.titre),'','h1')+s.chevaux.map(([n,m,q,t],i)=>a(Math.min(i,s.lignes.length-1),`<span class="n">${E(n)}</span><div><b>${E(m)}</b><div class="et">${q.map(([k,e])=>`<span class="${k}">${k==='m'?TRI(1):k==='p'?TRI(0):''}${E(e)}</span>`).join('')}</div><p>${E(t)}</p></div>`,'re')).join('')
+  +(s.vide?a(s.lignes.length-1,E(s.vide),'','p'):'')+(s.note?a(Math.min(s.chevaux.length,s.lignes.length-1),E(s.note),'" style="font-size:42px;color:#d8eade','p'):''),
+ // même présentation que l'image du Quinté+ : 4 en haut, 4 en bas, remplaçants dessous
+ tableau:s=>a(0,E(s.titre),'','h1')+a(0,s.haut.map(x=>CASE(x,'ba')).join(''),'gc')+a(0,s.bas.map(x=>CASE(x)).join(''),'gc')
+  +(s.hors.length?a(0,'<b>À surveiller</b>, hors de nos 8','ht','p')+a(0,s.hors.map(x=>CASE(x)).join(''),'gc'):'')+(s.reste.length?a(0,'À surveiller aussi : '+E(s.reste.join(', ')),'ht','p'):'')
+  +(s.remp.length?a(1,'<b>En cas de non-partant</b>, si l\'un des 8 ne part pas','ht','p')+a(1,s.remp.map(x=>CASE(x,'rp')).join(''),'gc'):''),
  fin:s=>a(0,'Toutes nos listes sont sur le site','','h1')+a(0,'modeles-hippiques.github.io','or" style="font-size:52px')+a(0,'Gratuit, sans abonnement.','','p')+a(1,'<b>Aucun gain n\'est promis. Interdit aux mineurs.</b><br>Jouer comporte des risques : endettement, isolement, dépendance.','','p')+a(1,'En France, Joueurs Info Service : <b>09 74 75 13 13</b> (appel non surtaxé)','" style="font-size:42px;color:#d8eade','p')
 };
 const ez=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);let S,L;
