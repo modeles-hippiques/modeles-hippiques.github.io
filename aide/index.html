@@ -21,12 +21,12 @@ p{margin:8px 0;max-width:62ch}a{color:var(--lien)}.d{color:var(--doux);font-size
 :focus-visible{outline:3px solid #d96a00;outline-offset:2px}
 .co{display:grid;gap:28px 44px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
 video{display:block;width:100%;aspect-ratio:9/16;max-height:82vh;border-radius:12px;background:#0f4a35}
-section>div>div>section{padding:16px 0;border-top:1px solid var(--trait)}section>div>div>section:first-child{border-top:0;padding-top:0}
+.co>div>section{padding:16px 0;border-top:1px solid var(--trait)}.co>div>section:first-child{border-top:0;padding-top:0}
 footer{background:#0f4a35;color:#e4f1e9;font-size:14px}
 @media(max-width:700px){.co{grid-template-columns:minmax(0,1fr)}video{max-width:340px;margin:0 auto}}
 @media(max-width:440px){.ret{gap:6px;padding-inline:8px}.ret a{padding:0 9px;font-size:13.5px}}
 </style></head><body><nav class="ret" aria-label="Retour"><a href="../">← Accueil du site</a><a href="../pronostics/">Pronostics</a><a href="../conseil/">Conseils</a></nav>
-<header class="b tete"><div class="in"><h1>Comment utiliser le site</h1><p>La vidéo dure 1 min 40, avec la voix et les sous-titres. Les mêmes explications sont aussi écrites sur cette page.</p></div></header>
+<header class="b tete"><div class="in"><h1>Comment utiliser le site</h1><p>Deux vidéos courtes, avec la voix et les sous-titres : le site en général, puis <a href="#conseils" style="color:#fff">comment utiliser nos conseils</a>. Les explications sont aussi écrites sur cette page.</p></div></header>
 <main><section class="b"><div class="in co">
 <div><video controls playsinline preload="none" poster="affiche.jpg" width="720" height="1280" aria-label="Vidéo : comment utiliser le site"><source src="mode-emploi.mp4" type="video/mp4">Votre navigateur ne lit pas la vidéo. <a href="mode-emploi.mp4">Télécharger la vidéo</a></video><p class="d">Environ 5 Mo. Exemple filmé sur les courses du 26 décembre 2026.</p></div>
 <div>
@@ -35,7 +35,16 @@ footer{background:#0f4a35;color:#e4f1e9;font-size:14px}
 <section><h2>Comprenez chaque cheval</h2><p>Dans les <a href="../conseil/">conseils</a>, le grand chiffre est la chance du cheval de finir parmi les premiers. Touchez un cheval pour lire les points pour et les points contre.</p></section>
 <section><h2>Préparez vos combinaisons</h2><p>Sous chaque course publiée, touchez « Combinaisons de cette course ». Choisissez un modèle et un pari, ou « Aucun » pour mettre vos propres chevaux. Les combinaisons sont rangées de la plus probable à la moins probable.</p></section>
 <section><h2>Vérifiez après l'arrivée</h2><p>Les chevaux en vert ont fini dans les 5 premiers, en vert foncé dans les 3 premiers. Le petit chiffre donne leur place. Toutes les courses passées restent sur l'<a href="../#courses">accueil</a>, réussites et échecs compris.</p></section>
-</div></div></section></main>
+</div></div></section>
+<section class="b" id="conseils" style="border-top:1px solid var(--trait);scroll-margin-top:56px"><div class="in"><h2 style="font-size:clamp(24px,3.6vw,34px);margin-bottom:20px">Comment utiliser nos conseils</h2><div class="co">
+<div><video controls playsinline preload="none" poster="affiche-conseils.jpg" width="720" height="1280" aria-label="Vidéo : comment utiliser nos conseils"><source src="conseils.mp4" type="video/mp4">Votre navigateur ne lit pas la vidéo. <a href="conseils.mp4">Télécharger la vidéo</a></video><p class="d">1 min 27, environ 4 Mo. Exemple : une course du 28 décembre 2026 au Bouscat, où notre base a échoué.</p></div>
+<div>
+<section><h2>Pourquoi les regarder</h2><p>Un cheval retenu par tous nos modèles finit dans les 5 premiers environ 6 fois sur 10. Quand aucun modèle ne le retient, c'est environ 2 fois sur 10. Mesuré sur 966 courses.</p></section>
+<section><h2>Repérez la base</h2><p>C'est le cheval à garder dans toutes vos combinaisons, pour en jouer moins. La page dit si elle est solide ou fragile. Si la base échoue, tout le jeu est perdu.</p></section>
+<section><h2>Lisez le pour et le contre</h2><p>Touchez un cheval : vous voyez ce qui parle pour lui, et ce qui parle contre.</p></section>
+<section><h2>Comprenez les étiquettes</h2><p><b>Surprise :</b> peu joué par le public, mieux placé dans nos calculs. <b>Prudence :</b> l'inverse.</p><p><b>Tocard :</b> délaissé par le public, mais gardé par un modèle qui ignore la cote. <b>2 profils :</b> nos deux profils le voient devant, les autres modèles loin.</p><p><b>Préparation :</b> un changement, favorable (▲) ou à se méfier (▼). L'effet est petit.</p></section>
+<section><h2>Faites votre jeu</h2><p>Dans les courses de 13 partants et plus, partez de nos 8 chevaux. Gardez ceux qui vous convainquent. Si l'un d'eux ne part pas, prenez le remplaçant. Un conseil aide à choisir, il ne promet aucun gain.</p></section>
+</div></div></div></section></main>
 <footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis.</p>
 <p>Les jeux d'argent sont interdits aux mineurs et comportent des risques : endettement, isolement, dépendance. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p>
 <p>Voix de synthèse : Kokoro (licence Apache 2.0), voix française issue du corpus SIWIS (CC BY 4.0).</p></div></footer></body></html>
