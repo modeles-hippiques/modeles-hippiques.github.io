@@ -28,7 +28,7 @@ select{font:inherit;min-height:44px;border:1px solid var(--trait);border-radius:
 #course{margin-top:30px}.bref{background:var(--pale);border-radius:8px;padding:16px 18px;margin:14px 0 26px}.bref p{margin:0 0 10px}.bref p:last-child{margin:0}
 .k{display:inline-flex;gap:5px;flex-wrap:wrap;vertical-align:middle}.n{flex:none;width:40px;height:40px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--pale);position:relative;font-variant-numeric:tabular-nums}
 .bref .n{width:34px;height:34px;font-size:16px;background:var(--vert);color:#fff}.n.cp,.bref .n.cp{background:none;border:2px dashed var(--doux);color:var(--doux)}.n.t{background:var(--g3)!important;color:#fff!important}.n.q{background:var(--g5)!important;color:var(--g5t)!important}
-.gt{margin:28px 0 4px}
+.k2{margin-top:5px}.gt{margin:28px 0 4px}
 .h{border-top:1px solid var(--trait)}.h summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:13px 0;min-height:64px}.h summary::-webkit-details-marker{display:none}
 .no{font-weight:700;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.av{font-size:14px;color:var(--doux);line-height:1.3}.av b{color:var(--lien)}.av b.w{color:var(--ort)}
 .pc{text-align:right;line-height:1.1;font-variant-numeric:tabular-nums}.pc b{font-size:24px;font-weight:800;font-stretch:88%}.pc small{display:block;font-size:12.5px;color:var(--doux)}
@@ -112,6 +112,25 @@ const REF='Notre liste de référence';
 function voter(A,c){A.tous=c.prono.partants<=A.top;const rg=x=>(c.prono.nos.indexOf(x.n)+99)%99;const L=[[REF,[...c.prono.nos,...c.prono.suite]],...(c.prono.modeles||[]).filter(m=>!/^Le public/.test(m[0]))];
  A.nb=L.length;A.chevaux.forEach(x=>{x.voix=L.filter(m=>m[1].includes(x.n)).length;x.avis=x.voix?(x.avis==='sur'?'sur':'retenu'):'non'});
  const g=x=>x.voix?(x.voix<A.nb/2?1:0):2;A.chevaux.sort((x,y)=>g(x)-g(y)||(A.tous?rg(x)-rg(y):y.p-x.p));A.chevaux.forEach((x,i)=>{if(x.voix)x.avis=i?'retenu':'sur';x.g=g(x)})}
+// v338 : la synthèse de la page Pronostics (mêmes règles, COPIE EXACTE : toute modification de ordreSyn, doubleObs, six, huit ou remplace doit être faite dans les deux pages ; contrôle : pronostics-publics/controle_conseil.cjs).
+const DOUBLE=/^Le public|^Étage 2 : chance d.être dans les 5|^Ancien modèle corrigé|^5 unifié/;
+const doubleObs=(p,disc)=>{if(!/^(haies|steeple|cross|obstacle)/.test(disc))return '';const R=[...p.nos,...p.suite].sort().join(),nom=p.partants>5&&p.partants<17?/^Étage 2 de l.obstacle/:/^Ancien modèle m/,m=p.modeles.find(m=>nom.test(m[0]));return m&&[...m[1]].sort().join()===R?m[0]:''};
+function ordreSyn(p,disc=''){const db=doubleObs(p,disc),M9=[[...p.nos,...p.suite],...p.modeles.filter(m=>!DOUBLE.test(m[0])&&m[0]!==db).map(m=>m[1])],M=M9.map(l=>l.slice(0,8)),r={},n9={};
+ M9.forEach(l=>{if(l.length>8)n9[l[8]]=(n9[l[8]]||0)+1});
+ M.forEach(l=>l.forEach((x,i)=>{(r[x]=r[x]||Array(9).fill(0))[0]++;r[x][i+1]++}));
+ const ref=x=>(M[0].indexOf(x)+99)%99;const o=Object.keys(r).map(Number).sort((x,y)=>{for(let i=0;i<9;i++)if(r[x][i]!==r[y][i])return r[y][i]-r[x][i];return ref(x)-ref(y)||x-y}),pl={};
+ // v321 (idée du Dr, 29/12/2026) : p.vrai = les 8 choisis par la vraie place moyenne dans le classement entier de chaque modèle, figé à la publication ; puis rangés comme avant.
+ if(p.vrai){const w=p.vrai.o,s=w.slice(0,8);s.forEach(x=>r[x]=r[x]||Array(9).fill(0));o.splice(0,o.length,...s,...w.slice(8).filter(x=>r[x]))}
+ if(p.ordre==='rang'){const h=o.slice(0,8);h.forEach(x=>{pl[x]=M.reduce((s,l)=>s+(l.includes(x)?l.indexOf(x):l.length)+1,0)});o.splice(0,8,...h.sort((x,y)=>pl[x]-pl[y]))}
+ return {n:M.length,r,db,o,pl,n9:Object.keys(n9).map(Number).filter(x=>!r[x]).sort((x,y)=>n9[y]-n9[x]||x-y).map(x=>[x,n9[x]])}}
+const SIX='2026-12-30T07:30';
+const six=c=>/^(plat|trot attelé)$/.test(c.disc)&&c.prono.ordre==='rang'&&c.prono.partants>=11&&c.prono.partants<=12&&c.prono.publie>=SIX;
+const huit=c=>c.prono.partants>12&&c.prono.publie>=SIX;
+function remplace(c,O){const z=[...(c.np||[]),...(c.npr||[])],lib=O.slice(8,10).filter(x=>!z.includes(x));return O.slice(0,8).filter(x=>z.includes(x)).map(x=>({np:x,par:lib.shift()}))}
+// Les chevaux montrés par la page Pronostics : 8 et 2 remplaçants dès 13 partants, 6 à 11 et 12 partants. Rien pour les conseils publiés avant.
+function synth(c){if(!c.prono?.modeles||!(six(c)||huit(c)))return null;const O=ordreSyn(c.prono,c.disc).o,k=huit(c)?8:6;return O.length<k?null:{k,l:O.slice(0,k),r:k===8?O.slice(8,10):[],rm:k===8?remplace(c,O):[]}}
+function nosChevaux(A,c){const s=A.s;if(!s)return '';const f=n=>A.chevaux.find(x=>x.n===n),p=(l,o)=>l.map(n=>puce(f(n)||{n,nom:c.prono.noms?.[n]||''},c,o)).join('');
+ return `<p><b>Nos ${s.k} chevaux, les mêmes que sur la page Pronostics</b><br><span class="k">${p(s.l.slice(0,4))}</span><br><span class="k k2">${p(s.l.slice(4))}</span></p>${s.r.length?`<p><b>En cas de non-partant</b>, si l'un des 8 ne part pas<br><span class="k">${p(s.r,1)}</span></p>`:''}${s.rm.map(z=>`<p><b>Le ${E(z.np)} ne part pas : ${z.par?`le ${E(z.par)} le remplace`:'pas de remplaçant disponible'}.</b></p>`).join('')}`}
 const par=(x,A)=>x.voix===0?'Retenu par aucun modèle':A.nb===1?'<b>Retenu</b>':x.voix===A.nb?`<b>Retenu par nos ${A.nb} modèles</b>`:`<b>Retenu par ${x.voix} modèle${x.voix>1?'s':''} sur ${A.nb}</b>`;
 // Bases : figées par le PC (A.bases) ; pour les conseils publiés avant le 26/12 à 17 h 30, déduites des chances publiées (trot attelé seulement)
 function lesBases(A,c){const l=A.bases!==undefined?A.bases:A.top===5&&c.disc==='trot attelé'?(()=>{const s=[...A.chevaux].filter(x=>c.prono.nos.includes(x.n)).sort((x,y)=>y.p-x.p),f=s.filter(x=>x.p>=70).slice(0,2);return f.length?f.map(x=>({n:x.n,solide:true})):s[0]?.p>=60?[{n:s[0].n,solide:false}]:[]})():null;
@@ -129,10 +148,10 @@ function signesCourse(A,c){if(!A.signes)return A.bases===undefined?'<div class="
 const comb=(n,k)=>{if(k<0||n<k)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
 function base(A,c){const B=A.b;if(!B)return '';
  if(!B.length)return `<div class="base fr"><h3>Pas de base sûre</h3><p>Aucun cheval n'est assez sûr pour être gardé dans toutes les combinaisons. Bloquer un cheval ici serait risqué.</p></div>`;
- const S=B[0].solide,deux=B.length>1,k=c.prono.nos.length,[nom,q]=c.quinte?['Quinté+',5]:['Trio',3],v=[0,1,2].map(i=>comb(k-i,q-i)),fini=(c.arrivee||[]).length>=5;
+ const S=B[0].solide,deux=B.length>1,E8=A.s?A.s.l:c.prono.nos,k=E8.length,[nom,q]=c.quinte?['Quinté+',5]:['Trio',3],v=[0,1,2].map(i=>comb(k-i,q-i)),fini=(c.arrivee||[]).length>=5;
  return `<div class="base${S?'':' fr'}"><h3>${deux?'Deux bases solides':S?'Base solide':'Base possible, plus fragile'}</h3>${B.map(b=>`<p><span class="n${cl(b.n,c)}">${E(b.n)}</span><b>${E(b.x.nom)}</b> : ${E(b.x.p)} chances sur 100 de finir dans les ${A.top} premiers.${fini?` <b>${place(b.n,c)?`Arrivé ${rang(place(b.n,c))}.`:'Pas dans les premiers.'}</b>`:''}</p>${ses(A,b.n).map(([,s,t])=>`<p><b>Signe de préparation :</b> <span class="${cs(s)}">${E(t)}</span></p>`).join('')}`).join('')}
 <p>Une base est un cheval gardé dans toutes les combinaisons. ${S?'Nos bases solides finissent dans les 5 premiers 3 fois sur 4, et dans les 3 premiers 6 fois sur 10.':'Ce genre de base finit dans les 5 premiers 6 fois sur 10, et dans les 3 premiers 1 fois sur 2.'}${deux?' Les deux ensemble y sont 6 fois sur 10 : la seconde ajoute du risque.':''}</p>
-${v[1]&&v[0]>v[1]?`<p><b>Moins de combinaisons :</b> avec nos ${k} chevaux, un ${nom} dans le désordre demande ${v[0]} combinaisons. Avec une base, il en reste ${v[1]}${deux?`, et ${v[2]} avec les deux`:''}. En contrepartie, si une base échoue, tout est perdu.</p>`:''}</div>`}
+${v[1]&&v[0]>v[1]&&B.every(b=>E8.includes(b.n))?`<p><b>Moins de combinaisons :</b> avec nos ${k} chevaux, un ${nom} dans le désordre demande ${v[0]} combinaisons. Avec une base, il en reste ${v[1]}${deux?`, et ${v[2]} avec les deux`:''}. En contrepartie, si une base échoue, tout est perdu.</p>`:''}</div>`}
 // sans « contre » publié : un constat tiré des dernières courses ou des chances publiées, jamais inventé
 function contre(x,A){const d=x.der.filter(r=>r!=='?'&&r!=='non connu'),n=d.length,k=d.filter(r=>/^[1-5](er|e)$/.test(r)).length,m=A.chevaux.filter(y=>y.p>x.p).length;
  return n>=3&&k/n<=.4?`Résultats récents irréguliers : ${k?k>1?k+' fois':'une seule fois':'jamais'} dans les 5 premiers en ${n} courses.`:m&&x.voix<A.nb?`Aucun point faible net, mais ${m>1?m+' chevaux ont':'un cheval a'} une meilleure chance selon nos calculs.`:'Aucun point faible net dans nos données.'}
@@ -140,7 +159,7 @@ function cheval(x,c,A,ouvert){
  const p=place(x.n,c),np=(c.np||[]).includes(x.n),qui=x.g===1&&!x.raisons?.length?[[REF,[...c.prono.nos,...c.prono.suite]],...(c.prono.modeles||[])].filter(m=>!/^Le public/.test(m[0])&&m[1].includes(x.n)).map(m=>m[0]):[];
  const sg=x.signe==='outsider'?' · <b class="w">Surprise possible</b>':x.signe==='prudence'?' · <b class="w">Prudence</b>':'';
  const L=(t,k,l)=>l.length?`<div class="${k}"><h4>${t}</h4><ul>${l.map(f=>`<li>${E(f)}</li>`).join('')}</ul></div>`:'';
- return `<details class="h${x.avis==='non'?' non':''}" data-n="${E(x.n)}"${ouvert?' open':''}><summary><span class="n${x.g===1?' cp':''}${cl(x.n,c)}">${E(x.n)}</span><span><span class="no">${E(x.nom)}</span><br><span class="av">${x.avis==='sur'?'<b>Le plus sûr</b> · ':''}${(b=>b?`<b>${b.solide?'Base solide':'Base possible'}</b> · `:'')((A.b||[]).find(b=>b.n===x.n))}${par(x,A)}${sg}${np?' · <b class="w">Non-partant</b>':''}${p?` · arrivé ${rang(p)}`:''}</span>${pastilles(x,A)}</span>
+ return `<details class="h${x.avis==='non'?' non':''}" data-n="${E(x.n)}"${ouvert?' open':''}><summary><span class="n${x.g===1?' cp':''}${cl(x.n,c)}">${E(x.n)}</span><span><span class="no">${E(x.nom)}</span><br><span class="av">${x.avis==='sur'?'<b>Le plus sûr</b> · ':''}${(b=>b?`<b>${b.solide?'Base solide':'Base possible'}</b> · `:'')((A.b||[]).find(b=>b.n===x.n))}${A.s?.l.includes(x.n)?`<b>Dans nos ${A.s.k}</b> · `:A.s?.r.includes(x.n)?'<b>En cas de non-partant</b> · ':''}${par(x,A)}${sg}${np?' · <b class="w">Non-partant</b>':''}${p?` · arrivé ${rang(p)}`:''}</span>${pastilles(x,A)}</span>
 ${A.tous?'<span class="pc"></span>':`<span class="pc"><b>${x.p<1?'&lt; 1':E(x.p)}</b><small>sur 100</small></span><span class="ba"><i style="width:${Math.min(100,+x.p||0)}%"></i></span>`}<span class="vo"></span></summary>
 <div class="fa">${p&&p<=5&&x.g===1&&(c.arrivee||[]).length===5?`<p><b>À retenir de cette course :</b> peu de nos modèles y croyaient, et ce cheval a fini ${rang(p)}.</p>`:''}${x.raisons?.length?L(x.g===1?'Pourquoi si peu de modèles le retiennent':'Les modèles qui l\'écartent','sa',x.raisons):''}${qui.length?L('Les modèles qui le retiennent','sa',qui):''}${L('Pour','po',x.pour.length?x.pour:['Aucun point fort net dans nos données.'])}${L('Contre','co',x.contre.length?x.contre:[contre(x,A)])}${x.prep?.length?L('Ce qui change pour cette course','sa',x.prep.map(z=>z[1])):''}${L('À savoir','sa',x.savoir)}
 ${x.der.length?`<div><h4>${x.der.length>1?`Ses ${x.der.length} dernières courses, la plus récente d'abord`:'Sa dernière course'}</h4><div class="dr">${x.der.map(r=>`<span class="${/^[1-5](er|e)$/.test(r)?'ok':''}">${E(r==='disq.'?'disqualifié':r)}</span>`).join('')}</div></div>`:''}
@@ -153,14 +172,14 @@ function bref(A,c){
   :`Le plus sûr est ${E(B.nom)}, avec ${m} chances sur 100 de finir ${ou}.`);
  const R=A.chevaux.filter(x=>x.g===0),R1=A.chevaux.filter(x=>x.g===1),s=A.chevaux.filter(x=>x.signe==='outsider'),q=A.chevaux.filter(x=>x.signe==='prudence');
  const nom=l=>l.map(x=>`le ${x.n} (${E(x.nom)})`).join(' et ');
- return `<div class="bref">${out.map(t=>`<p>${t}</p>`).join('')}<p><b>Retenus par au moins la moitié de nos modèles</b><br><span class="k">${R.map(x=>puce(x,c)).join('')}</span></p>${R1.length?`<p><b>Retenus par quelques modèles seulement</b><br><span class="k">${R1.map(x=>puce(x,c,1)).join('')}</span></p>`:''}${s.length?`<p><b>Surprise possible :</b> ${nom(s)}.</p>`:''}${q.length?`<p><b>Prudence :</b> ${nom(q)}, très joué${q.length>1?'s':''} par le public.</p>`:''}${np.length?`<p><b>Non-partant depuis la publication :</b> ${np.map(E).join(', ')}.</p>`:''}</div>`}
+ return `<div class="bref">${out.map(t=>`<p>${t}</p>`).join('')}${nosChevaux(A,c)}<p><b>Retenus par au moins la moitié de nos modèles</b><br><span class="k">${R.map(x=>puce(x,c)).join('')}</span></p>${R1.length?`<p><b>Retenus par quelques modèles seulement</b><br><span class="k">${R1.map(x=>puce(x,c,1)).join('')}</span></p>`:''}${s.length?`<p><b>Surprise possible :</b> ${nom(s)}.</p>`:''}${q.length?`<p><b>Prudence :</b> ${nom(q)}, très joué${q.length>1?'s':''} par le public.</p>`:''}${np.length?`<p><b>Non-partant depuis la publication :</b> ${np.map(E).join(', ')}.</p>`:''}</div>`}
 async function course(c,j){
  const t=`<h2>${E(c.lieu)}, ${H(c.depart)}</h2><p class="d" style="margin-top:4px">${E(c.id)} · ${E(c.disc)} · ${E(c.dist)} m · ${E(c.prono?c.prono.partants:c.partants)} partants${c.quinte?' · <strong>Quinté+ du jour</strong>':''}</p>`;
  const a=c.arrivee||[],arr=c.annulee?'<p>Course annulée.</p>':a.length?`<p>${c.prov?'Arrivée provisoire':'Arrivée'} : <b>${a.map(E).join(' - ')}</b></p>${c.prov?'<p class="d">Pas encore confirmée : l\'ordre peut changer (enquête, disqualification). Cette page se met à jour toute seule.</p>':''}`:enCours(c)?'<p class="d">Course partie. L\'arrivée s\'affichera ici toute seule, d\'abord provisoire.</p>':'';
  if(!c.prono?.conseil){const av=new Date(c.depart)>Date.now();
   $('course').innerHTML=t+arr+`<p>${c.annulee?'':!c.prono&&av?`Nos conseils sont attendus vers ${H1(c.depart)}, une heure avant le départ.`:c.prono?`Pas de conseil détaillé pour cette course. <a href="../pronostics/#${E(j)}/${E(c.id)}">Voir les listes de nos modèles</a>`:'Rien n\'a été publié à temps pour cette course. Nous ne complétons jamais après coup.'}</p>`;return}
  const u=`${j}/conseil/${c.id}.json`,k=j+c.id;let A=cache[u];
- if(!A){A=await lire(u);if(!A)throw Error('absent');cache[u]=A}voter(A,c);A.b=lesBases(A,c);if(A.bases===undefined&&A.ajout===undefined)await signes(A,k);
+ if(!A){A=await lire(u);if(!A)throw Error('absent');cache[u]=A}voter(A,c);A.s=synth(c);A.b=lesBases(A,c);if(A.bases===undefined&&A.ajout===undefined)await signes(A,k);
  if(sel!==c.id||D.date!==j)return;
  const ouverts=vu===k?new Set([...document.querySelectorAll('.h[open]')].map(x=>+x.dataset.n)):new Set([A.chevaux[0].n]);vu=k;
  const G=g=>A.chevaux.filter(x=>x.g===g).map(x=>cheval(x,c,A,ouverts.has(x.n))).join('');
