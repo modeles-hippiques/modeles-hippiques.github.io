@@ -47,23 +47,21 @@ def ecrire(dossier, texte):
 
 def corps(j, i, racine, vers, autres):
     im = lambda a, b, t: '<div class="im">' + "".join(f'<img src="{vers}{k}.png" width="1080" height="1350" loading="lazy" alt="{t}, page {k - a + 1}">' for k in range(a, b)) + "</div>"  # noqa: E731
-    a, b = 1 + i["bilan"], 1 + i["bilan"] + i["programme"]
-    t = f'<p><a class="bt" href="{vers}resume.pdf">Télécharger le résumé (PDF)</a></p>'
-    if i["bilan"]:
-        t += f'<h2>Le bilan de la veille, {dit(i["veille"])}</h2>' + im(1, a, "Bilan de la veille")
-    if i["programme"]:
-        t += (f'<h2>Le programme du jour</h2><p>Listes provisoires du matin : elles peuvent changer. Les listes définitives sortent environ une heure avant chaque départ, sur la '
-              f'<a href="{racine}pronostics/">page Pronostics</a>.</p>') + im(a, b, "Programme provisoire du jour")
+    a = 1 + i["bilan"]
+    t = (f'<p>La liste comparée à l\'arrivée est la <b>synthèse de nos modèles</b>, publiée avant chaque départ, pas la liste d\'un seul modèle.</p>'
+         f'<p>Les pronostics du jour sortent environ une heure avant chaque course, sur la <a href="{racine}pronostics/">page Pronostics</a>.</p>'
+         f'<p><a class="bt" href="{vers}resume.pdf">Télécharger le bilan (PDF)</a></p>')
+    t += im(1, a, "Bilan de toutes les courses")
     if i["detail"]:
-        t += "<h2>La veille, course par course</h2>" + im(b, b + i["detail"], "La veille en détail")
+        t += "<h2>Course par course</h2>" + im(a, a + i["detail"], "Bilan course par course")
     if autres:
-        t += "<h2>Les résumés précédents</h2><ul>" + "".join(f'<li><a href="{racine}resume/{x}/">{dit(x)}</a></li>' for x in autres[:10]) + "</ul>"
+        t += "<h2>Les bilans précédents</h2><ul>" + "".join(f'<li><a href="{racine}resume/{x}/">{dit(x)}</a></li>' for x in autres[:10]) + "</ul>"
     return t
 
 
 if len(sys.argv) < 3:
-    ecrire(R, page("Le résumé du matin", "Chaque matin vers 11 h : le bilan de la veille et le programme du jour. Gratuit, sans abonnement.",
-                   '<p>Le premier résumé arrive le jeudi 31 décembre, vers 11 h.</p><p><a href="../pronostics/">Voir les pronostics du jour</a>, publiés environ une heure avant chaque course.</p>', "../"))
+    ecrire(R, page("Le bilan du soir", "Chaque soir, après la dernière course : nos chevaux face à l'arrivée, réussites et échecs. Gratuit, sans abonnement.",
+                   '<p>Le premier bilan arrive ce soir, après la dernière course.</p><p><a href="../pronostics/">Voir les pronostics du jour</a>, publiés environ une heure avant chaque course.</p>', "../"))
     sys.exit()
 j = sys.argv[2]
 limite = f"{date.fromisoformat(j) - timedelta(days=30)}"
@@ -72,7 +70,6 @@ for x in [x for x in tous if x < limite]:
     shutil.rmtree(R / x)
 autres = [x for x in tous if limite <= x < j]
 i = json.loads((R / j / "info.json").read_text())
-titre, sous, image = f"Le résumé du {dit(j)}", "Le bilan de la veille et le programme du jour, toutes les courses. Gratuit, sans abonnement. Aucun gain promis.", f"{URL}{j}/1.png"
+titre, sous, image = f"Le bilan du {dit(j)}", "Toutes les courses : nos chevaux face à l'arrivée, réussites et échecs. Gratuit, sans abonnement. Aucun gain promis.", f"{URL}{j}/1.png"
 ecrire(R / j, page(titre, sous, corps(j, i, "../../", "", autres), "../../", image, f"{URL}{j}/"))
-ecrire(R, page(titre, sous, corps(j, i, "../", f"{j}/", autres), "../", image, f"{URL}{j}/")
-       + f"<script>if(new Intl.DateTimeFormat('en-CA',{{timeZone:'Europe/Paris'}}).format(new Date())>'{j}')document.getElementById('et').textContent=\"C'est le dernier résumé publié. Celui d'aujourd'hui arrive vers 11 h.\"</script>")
+ecrire(R, page(titre, sous, corps(j, i, "../", f"{j}/", autres), "../", image, f"{URL}{j}/"))
