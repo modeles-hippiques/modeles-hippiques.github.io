@@ -103,11 +103,14 @@ def scenario(c, A, F, avertissement=""):
     def scene(genre, lignes, **k):
         S.append({"genre": genre, "lignes": [dire(t) for t in lignes], **k})
 
+    # accord du Dr (31/12/2026) : les chevaux dès la première image et les premiers mots ; cette image sert aussi de couverture au Reel
+    quatre = [x["n"] for x in tetes[:4]]
+    scene("titre", [f"{le(quatre)[0].upper() + le(quatre)[1:]} : nos {len(quatre)} premiers chevaux pour le Quinté+, à {lieu}, départ {h}.",
+                    f"Voici le pour et le contre de nos {len(tetes)} chevaux, avant la course."],
+          titre="Quinté+", quand=quand[0].upper() + quand[1:], ou=f"{lieu}, départ {h}", exemple=bool(avertissement),
+          cases=[[x["n"], nom_propre(x["nom"])] for x in tetes], sous=f"Nos {len(tetes)} chevaux, du plus fort au moins fort. Le pour et le contre de chacun.")
     if avertissement:
         scene("avis", [avertissement], titre="Exemple", texte=avertissement)
-    scene("titre", [f"Quinté+ du {quand}, à {lieu}.", f"Le pour et le contre de nos {len(tetes)} premiers chevaux, avant la course."],
-          titre="Le Quinté+ en vidéo", quand=quand[0].upper() + quand[1:], ou=f"{lieu}, départ {h}",
-          sous=f"Le pour et le contre de nos {len(tetes)} premiers chevaux")
     p1 = sur
     if top == 5 and len(A["chevaux"]) > 10 and p1["p"] >= 75:
         t, avis = "Course plutôt lisible", f"Le {p1['n']} se détache, avec {p1['p']} chances sur 100 de finir dans les {top} premiers."

@@ -21,6 +21,9 @@ h1{font-size:104px;line-height:1.02;font-weight:800;font-stretch:84%;text-wrap:b
 .po{background:#d9f3e2}.po h3{color:#0f5f42}.ct{background:#ffe3dc}.ct h3{color:#8f2410}
 .li{display:flex;align-items:center;gap:30px;font-size:52px;font-weight:700;font-stretch:88%}.li .n{width:112px;height:112px;font-size:72px}.li em{margin-left:auto;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;font-size:60px}
 .gr{display:flex;flex-wrap:wrap;gap:22px}.gr div{text-align:center;font-size:30px;font-weight:600;color:#d8eade}.gr .n{margin:0 auto 8px}.gr .z .n{background:#1c6148;color:#d8eade}
+.qt{font-size:210px;line-height:.9}.qo{font-size:78px;line-height:1.05;font-weight:800;font-stretch:86%}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.q4>div{background:#fff;color:#0f4a35;border-radius:26px;min-height:300px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:inset 0 0 0 10px #ff9a3d}
+.q4 b{font-size:178px;line-height:.9;font-weight:800;font-stretch:84%}.q4 span{font-size:33px;line-height:1.05;font-weight:700;font-stretch:80%;max-width:100%}.q8>div{background:#1c6148;color:#fff;box-shadow:none;min-height:220px}.q8 b{font-size:122px}.q8 span{font-size:30px}
 .fa{display:flex;flex-direction:column;gap:14px;font-size:60px;font-weight:700}
 </style><div id="ha"><span id="h1"></span><span id="h2"></span></div><div id="co"></div><div id="ba">modeles-hippiques.github.io · gratuit, sans abonnement</div>
 <script>
@@ -29,7 +32,9 @@ const E=s=>String(s??'').replace(/(\d) (h|m|sur|chances)\b/g,'$1\u00a0$2').repla
 const TRI=h=>`<svg width="26" height="26" viewBox="0 0 10 10" style="margin-right:10px"><path d="${h?'M5 0L10 10H0Z':'M0 0H10L5 10Z'}" fill="${h?'#0b7a3b':'#c01818'}"/></svg>`;
 const CASE=([n,m,v,q,g],c='')=>`<div class="${c} ${q[0]?'c'+q[0][0]:''}">${q.map(([k,e])=>`<u class="${k}">${E(e)}</u>`).join('')}${g.map(h=>`<i>${TRI(h)}</i>`).join('')}<b>${E(n)}</b><span>${E(m)}</span><em>${E(v)}</em></div>`;
 const G={
- titre:s=>`<img src="photo-profil.png" data-l="0" style="width:210px;margin-left:-52px;align-self:flex-start">`+a(0,E(s.titre),'','h1')+a(0,E(s.quand),'or')+a(0,E(s.ou),'','p')+a(1,E(s.sous),'','p'),
+ // première image, sans fondu : couverture du Reel, lisible en miniature
+ titre:s=>`<h1 class="qt">${E(s.titre)}</h1><p class="qo">${E(s.ou)}</p><div class="or">${E(s.quand)}${s.exemple?' · exemple refait après la course':''}</div><div class="q4">${s.cases.slice(0,4).map(([n,m])=>`<div><b>${E(n)}</b><span>${E(m)}</span></div>`).join('')}</div>`
+  +(s.cases.length>4?`<div class="q4 q8">${s.cases.slice(4).map(([n,m])=>`<div><b>${E(n)}</b><span>${E(m)}</span></div>`).join('')}</div>`:'')+`<p>${E(s.sous)}</p>`,
  avis:s=>a(0,E(s.titre),'','h1')+a(0,E(s.texte),'','p'),
  course:s=>a(0,E(s.titre),'','h1')+a(0,s.faits.map(f=>`<div>${E(f)}</div>`).join(''),'fa')+a(1,E(s.texte),'','p'),
  cheval:s=>a(0,`<span class="n">${E(s.n)}</span><h2>${E(s.nom)}</h2>`,'tete')+(s.etiquettes.length+s.signes.length+s.alerte.length?a(0,s.etiquettes.map(([k,e])=>`<span class="${k}">${E(e)}</span>`).join('')+s.alerte.map(e=>`<span class="al">⚠ ${E(e)}</span>`).join('')+s.signes.map(([k,t])=>`<span class="${k==='+'?'m':'p'}">${E(t)}</span>`).join(''),'et'):'')
@@ -51,10 +56,11 @@ async function prep(s,m){S=s;document.getElementById('h1').textContent=`Quinté+
  // textes longs : on réduit jusqu'à ce que tout tienne
  // nom très long : on le réduit pour qu'il tienne
  co.querySelectorAll('h2').forEach(h=>{h.style.minWidth=0;let t=80;while((h.scrollWidth>h.clientWidth||h.parentElement.scrollWidth>h.parentElement.clientWidth)&&t>40){t-=4;h.style.fontSize=t+'px'}});
+ co.querySelectorAll('.q4 span').forEach(h=>{let t=33;const l=h.parentElement.clientWidth-28;h.style.maxWidth='none';while(h.offsetWidth>l&&t>18||h.offsetHeight>90&&t>18){t-=1;h.style.fontSize=t+'px';h.style.width='min-content';if(h.offsetWidth<=l)h.style.cssText=`font-size:${t}px;max-width:${l}px`}});
  const haut=()=>{const r=[...co.children].map(e=>e.getBoundingClientRect());return Math.max(...r.map(x=>x.bottom))-Math.min(...r.map(x=>x.top))};
  let z=1;while(haut()>co.clientHeight-70&&z>.6){z-=.03;[...co.children].forEach(e=>e.style.zoom=z)}
  const k={};L=[...co.querySelectorAll('[data-l]')].map(e=>{const l=+e.dataset.l,i=k[l]=(k[l]??-1)+1;return{e,t:s.debuts[l]+i*.12-.1}});
- return{z,debord:Math.max(haut()-co.clientHeight+40,co.scrollWidth-co.clientWidth,...[...co.querySelectorAll('h1,h2,p,.li,.bl')].map(e=>e.scrollWidth-e.clientWidth))}}
+ return{z,debord:Math.max(haut()-co.clientHeight+40,co.scrollWidth-co.clientWidth,...[...co.querySelectorAll('h1,h2,p,.li,.bl,.q4>div')].map(e=>e.scrollWidth-e.clientWidth))}}
 // image à l'instant t ; vrai si quelque chose bouge encore
 function pas(t){let b=false;for(const{e,t:d}of L){const x=(t-d)/.45,v=ez(x);if(x>0&&x<1.12)b=true;e.style.opacity=v;e.style.transform=`translateY(${40*(1-v)}px)`;const w=e.querySelector('[data-w]');if(w){const y=(t-d)/.9;if(y>0&&y<1.06)b=true;w.style.width=w.dataset.w*ez(y)+'%'}}return b}
 </script></html>
