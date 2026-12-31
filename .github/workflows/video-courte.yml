@@ -1,0 +1,58 @@
+name: Vidéo courte YouTube
+# Demande du Dr (31/12/2026) : la vidéo courte du Quinté+ part seule sur YouTube. Sans le secret YOUTUBE_ACCES, rien n'est fabriqué ni envoyé.
+# Message contenant [essai-youtube] : envoie l'exemple du 29/12/2026 en PRIVÉ, pour vérifier l'autorisation.
+on:
+  push:
+    branches: [pronostics]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: video-courte
+  cancel-in-progress: false
+jobs:
+  courte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: site}
+      - uses: actions/checkout@v4
+        with: {ref: pronostics, path: donnees, persist-credentials: false}
+      - id: pret
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          ACCES: ${{ secrets.YOUTUBE_ACCES != '' }}
+        run: |
+          [ "$ACCES" = true ] || { echo "Autorisation YouTube pas encore posée."; exit 0; }
+          j=$(TZ=Europe/Paris date +%F); o=""; p=""
+          case "$MSG" in *"[essai-youtube]"*) j=2026-12-29; o=--exemple; p=--prive;; esac
+          if [ -z "$p" ] && grep -qx "$j" site/outils/video-courte/envois.txt 2>/dev/null; then echo "Déjà envoyée."; exit 0; fi
+          r=$(python3 site/outils/video-courte/court.py donnees site - - --jour $j $o --pret 2>&1) || true; echo "$r"
+          case "$r" in PRET*) { echo oui=1; echo "jour=$j"; echo "options=$o"; echo "prive=$p"; echo "depart=${r#PRET }"; } >> "$GITHUB_OUTPUT";; esac
+      - if: steps.pret.outputs.oui
+        uses: actions/cache@v4
+        with: {path: voix, key: kokoro-multi-lang-v1_0}
+      - if: steps.pret.outputs.oui
+        run: |
+          if [ ! -f voix/kokoro-multi-lang-v1_0/model.onnx ]; then
+            mkdir -p voix && curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C voix
+          fi
+          python3 -m venv env && env/bin/pip install -q sherpa-onnx==1.12.40 soundfile numpy
+          mkdir -p outils && npm --prefix outils install --silent playwright-core@1.56.1
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -yq --no-install-recommends ffmpeg; }
+      - if: steps.pret.outputs.oui
+        env:
+          NODE_PATH: ${{ github.workspace }}/outils/node_modules
+        run: env/bin/python site/outils/video-courte/court.py donnees site voix/kokoro-multi-lang-v1_0 sortie --jour ${{ steps.pret.outputs.jour }} ${{ steps.pret.outputs.options }}
+      - if: steps.pret.outputs.oui
+        env:
+          YOUTUBE_ACCES: ${{ secrets.YOUTUBE_ACCES }}
+        run: python3 site/outils/video-courte/youtube.py sortie --depart "${{ steps.pret.outputs.depart }}" ${{ steps.pret.outputs.prive }}
+      - if: steps.pret.outputs.oui && !steps.pret.outputs.prive
+        working-directory: site
+        run: |
+          git config user.name "Modèles hippiques"; git config user.email "modeles-hippiques@users.noreply.github.com"
+          echo "${{ steps.pret.outputs.jour }}" >> outils/video-courte/envois.txt
+          git add outils/video-courte/envois.txt && git commit -qm "Vidéo courte envoyée sur YouTube"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; [ $i = 3 ] && exit 1; sleep 3; done
