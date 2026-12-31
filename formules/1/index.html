@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La formule de l'étage 2 au plat · La force des modèles hippiques</title>
+<meta name="claude:search" content="Page en français qui montre la formule mathématique du modèle « étage 2 » pour les courses de plat, terme par terme, avec un calcul refait cheval par cheval sur un Quinté+ et un bouton pour en discuter. Vert bouteille et orange, pensée pour le téléphone.">
+<meta name="description" content="La vraie formule de notre modèle de plat, terme par terme, avec un calcul refait sur le Quinté+ du 30 décembre. Dites-nous ce que vous changeriez.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://modeles-hippiques.github.io/formules/1/"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La formule derrière notre modèle de plat"><meta property="og:description" content="Terme par terme, avec un exemple calculé. Qu'est-ce que vous changeriez ? Gratuit, aucun gain promis.">
+<meta property="og:image" content="https://modeles-hippiques.github.io/formules/1/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="../../images/photo-profil.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1712);--ink:light-dark(#14211b,#e9f1ec);--doux:light-dark(#53645b,#a3b5ab);--trait:light-dark(#d5dfd9,#2a3b32);--pale:light-dark(#eaf3ee,#13241c);--lien:light-dark(#0f5f42,#7fdcae);--or:light-dark(#d96a00,#ff9a3d);--g3:#2e9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.b{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:900px;margin:0 auto}
+h1,h2{line-height:1.1;margin:0;font-weight:800;font-stretch:88%;text-wrap:balance}h1{font-size:clamp(31px,5vw,48px)}h2{font-size:clamp(25px,3.4vw,33px)}
+p{margin:12px 0;max-width:64ch}a{color:var(--lien)}.d{color:var(--doux);font-size:15px}
+.ret{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:6px max(5vw,12px);background:#0b3627}.ret a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:#fff;font-size:15px;line-height:1.15;font-weight:700;text-decoration:none;border:1px solid #7fa896}.ret a:first-child{background:#d96a00;border-color:#d96a00;color:#1d0f00}
+.tete{background:#0f4a35;color:#fff}.tete p{color:#d8eade}
+.bt{display:inline-flex;align-items:center;min-height:48px;background:#e87a10;color:#1d0f00;font-weight:700;padding:10px 20px;border-radius:6px;text-decoration:none;margin:8px 12px 4px 0}
+.bt.s{background:none;color:#fff;box-shadow:inset 0 0 0 2px #7fa896}
+:focus-visible{outline:3px solid #d96a00;outline-offset:2px}
+.f{margin:22px 0 0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.f li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:2px 18px;padding:12px 0;border-top:1px solid var(--trait);align-items:baseline}
+.f b{font-size:25px;font-weight:800;font-stretch:88%;white-space:nowrap}.f i{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+math{font-size:1.35em}.eq{background:var(--pale);padding:18px;border-radius:8px;margin:18px 0;overflow-x:auto}
+label{display:grid;gap:4px;font-size:15px;color:var(--doux);max-width:360px;margin-top:16px}
+select{font:inherit;font-size:16px;min-height:48px;border:1px solid var(--trait);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-top:1px solid var(--trait);text-align:right;vertical-align:baseline}th{font-size:14px;color:var(--doux);font-weight:600}
+:is(th,td):first-child{text-align:left;padding-left:0}tfoot td{font-weight:800;border-top:2px solid var(--ink)}
+.res{font-size:clamp(23px,3.4vw,30px);font-weight:800;font-stretch:88%;line-height:1.2;margin:20px 0 4px}
+.pa{background:var(--pale)}ul.q{padding-left:1.1em;margin:12px 0}ul.q li{margin:8px 0;max-width:62ch}
+summary{cursor:pointer;min-height:44px;font-weight:700;padding:8px 0}
+footer{background:#0f4a35;color:#e4f1e9;font-size:14px}footer a{color:#fff}
+@media(max-width:560px){.f li{grid-template-columns:minmax(0,1fr)}.ret{gap:6px;padding-inline:8px}.ret a{padding:0 9px;font-size:13.5px}th,td{padding-inline:4px;font-size:15px}}
+</style></head><body><nav class="ret" aria-label="Retour"><a href="../../">← Accueil du site</a><a href="../../pronostics/">Pronostics</a><a href="../../conseil/">Conseils</a></nav>
+<header class="b tete"><div class="in"><h1>La formule derrière notre modèle de plat</h1>
+<p>Notre modèle « étage 2 » donne à chaque cheval une chance de finir dans les 5 premiers. Voici son calcul exact pour les courses de plat de 11 à 16 partants. Dites-nous ce que vous changeriez.</p>
+<a class="bt" href="https://www.facebook.com/profile.php?id=61598299041376" data-discussion>Discuter de cette formule</a><a class="bt s" href="#exemple">Voir un exemple calculé</a></div></header>
+<main>
+<section class="b"><div class="in"><h2>Une note, puis une chance</h2>
+<p>Le modèle réunit plusieurs avis sur le cheval dans une seule note, <i>z</i>. Chaque avis est multiplié par un poids, puis on additionne. Les avis <i>m</i>, <i>s</i> et <i>d</i> sont écrits sur une échelle où 0 veut dire « une chance sur deux » :</p>
+<ul class="f">
+<li><b><i>z</i> = −0,166</b><span>Le point de départ, le même pour tous les chevaux.</span></li>
+<li><b>+ 0,412 × <i>m</i></b><span><strong>L'avis de notre ancien modèle.</strong> Il connaît la cote et tout l'historique du cheval.</span></li>
+<li><b>+ 0,285 × <i>s</i></b><span><strong>L'avis du modèle sans cote.</strong> Il ne voit jamais les paris : seulement la musique, le repos, les gains, l'entraîneur et environ 150 renseignements en tout.</span></li>
+<li><b>+ 0,403 × <i>d</i></b><span><strong>L'avis sans cote, corrigé par les changements du jour :</strong> distance inhabituelle, long repos, première fois dans une situation.</span></li>
+<li><b>+ <i>c</i></b><span><strong>Ce que dit la cote directement.</strong> Son effet est petit, car la cote compte déjà dans <i>m</i>.</span></li>
+</ul>
+<p>La note devient ensuite une chance entre 0 et 100 % :</p>
+<div class="eq"><math display="block" aria-label="p égale 1 divisé par 1 plus exponentielle de moins z"><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></math></div>
+<p>Une note de 0 donne 50 %. Une note positive donne plus, une note négative donne moins. Les chevaux sont rangés de la plus grande chance à la plus petite.</p>
+<details><summary>Le détail pour les mathématiciens</summary>
+<p>C'est une régression logistique. Chaque avis est une chance <i>q</i> d'être dans les 5, donnée sous forme de logit :</p>
+<div class="eq"><math display="block" aria-label="x égale logarithme de q sur 1 moins q"><mi>x</mi><mo>=</mo><mi>ln</mi><mrow><mo>(</mo><mfrac><mi>q</mi><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac><mo>)</mo></mrow></math></div>
+<p>Le terme <i>c</i> réunit six petits termes tirés de la cote et du nombre de partants :</p>
+<p><i>c</i> = 0,0315 × logit de la chance d'être dans les 5 + 0,0254 × logit de la chance d'être dans les 3 − 0,0197 × logit de la chance de gagner − 0,0108 × rang de la cote + 0,0214 × nombre de partants − 0,0013 × ln(cote ÷ cote du favori)</p>
+<p>La chance de gagner est 1 ÷ cote, ramenée à un total de 1 dans la course. Les chances d'être dans les 5 et dans les 3 viennent de 4 000 arrivées simulées à partir de ces cotes.</p>
+<p>Les poids ont été appris sur 44 335 partants, du 1<sup>er</sup> avril 2025 au 7 octobre 2026, avec une pénalité L2 choisie par validation croisée. Les avis <i>s</i> et <i>d</i> viennent d'arbres de décision (<span lang="en">gradient boosting</span>), et <i>s</i> est la moyenne de cinq modèles. L'avis <i>m</i> vient aussi d'arbres de décision. Ces arbres ne tiennent pas en une ligne : ils feront l'objet d'autres numéros.</p></details>
+</div></section>
+<section class="b pa" id="exemple"><div class="in"><h2>Le calcul refait sur un Quinté+</h2>
+<p>Deauville, 30 décembre 2026, plat, 16 partants. Ce sont les valeurs calculées environ une heure avant le départ. Choisissez un cheval :</p>
+<label for="ch">Cheval<select id="ch"></select></label>
+<table><thead><tr><th>Terme</th><th>Chance donnée</th><th>Dans la note</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table>
+<p class="res" id="res" aria-live="polite"></p><p class="d" id="arr"></p>
+<p>Ce jour-là, les 5 chevaux les mieux notés étaient les 12, 7, 8, 3 et 4. L'arrivée a été 4, 7, 12, 14, 16 : trois trouvés sur cinq.</p></div></section>
+<section class="b"><div class="in"><h2>Ce que cette formule vaut, et ses limites</h2>
+<p>Sur 3 289 courses de plat déjà courues, une première version apprise de la même façon trouvait en moyenne 2,85 des 5 premiers dans ses 5 chevaux. La cote finale en trouvait autant. Ses chances annoncées étaient en revanche plus justes que celles tirées de la cote.</p>
+<p>Elle ne sert ni au trot, ni à l'obstacle, ni aux courses de plat de 10 partants ou moins. D'autres modèles s'en chargent.</p></div></section>
+<section class="b pa" id="discussion"><div class="in"><h2>Que changeriez-vous ?</h2>
+<ul class="q"><li>Faut-il donner plus de poids à la cote, ou moins ?</li><li>Quel renseignement regardez-vous et qui manque ici ?</li><li>Les poids devraient-ils changer selon l'hippodrome ou la distance ?</li></ul>
+<a class="bt" href="https://www.facebook.com/profile.php?id=61598299041376" data-discussion>Discuter de cette formule</a>
+<p class="d">La discussion a lieu en commentaire sur notre page Facebook : il faut un compte Facebook pour écrire. Les groupes « VIP » proposés dans les commentaires ne viennent pas de nous.</p></div></section>
+</main>
+<footer class="b"><div class="in"><p>Projet de recherche indépendant, sans lien avec le PMU, France Galop ou LeTROT. Aucun gain n'est promis.</p>
+<p>Les jeux d'argent sont interdits aux mineurs et comportent des risques : endettement, isolement, dépendance. En France, Joueurs Info Service répond au 09 74 75 13 13 (appel non surtaxé).</p></div></footer>
+<script>{
+// numéro, nom, chance selon : cote, m, s, d ; logits m, s, d ; terme c ; chance finale
+const X=[[12, "Her Christopher", 0.748, 0.632, 0.557, 0.567, 0.541, 0.231, 0.268, 0.395, 0.652],
+[4, "Fast Raaj", 0.368, 0.293, 0.466, 0.489, -0.881, -0.136, -0.043, 0.265, 0.421],
+[8, "Lavendin", 0.401, 0.433, 0.47, 0.469, -0.268, -0.122, -0.123, 0.282, 0.48],
+[3, "Olympic Goal", 0.459, 0.457, 0.432, 0.444, -0.174, -0.273, -0.223, 0.323, 0.48],
+[7, "Just Jim", 0.482, 0.508, 0.534, 0.536, 0.032, 0.136, 0.143, 0.338, 0.57],
+[16, "Rocky Run", 0.452, 0.443, 0.295, 0.282, -0.23, -0.87, -0.936, 0.312, 0.36],
+[15, "Memphis Tennessee", 0.232, 0.254, 0.334, 0.329, -1.079, -0.69, -0.713, 0.21, 0.292],
+[5, "Feve", 0.197, 0.218, 0.251, 0.264, -1.276, -1.093, -1.023, 0.19, 0.227],
+[10, "Piquoiseau", 0.443, 0.386, 0.228, 0.21, -0.465, -1.22, -1.327, 0.3, 0.281],
+[14, "Hermes Wood", 0.235, 0.257, 0.255, 0.244, -1.063, -1.073, -1.13, 0.22, 0.241],
+[2, "Boticelli", 0.13, 0.188, 0.272, 0.28, -1.465, -0.987, -0.946, 0.138, 0.215],
+[6, "Tashanka", 0.094, 0.15, 0.207, 0.188, -1.737, -1.344, -1.466, 0.099, 0.147],
+[11, "Guillerette", 0.2, 0.195, 0.172, 0.191, -1.416, -1.569, -1.445, 0.179, 0.168],
+[1, "Star Of Artaban", 0.165, 0.152, 0.13, 0.129, -1.721, -1.897, -1.914, 0.161, 0.116],
+[13, "Almaromy", 0.282, 0.277, 0.175, 0.133, -0.957, -1.554, -1.877, 0.24, 0.18],
+[9, "Abiat", 0.111, 0.158, 0.222, 0.246, -1.673, -1.255, -1.118, 0.122, 0.176]];
+const A=[4,7,12,14,16],$=i=>document.getElementById(i),f=(v,n=3)=>(v<0?'−':'')+Math.abs(v).toFixed(n).replace('.',','),pc=v=>Math.round(v*100)+' %';
+X.sort((a,b)=>b[10]-a[10]);
+$('ch').innerHTML=X.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('');$('ch').value=4;
+const go=()=>{const x=X.find(x=>x[0]==$('ch').value),t=[.4118*x[6],.2847*x[7],.4033*x[8]],z=-.1657+t[0]+t[1]+t[2]+x[9];
+$('tb').innerHTML=[['Départ','',-.1657],['Ancien modèle (m)',pc(x[3]),t[0]],['Sans cote (s)',pc(x[4]),t[1]],['Sans cote corrigé (d)',pc(x[5]),t[2]],['Cote, directement (c)',pc(x[2]),x[9]]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${f(r[2])}</td></tr>`).join('');
+$('tf').innerHTML=`<tr><td>Note z</td><td></td><td>${f(z)}</td></tr>`;
+$('res').textContent=`${x[1]} : ${pc(1/(1+Math.exp(-z)))} de chance d'être dans les 5`;
+const p=A.indexOf(x[0]);$('arr').textContent=p<0?"Il n'a pas fini dans les 5 premiers.":p?`Il a fini ${p+1}e.`:'Il a gagné la course.'};
+$('ch').addEventListener('change',go);go()}</script></body></html>
